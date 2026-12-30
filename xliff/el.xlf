@@ -459,6 +459,10 @@
   <source>The theory about this algorithm</source>
   <target>Η θεωρία για αυτόν τον αλγόριθμο</target>
 </trans-unit>
+      <trans-unit id="s5b48de38503f90f8">
+        <source>There is already a class with that name</source>
+        <target>Υπάρχει ήδη μια κλάση με αυτό το όνομα</target>
+      </trans-unit>
       
                 
     </body>

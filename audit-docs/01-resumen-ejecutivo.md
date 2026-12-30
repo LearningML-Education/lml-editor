@@ -1,0 +1,64 @@
+# Resumen ejecutivo
+
+Commit auditado: [`8b7cb4f`](https://github.com/LearningML-Education/lml-editor/commit/8b7cb4f48d6cd409b9c96981d613f7bddf31e955) (`main`, v2.0.2).
+
+## Avance de los arreglos
+
+Actualizado el 2026-12-30.
+
+| Hallazgos | Total | Corregidos | Pendientes |
+|---|---|---|---|
+| Divergencias (DIV) | 21 | 0 | 21 |
+| Sin documentar (UND) | 18 | 2 | 16 |
+| **Total** | 39 | 2 | 37 |
+
+Los dos P0 (UND-01 y UND-02) están corregidos en [`4f529db`](https://github.com/LearningML-Education/lml-editor/commit/4f529dbe9fae549449d132b0152a4b4520b12982). Detalle en el [registro de arreglos](05-plan-actualizacion.md#registro-de-arreglos). El resto de este resumen describe el commit auditado, anterior a los arreglos.
+
+## Conclusión
+
+La documentación describe bien qué ofrece LearningML y cómo se publica, pero falla en tres puntos: las guías para montar el entorno, la explicación de KNN y las condiciones de licencia. Además, el código tiene dos formas de perder datos que nadie advierte.
+
+De 54 afirmaciones analizadas, 52 se pudieron verificar: **31 coinciden (60 %) y 21 divergen**. El porcentaje se calcula sobre las 52 verificadas; las 2 no verificadas quedan fuera. Mide afirmaciones agrupadas, no la calidad global del proyecto.
+
+| Categoría | P0 | P1 | P2 | P3 | Total |
+|---|---|---|---|---|---|
+| DESACTUALIZADA | 0 | 2 | 1 | 1 | 4 |
+| INCORRECTA | 0 | 2 | 5 | 3 | 10 |
+| PARCIAL | 0 | 1 | 4 | 1 | 6 |
+| NO IMPLEMENTADA | 0 | 0 | 1 | 0 | 1 |
+| AMBIGUA | 0 | 0 | 0 | 0 | 0 |
+| **Total** | 0 | 5 | 11 | 5 | 21 |
+
+Hay también 18 comportamientos sin documentar: 2 P0, 5 P1, 8 P2 y 3 P3.
+
+## Lo más importante
+
+1. **Pérdida de datos al cargar un fichero inválido** (UND-01, P0, ya corregido). El editor vacía los ejemplos antes de comprobar el fichero.
+2. **Pérdida de datos al renombrar una clase** (UND-02, P0, ya corregido). Si el nombre ya existe, los ejemplos de la otra clase desaparecen sin aviso.
+3. **Licencia contradictoria** (DIV-17, P1). La interfaz prohíbe copiar y modificar; el repositorio es AGPL v3.
+4. **KNN no hace lo que explica la teoría** (DIV-01, P1). Compara direcciones, no distancias, y puede clasificar un punto en la clase lejana.
+5. **Textos con tildes o en griego** (UND-04, P1). Solo se reconocen letras a-z y cifras; en griego no queda ninguna palabra.
+6. **Modelo antiguo tras cargar otros datos** (UND-05, P1). Afecta a la versión publicada, no a la de desarrollo.
+7. **Guías de instalación y Docker inservibles** (DIV-07 y DIV-08, P1). Remiten al repositorio heredado y a una imagen que ya no es de desarrollo.
+8. **Modo servidor incompleto** (DIV-05, P1). No permite guardar el modelo y parte de los algoritmos sigue en local.
+
+## Áreas más problemáticas
+
+- **Desarrollo:** la mayoría de los errores vienen de cambios de infraestructura (paso a GitHub, `lml-dev`, `lml-scratch-gui`) que no llegaron a todo el README.
+- **Algoritmos:** las fórmulas generales son correctas; fallan los ejemplos y la medida de KNN.
+- **Idiomas:** la teoría está completa en 11 idiomas, pero la ayuda breve solo se tradujo al español y 18 textos recientes salen siempre en inglés.
+
+## Decisiones que corresponden al responsable
+
+- Qué condiciones de uso se muestran, dada la licencia AGPL.
+- Si KNN debe usar distancia euclídea o si se explica la similitud coseno. Scratch comparte la librería.
+- Si Naive Bayes se explica como gaussiano o se cambia la variante para textos.
+- Si se mantiene Google Analytics y cómo se informa a los centros.
+
+## Primer conjunto de acciones
+
+Tareas T-01 a T-05 de [05-plan-actualizacion.md](05-plan-actualizacion.md), todas de esfuerzo bajo. Hechas T-01 y T-02 (pérdidas de datos); quedan T-03 (licencia, requiere decisión), T-04 y T-05 (guías de instalación y Docker).
+
+## Alcance y limitaciones
+
+Análisis del código y la documentación del repositorio y de `lml-algorithms@1.0.38`, con comprobaciones puntuales ejecutadas. No se usó navegador, Docker ni servidor de algoritmos, ni se revisó el manual externo. Detalle en [06-metodologia-y-cobertura.md](06-metodologia-y-cobertura.md).

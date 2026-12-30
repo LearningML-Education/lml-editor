@@ -81,6 +81,7 @@
 's933f2ff188367947': `Lehenik eta behin eredua eraiki behar duzu`,
 's96668830629e0dfc': `Kargatu`,
 's9be39b2034bf6444': `Sarrera baliogabea`,
+'s5b48de38503f90f8': `Badago izen hori duen klase bat`,
 's9ecedef91b8ea781': `Irakatsi ordenagailuari soinuak ezagutzen`,
 's9edd996e35665cd5': `Irudi aitortza`,
 'sa4a8a29de42efe18': `Kargatu datu-multzoa zure ordenagailutik`,

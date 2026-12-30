@@ -458,6 +458,10 @@
   <source>The theory about this algorithm</source>
   <target>De theorie over dit algoritme</target>
 </trans-unit>
+      <trans-unit id="s5b48de38503f90f8">
+        <source>There is already a class with that name</source>
+        <target>Er bestaat al een klasse met die naam</target>
+      </trans-unit>
       
       
     </body>

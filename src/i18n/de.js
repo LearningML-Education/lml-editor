@@ -81,6 +81,7 @@
 's933f2ff188367947': `Sie müssen zuerst ein Modell erstellen`,
 's96668830629e0dfc': `Hochladen`,
 's9be39b2034bf6444': `Ungültiger Eintrag`,
+'s5b48de38503f90f8': `Es gibt bereits eine Klasse mit diesem Namen`,
 's9ecedef91b8ea781': `Bringen Sie dem Computer bei, Geräusche zu erkennen`,
 's9edd996e35665cd5': `Bildrecognition`,
 'sa4a8a29de42efe18': `Datensatz von Ihrem Computer hochladen`,

@@ -81,6 +81,7 @@
 's933f2ff188367947': `Devi prima costruire un modello`,
 's96668830629e0dfc': `Carica`,
 's9be39b2034bf6444': `Voce non valida`,
+'s5b48de38503f90f8': `Esiste già una classe con questo nome`,
 's9ecedef91b8ea781': `Insegna al computer a riconoscere i suoni`,
 's9edd996e35665cd5': `Riconoscimento delle immagini`,
 'sa4a8a29de42efe18': `Carica il dataset dal tuo computer`,
