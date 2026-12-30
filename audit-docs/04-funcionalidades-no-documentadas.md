@@ -48,7 +48,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-05: En producción, cargar un dataset no descarta el modelo entrenado
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2026-12-30 en [`bf121cd`](https://github.com/LearningML-Education/lml-editor/commit/bf121cd651e468edc59a4530336c7eb1017e5dfe) (T-18)
 - **Documentación afectada:** Usuario · **Confianza:** alto
 - **Comportamiento:** Al cargar datos se pide reiniciar el algoritmo con `constructor.name`. En la build minificada las clases tienen otro nombre, ninguna condición coincide y se conserva el modelo anterior; en desarrollo sí se reinicia.
 - **Evidencia:** [file-menu.js:169-175](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/main-menu/file-menu.js#L169-L175), [lml-app.js:272-285](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/lml-app.js#L272-L285)

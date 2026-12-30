@@ -42,7 +42,12 @@ export class ModelLearn extends LitElement {
   _datasetConsumer = new ContextConsumer(this, { context: datasetContext, subscribe: true });
   _featuresConsumer = new ContextConsumer(this, { context: featuresContext, subscribe: true });
   _encoderComsumer = new ContextConsumer(this, { context: encodingContext, subscribe: true });
-  _modelConsumer = new ContextConsumer(this, { context: modelContext, subscribe: true });
+  _modelConsumer = new ContextConsumer(this, {
+    context: modelContext,
+    subscribe: true,
+    // Un modelo nuevo está sin entrenar.
+    callback: () => { this.modelHasBeenTrained = false; }
+  });
 
   bcEditor = new BroadcastChannel('lml-editor');
 
