@@ -6,8 +6,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 2 |
-| Pendiente | 26 |
+| Corregido | 4 |
+| Pendiente | 24 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -48,10 +48,10 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 
 | Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
 |---|---|---|---|---|---|---|---|
-| T-18 | Pendiente | Reiniciar el algoritmo con `getAlgorithmName()` | `file-menu.js`, prueba | UND-05 | Ninguna | bajo | En la build, cargar datos descarta el modelo previo |
+| T-18 | Corregido | Reiniciar el algoritmo con `getAlgorithmName()` | `file-menu.js`, prueba | UND-05 | Ninguna | bajo | En la build, cargar datos descarta el modelo previo |
 | T-19 | Pendiente | Corregir el paso de idioma a Scratch | `main-menu.js`, `deploy.yml`, `Dockerfile`, `README.md` | DIV-11 | Ninguna | bajo | La URL contiene un único `?locale=xx` |
 | T-20 | Pendiente | Permitir guardar en modo servidor y delimitar su alcance | `lml-algorithms-bridge.js`, `README.md`, pruebas | DIV-05, UND-14 | Definir formato con la API | medio | Guardar funciona y el README dice qué queda en local |
-| T-21 | Pendiente | Propagar el nombre del dataset cargado | `file-menu.js`, `dataset-manager.js`, prueba | DIV-16 | Ninguna | bajo | El campo muestra el nombre tras cargar |
+| T-21 | Corregido | Propagar el nombre del dataset cargado | `file-menu.js`, `dataset-manager.js`, prueba | DIV-16 | Ninguna | bajo | El campo muestra el nombre tras cargar |
 | T-22 | Pendiente | Reproducir la desincronización del selector de algoritmo | `model-learn.js`, prueba | UND-15 | Ninguna | bajo | Se confirma o descarta con una prueba |
 
 ## Bloque 5: idiomas y documentación de usuario
@@ -68,6 +68,19 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2026-12-30: T-18 y T-21, estado del editor al cargar un dataset (UND-05 y DIV-16)
+
+- **Commit:** [`bf121cd`](https://github.com/LearningML-Education/lml-editor/commit/bf121cd651e468edc59a4530336c7eb1017e5dfe).
+- **T-18:** al cargar datos se descarta el modelo anterior también en producción. El algoritmo se identifica con `getAlgorithmName()` y no con el nombre de la clase, que cambia al minificar. También se retiran el aviso de «modelo entrenado» y los resultados de la última clasificación, que seguían en pantalla. Lo mismo ocurre al cambiar de algoritmo, que ya descartaba el modelo.
+- **T-21:** el campo muestra el nombre del dataset cargado, aunque antes se hubiera escrito otro.
+- **Además:** volver a elegir el mismo fichero no hacía nada, porque el navegador no emite `change`. Ahora se carga de nuevo.
+- **Archivos:** `file-menu.js`, `input-menu.js`, `model-learn.js`, `model-eval.js` y `tests/e2e/load-dataset-state.spec.js` (nuevo).
+- **Comprobado:** builds de producción de antes y después en Chromium, con los tres algoritmos; las 2 pruebas nuevas fallan sin el arreglo y pasan con él; 33 pruebas de Bun correctas. En la suite E2E completa pasaron 10 de 11: falló la de insectos porque la descarga de Bulma agotó el tiempo de espera. Repetida 4 veces, pasó las 4.
+- **Queda pendiente:**
+    - `remove-label` sin `composed` y la documentación de eventos (DIV-16).
+    - `localStorage` conserva el modelo anterior hasta el siguiente entrenamiento, y Scratch lo lee de ahí. Visto en el código, sin reproducir.
+    - Los E2E dependen de la red real (Bulma en jsDelivr, UND-07), en contra de `AGENTS.md`. Si esa descarga falla, la barra de resultados tampoco se ve en la web.
 
 ### 2026-12-30: T-01 y T-02, pérdidas de datos (UND-01 y UND-02)
 

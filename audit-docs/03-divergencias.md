@@ -177,7 +177,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-16: Eventos y Shadow DOM no siguen la convención, con un efecto visible
 
-- **Estado:** Pendiente
+- **Estado:** En curso. El nombre del proyecto se corrigió el 2026-12-30 en [`bf121cd`](https://github.com/LearningML-Education/lml-editor/commit/bf121cd651e468edc59a4530336c7eb1017e5dfe) (T-21); quedan `remove-label` sin `composed` y la documentación de eventos
 - **Categoría:** PARCIAL · **Confianza:** medio · **Esfuerzo:** bajo
 - **Afirmación documental:** Emitir eventos con `bubbles` y `composed`, documentar su `detail` y usar Shadow DOM de forma consistente.
 - **Comportamiento implementado:** `change-input-name` y `remove-label` se emiten sin `composed`. El primero no sale del Shadow DOM de `main-menu`, cuyo oyente está en el propio elemento: al cargar un dataset, el campo de nombre no se actualiza. `model-learn` usa Light DOM a propósito (motivo comentado en el código). No hay documentación de eventos.

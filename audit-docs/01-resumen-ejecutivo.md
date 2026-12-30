@@ -6,13 +6,13 @@ Commit auditado: [`8b7cb4f`](https://github.com/LearningML-Education/lml-editor/
 
 Actualizado el 2026-12-30.
 
-| Hallazgos | Total | Corregidos | Pendientes |
-|---|---|---|---|
-| Divergencias (DIV) | 21 | 0 | 21 |
-| Sin documentar (UND) | 18 | 2 | 16 |
-| **Total** | 39 | 2 | 37 |
+| Hallazgos | Total | Corregidos | En curso | Pendientes |
+|---|---|---|---|---|
+| Divergencias (DIV) | 21 | 0 | 1 | 20 |
+| Sin documentar (UND) | 18 | 3 | 0 | 15 |
+| **Total** | 39 | 3 | 1 | 35 |
 
-Los dos P0 (UND-01 y UND-02) están corregidos en [`4f529db`](https://github.com/LearningML-Education/lml-editor/commit/4f529dbe9fae549449d132b0152a4b4520b12982). Detalle en el [registro de arreglos](05-plan-actualizacion.md#registro-de-arreglos). El resto de este resumen describe el commit auditado, anterior a los arreglos.
+Los dos P0 (UND-01 y UND-02) están corregidos en [`4f529db`](https://github.com/LearningML-Education/lml-editor/commit/4f529dbe9fae549449d132b0152a4b4520b12982). También UND-05, y DIV-16 en parte, en [`bf121cd`](https://github.com/LearningML-Education/lml-editor/commit/bf121cd651e468edc59a4530336c7eb1017e5dfe). Detalle en el [registro de arreglos](05-plan-actualizacion.md#registro-de-arreglos). El resto de este resumen describe el commit auditado, anterior a los arreglos.
 
 ## Conclusión
 
@@ -38,7 +38,7 @@ Hay también 18 comportamientos sin documentar: 2 P0, 5 P1, 8 P2 y 3 P3.
 3. **Licencia contradictoria** (DIV-17, P1). La interfaz prohíbe copiar y modificar; el repositorio es AGPL v3.
 4. **KNN no hace lo que explica la teoría** (DIV-01, P1). Compara direcciones, no distancias, y puede clasificar un punto en la clase lejana.
 5. **Textos con tildes o en griego** (UND-04, P1). Solo se reconocen letras a-z y cifras; en griego no queda ninguna palabra.
-6. **Modelo antiguo tras cargar otros datos** (UND-05, P1). Afecta a la versión publicada, no a la de desarrollo.
+6. **Modelo antiguo tras cargar otros datos** (UND-05, P1, ya corregido). Afecta a la versión publicada, no a la de desarrollo.
 7. **Guías de instalación y Docker inservibles** (DIV-07 y DIV-08, P1). Remiten al repositorio heredado y a una imagen que ya no es de desarrollo.
 8. **Modo servidor incompleto** (DIV-05, P1). No permite guardar el modelo y parte de los algoritmos sigue en local.
 
