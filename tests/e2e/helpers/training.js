@@ -1,43 +1,22 @@
 import { expect } from '@playwright/test';
 
 export const waitForTrainingToFinish = async (page, { timeout = 150_000 } = {}) => {
+  // Locators pierce the Shadow DOM; document.querySelector does not.
   const modelLearn = page.locator('model-learn').first();
-  const apiErrorModal = page.locator('.modal.is-active .modal-card-title').filter({
-    hasText: /No se pueden usar los algoritmos|algorithms/i
-  });
+  const app = page.locator('lml-app');
+  let apiError = '';
 
   await expect
     .poll(async () => {
-      try {
-        return await page.evaluate(() => {
-          const learn = document.querySelector('model-learn');
-          const app = document.querySelector('lml-app');
-          const apiError = String(app?.apiErrorMessage || '').trim();
-          const trained = Boolean(learn?.modelHasBeenTrained);
-          const loading = Boolean(learn?.showModalLearn);
-          const appPage = String(app?.page || '').trim();
-          const inEditor = appPage === 'model-editor'
-            || Boolean(app?.shadowRoot?.querySelector('model-editor'));
-
-          return {
-            trained,
-            loading,
-            apiError,
-            inEditor
-          };
-        });
-      } catch {
-        // Navigation/reload in progress. Keep polling.
-        return { trained: false, loading: true, apiError: '', inEditor: true };
-      }
+      apiError = await app.evaluate((el) => String(el.apiErrorMessage || '').trim());
+      if (apiError) return 'api-error';
+      return (await modelLearn.evaluate((el) => Boolean(el.modelHasBeenTrained)))
+        ? 'trained'
+        : 'training';
     }, { timeout })
-    .toMatchObject({
-      inEditor: true,
-      loading: false
-    });
+    .not.toBe('training');
 
-  if (await apiErrorModal.count()) {
-    const message = (await apiErrorModal.first().textContent())?.trim() || 'No se pueden usar los algoritmos';
-    throw new Error(`Training ended with API error modal: ${message}`);
+  if (apiError) {
+    throw new Error(`Training ended with API error: ${apiError}`);
   }
 };

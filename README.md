@@ -225,6 +225,13 @@ El proyecto usa dos runners de tests:
 - `bun:test` para unitarios, de componentes y de integración ligera.
 - `Playwright` para tests E2E en navegador real.
 
+### Pruebas en los pull requests
+
+El workflow `.github/workflows/test.yml` se ejecuta en cada pull request y en cada cambio en `main`, con dos trabajos independientes:
+
+- **Pruebas y build**: `bun run test` y `bun run build`.
+- **E2E**: `bun run test:e2e`. Si falla, las trazas quedan disponibles en la ejecución como `playwright-traces`.
+
 ### Ejecutar tests unitarios e integración
 
 La forma recomendada de ejecutar la suite de Bun es:

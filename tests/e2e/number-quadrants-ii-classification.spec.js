@@ -69,7 +69,7 @@ test.describe('Number recognition quadrants flow', () => {
     await expect(classIModal).toBeVisible();
     await classIModal.locator('#inputTexts').fill('2,6');
     await classIModal
-      .getByRole('button', { name: /Añadir ejemplos de texto|Add text examples/i })
+      .getByRole('button', { name: /Añadir ejemplos num[eé]ricos|Add numeric examples/i })
       .first()
       .click();
 
