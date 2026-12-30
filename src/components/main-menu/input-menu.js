@@ -18,15 +18,22 @@ export class InputMenu extends LitElement {
   }
 
   changeFileName(e){
-    console.log(e);
-    this._dataTypeConsumer.value.name = e.target.value;
+    const name = e.target.value;
+    this._dataTypeConsumer.value.name = name;
+
+    // detail: string con el nombre del proyecto
+    this.dispatchEvent(new CustomEvent('change-input-name', {
+      bubbles: true,
+      composed: true,
+      detail: name
+    }));
   }
 
   render() {
 
     return html`
     <div class="navbar-item">
-      <input class="input" @change=${this.changeFileName} type="text" size="10" placeholder="${msg('Model name')}" value="${this.name}">
+      <input class="input" @change=${this.changeFileName} type="text" size="10" placeholder="${msg('Model name')}" .value=${this.name ?? ''}>
     </div>
         `
   }

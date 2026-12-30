@@ -165,15 +165,19 @@ export class FileMenu extends LitElement {
       dataType.dimension = parsed.dimension;
     }
 
+    // detail: string con el nombre del proyecto
     this.dispatchEvent(new CustomEvent('change-input-name', {
       bubbles: true,
+      composed: true,
       detail: name
     }));
 
+    // Descarta el modelo entrenado con los datos anteriores. No sirve
+    // constructor.name: la build minificada cambia el nombre de las clases.
     this.dispatchEvent(new CustomEvent('change-algorithm', {
       bubbles: true,
       composed: true,
-      detail: this._modelConsumer.value.constructor.name
+      detail: this._modelConsumer.value.getAlgorithmName()
     }));
 
     const dataset = this._datasetConsumer.value;
@@ -188,6 +192,9 @@ export class FileMenu extends LitElement {
 
     let file = e.target.files[0];
     let inputDataName = file.name.replace(/\.[^/.]+$/, "");
+
+    // Sin esto, elegir otra vez el mismo fichero no emite 'change'.
+    e.target.value = '';
 
     let fileReader = new FileReader();
 

@@ -8,7 +8,12 @@ export class ModelEval extends LitElement {
 
   _dataTypeConsumer = new ContextConsumer(this, { context: dataTypeContext, subscribe: true });
   _encodingConsumer = new ContextConsumer(this, { context: encodingContext, subscribe: true });
-  _modelConsumer = new ContextConsumer(this, { context: modelContext, subscribe: true });
+  _modelConsumer = new ContextConsumer(this, {
+    context: modelContext,
+    subscribe: true,
+    // Los resultados mostrados son del modelo anterior.
+    callback: () => { this.results = []; }
+  });
 
   static properties = {
     imageSrc: { type: String },
