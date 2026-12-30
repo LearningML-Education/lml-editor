@@ -81,6 +81,7 @@
 's933f2ff188367947': `Primer has de construir un model`,
 's96668830629e0dfc': `Carrega`,
 's9be39b2034bf6444': `Entrada no vàlida`,
+'s5b48de38503f90f8': `Ja existeix una classe amb aquest nom`,
 's9ecedef91b8ea781': `Ensenya l'ordinador a reconèixer sons`,
 's9edd996e35665cd5': `Reconeixement d'imatges`,
 'sa4a8a29de42efe18': `Carrega el conjunt de dades des del teu ordinador`,

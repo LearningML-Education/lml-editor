@@ -81,6 +81,7 @@
 's933f2ff188367947': `Tienes que construir un modelo primero`,
 's96668830629e0dfc': `Subir`,
 's9be39b2034bf6444': `Entrada no válida`,
+'s5b48de38503f90f8': `Ya existe una clase con ese nombre`,
 's9ecedef91b8ea781': `Enseña al ordenador a reconocer sonidos`,
 's9edd996e35665cd5': `Reconocimiento de imágenes`,
 'sa4a8a29de42efe18': `Subir conjunto de datos desde tu ordenador`,

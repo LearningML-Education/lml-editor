@@ -5,6 +5,7 @@ import { ContextConsumer } from '@lit/context';
 import { datasetContext, dataTypeContext, modelContext } from '../../contexts.js';
 import { saveAs } from 'file-saver-es';
 import { buildVocabulary } from '../../services/lml-algorithms-bridge.js';
+import { parseDataset } from '../../utils/dataset.js';
 
 const exampleDatasetModules = import.meta.glob('/examples/datasets/*.json', {
   query: '?raw',
@@ -144,79 +145,43 @@ export class FileMenu extends LitElement {
     })
   }
 
-  truncateNumbers(numbersCSV){
-    let numbers = [];
-    let numbersString = numbersCSV.split(",");
-    for(let numberString of numbersString){
-      numbers.push(parseFloat(numberString).toFixed(4));
-    }
+  loadDataset(contents, name) {
+    let parsed;
 
-    return numbers.join(",");
-  }
-
-  loadDataset(file) {
-    let inputData;
-
-    // Eliminamos todos los datos del dataset
-    for(let k of this._datasetConsumer.value.keys()){
-      this._datasetConsumer.value.delete(k);
-    }
-
+    // Se interpreta el fichero completo antes de tocar el dataset actual: si es
+    // erróneo, el usuario conserva los datos que tenía.
     try {
-      inputData = JSON.parse(file);
-      this._dataTypeConsumer.value.type = inputData.type;
-
-      const event = new CustomEvent('change-algorithm', {
-        bubbles: true,
-        composed: true,
-        detail: this._modelConsumer.value.constructor.name
-      });
-  
-      this.dispatchEvent(event);
-
-      Object.keys(inputData.data).forEach(key => {        
-        let data = inputData.data[key];
-        for (let d of data) {
-          if (!this._datasetConsumer.value.has(key)){
-            this._datasetConsumer.value.set(key, new Set());
-          }  
-          if(d == "") continue;
-
-          if (this._dataTypeConsumer.value.type == 'numerical') {
-              d = this.truncateNumbers(d);
-              this._dataTypeConsumer.value.dimension = d.split(",").length;
-          }
-          
-          if(this._dataTypeConsumer.value.type == 'audio'){
-            console.log("load audio");
-            let floatRawAudioData = new Float32Array(Object.values(d.rawAudio.data));
-            let floatSpectrogramData = new Float32Array(Object.values(d.spectrogram.data));
-            d = {
-              rawAudio: {
-                data: floatRawAudioData,
-                sampleRateHz: d.rawAudio.sampleRateHz
-              },
-              spectrogram: {
-                data: floatSpectrogramData,
-                frameSize: d.spectrogram.frameSize
-              }
-            }
-            //d = new Float32Array(Object.values(d));
-          }
-          
-          this._datasetConsumer.value.get(key).add(d);
-        }
-      });
-
-      let bc = new BroadcastChannel('lml-internal');
-      bc.postMessage('requestUpdate');
-    }
-    catch {
+      parsed = parseDataset(contents);
+    } catch (error) {
+      console.error(error);
       alert("Fichero erróneo. No puedo interpretar ese fichero. ¿Seguro que está bien construido?");
+      return;
     }
 
-    console.log(this._datasetConsumer.value);
-  
+    const dataType = this._dataTypeConsumer.value;
+    dataType.type = parsed.type;
+    dataType.name = name;
+    if (parsed.dimension !== null) {
+      dataType.dimension = parsed.dimension;
+    }
+
+    this.dispatchEvent(new CustomEvent('change-input-name', {
+      bubbles: true,
+      detail: name
+    }));
+
+    this.dispatchEvent(new CustomEvent('change-algorithm', {
+      bubbles: true,
+      composed: true,
+      detail: this._modelConsumer.value.constructor.name
+    }));
+
+    const dataset = this._datasetConsumer.value;
+    dataset.clear();
+    parsed.classes.forEach((examples, label) => dataset.set(label, examples));
+
+    const bc = new BroadcastChannel('lml-internal');
+    bc.postMessage('requestUpdate');
   }
 
   onLoaded(e) {
@@ -224,19 +189,12 @@ export class FileMenu extends LitElement {
     let file = e.target.files[0];
     let inputDataName = file.name.replace(/\.[^/.]+$/, "");
 
-    this._dataTypeConsumer.value.name = inputDataName;
-
-    this.dispatchEvent(new CustomEvent('change-input-name', {
-      bubbles: true,
-      detail: inputDataName
-    }));
-
     let fileReader = new FileReader();
 
     fileReader.readAsText(file);
 
     fileReader.onload = (e) => {
-      this.loadDataset(fileReader.result.toString());
+      this.loadDataset(fileReader.result.toString(), inputDataName);
     }
 
   }
@@ -249,15 +207,7 @@ export class FileMenu extends LitElement {
   loadExampleDataset(example) {
     if (!example) return;
     this.closeDropdown();
-    const inputDataName = example.name;
-    this._dataTypeConsumer.value.name = inputDataName;
-
-    this.dispatchEvent(new CustomEvent('change-input-name', {
-      bubbles: true,
-      detail: inputDataName
-    }));
-
-    this.loadDataset(example.contents);
+    this.loadDataset(example.contents, example.name);
   }
 
   toggleDropdown(event) {

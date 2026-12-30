@@ -81,6 +81,7 @@
 's933f2ff188367947': `U moet eerst een model bouwen`,
 's96668830629e0dfc': `Uploaden`,
 's9be39b2034bf6444': `Ongeldige invoer`,
+'s5b48de38503f90f8': `Er bestaat al een klasse met die naam`,
 's9ecedef91b8ea781': `Leer de computer geluiden te herkennen`,
 's9edd996e35665cd5': `Beeldherkenning`,
 'sa4a8a29de42efe18': `Dataset uploaden vanaf uw computer`,

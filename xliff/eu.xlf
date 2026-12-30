@@ -458,6 +458,10 @@
   <source>The theory about this algorithm</source>
   <target>Algoritmo honi buruzko teoria</target>
 </trans-unit>
+      <trans-unit id="s5b48de38503f90f8">
+        <source>There is already a class with that name</source>
+        <target>Badago izen hori duen klase bat</target>
+      </trans-unit>
       
      
     </body>

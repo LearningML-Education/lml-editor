@@ -5,6 +5,7 @@ import { dataTypeContext, datasetContext } from '../../contexts.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { collectExample, playRawAudio } from '../../services/lml-algorithms-bridge.js';
 import { assetUrl } from '../../utils/assetPaths.js';
+import { renameClass } from '../../utils/dataset.js';
 
 
 export class DatasetManager extends LitElement {
@@ -42,13 +43,12 @@ export class DatasetManager extends LitElement {
 
   editlabelName() {
     if (this.editinglabelName) {
-      let oldLabel = this.labelName;
-      this.labelName = this.querySelector("#inputlabelName").value;
-      if (this._datasetConsumer.value.has(oldLabel) && oldLabel != this.labelName) {
-        this._datasetConsumer.value.set(this.labelName,
-          this._datasetConsumer.value.get(oldLabel));
-        this._datasetConsumer.value.delete(oldLabel);
+      const newLabel = this.querySelector("#inputlabelName").value;
+      if (!renameClass(this._datasetConsumer.value, this.labelName, newLabel)) {
+        alert(msg("There is already a class with that name"));
+        return;
       }
+      this.labelName = newLabel;
       console.log(this._datasetConsumer.value);
     }
     this.editinglabelName = !this.editinglabelName;

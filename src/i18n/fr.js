@@ -81,6 +81,7 @@
 's933f2ff188367947': `Vous devez d'abord créer un modèle`,
 's96668830629e0dfc': `Téléverser`,
 's9be39b2034bf6444': `Entrée invalide`,
+'s5b48de38503f90f8': `Il existe déjà une classe portant ce nom`,
 's9ecedef91b8ea781': `Apprenez à l'ordinateur à reconnaître les sons`,
 's9edd996e35665cd5': `Reconnaissance d'image`,
 'sa4a8a29de42efe18': `Téléchargez un ensemble de données depuis votre ordinateur`,

@@ -81,6 +81,7 @@
 's933f2ff188367947': `Você tem que construir um modelo primeiro`,
 's96668830629e0dfc': `Carregar`,
 's9be39b2034bf6444': `Entrada inválida`,
+'s5b48de38503f90f8': `Já existe uma classe com esse nome`,
 's9ecedef91b8ea781': `Ensine o computador a reconhecer sons`,
 's9edd996e35665cd5': `Reconhecimento de imagem`,
 'sa4a8a29de42efe18': `Carregar conjunto de dados do seu computador`,
