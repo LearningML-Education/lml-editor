@@ -1,0 +1,88 @@
+# Plan de actualización
+
+Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van por orden recomendado y cada tarea cabe en un cambio independiente. Todos los hallazgos tienen al menos una tarea.
+
+## Estado
+
+| Estado | Tareas |
+|---|---|
+| Corregido | 2 |
+| Pendiente | 26 |
+| **Total** | 28 |
+
+Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
+
+## Bloque 1: evitar pérdidas de datos y contradicciones legales
+
+| Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
+|---|---|---|---|---|---|---|---|
+| T-01 | Corregido | Validar el fichero antes de vaciar el dataset | `file-menu.js`, prueba nueva | UND-01 | Ninguna | bajo | Cargar un JSON inválido deja el dataset intacto; hay una prueba que lo cubre |
+| T-02 | Corregido | Impedir o confirmar el renombrado a una clase existente | `dataset-manager.js`, prueba nueva | UND-02 | Decidir si se bloquea o se fusiona | bajo | Ningún ejemplo desaparece sin confirmación |
+| T-03 | Pendiente | Unificar la licencia | `footer-copyright.js`, `about-menu.js`, `README.md`, `package.json` | DIV-17 | Decisión del titular | bajo | Todos los textos remiten a la misma licencia; la marca se trata aparte |
+
+## Bloque 2: guías de desarrollo
+
+| Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
+|---|---|---|---|---|---|---|---|
+| T-04 | Pendiente | Reescribir clonado e instalación | `README.md` | DIV-08 | Decidir de dónde se clona `lml-algorithms` | bajo | Los comandos funcionan en una carpeta vacía |
+| T-05 | Pendiente | Corregir o retirar la guía Docker de desarrollo | `README.md` | DIV-07 | Decidir si se remite a `lml-dev` | bajo | La guía abre un Vite funcional o ya no existe |
+| T-06 | Pendiente | Corregir tabla de variables y `.env.dist` | `README.md`, `.env.dist`, `Dockerfile` | DIV-06, DIV-18 | Decidir el modo por defecto | bajo | Cada valor documentado coincide con Vite, Docker y `.env.dist` |
+| T-07 | Pendiente | Actualizar el despliegue de Scratch | `README.md` | DIV-10 | Confirmar el flujo en `lml-scratch-gui` | bajo | El README cita workflows existentes |
+| T-08 | Pendiente | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
+| T-09 | Pendiente | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
+| T-10 | Pendiente | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13, UND-14 | Ninguna | medio | Describe componentes, modelos, contrato con Scratch y API |
+| T-11 | Pendiente | Aclarar las referencias del CHANGELOG | `CHANGELOG.md` | DIV-14 | Decidir si se remapean los hashes | medio | Los hashes existen o una nota explica su origen |
+
+## Bloque 3: algoritmos y pedagogía
+
+| Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
+|---|---|---|---|---|---|---|---|
+| T-12 | Pendiente | Decidir la medida de KNN y aplicarla | Librería `lml-algorithms` o `algorithm-theory/knn.*.md` | DIV-01 | Decisión pedagógica; Scratch comparte la librería | medio | El caso (2, 1.2) da lo que la teoría predice |
+| T-13 | Pendiente | Corregir el dibujo de KNN | `algorithm-theory/knn.*.md` (11) | DIV-02 | Conviene tras decidir la medida | bajo | Las líneas unen los 5 más cercanos y el resultado coincide con el texto |
+| T-14 | Pendiente | Explicar la variante gaussiana de Naive Bayes | `algorithm-theory/naive-bayes.*.md` (11) | DIV-03 | Decisión pedagógica | medio | Se distingue el ejemplo por conteo del cálculo real |
+| T-15 | Pendiente | Corregir Softmax | `algorithm-theory/neural-network.*.md` (11) | DIV-04 | Ninguna | bajo | El tercer valor es 4 %, en texto y dibujo |
+| T-16 | Pendiente | Admitir letras de los idiomas ofrecidos en textos | Librería `lml-algorithms`, pruebas | UND-04 | Compatibilidad con modelos guardados y con Scratch | medio | Español y griego conservan sus palabras |
+| T-17 | Pendiente | Limitar o tratar el 100 % de validación | `model-learn.js`, prueba | DIV-19 | Ninguna | bajo | No aparece una matriz vacía |
+
+## Bloque 4: funcionamiento del editor
+
+| Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
+|---|---|---|---|---|---|---|---|
+| T-18 | Pendiente | Reiniciar el algoritmo con `getAlgorithmName()` | `file-menu.js`, prueba | UND-05 | Ninguna | bajo | En la build, cargar datos descarta el modelo previo |
+| T-19 | Pendiente | Corregir el paso de idioma a Scratch | `main-menu.js`, `deploy.yml`, `Dockerfile`, `README.md` | DIV-11 | Ninguna | bajo | La URL contiene un único `?locale=xx` |
+| T-20 | Pendiente | Permitir guardar en modo servidor y delimitar su alcance | `lml-algorithms-bridge.js`, `README.md`, pruebas | DIV-05, UND-14 | Definir formato con la API | medio | Guardar funciona y el README dice qué queda en local |
+| T-21 | Pendiente | Propagar el nombre del dataset cargado | `file-menu.js`, `dataset-manager.js`, prueba | DIV-16 | Ninguna | bajo | El campo muestra el nombre tras cargar |
+| T-22 | Pendiente | Reproducir la desincronización del selector de algoritmo | `model-learn.js`, prueba | UND-15 | Ninguna | bajo | Se confirma o descarta con una prueba |
+
+## Bloque 5: idiomas y documentación de usuario
+
+| Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
+|---|---|---|---|---|---|---|---|
+| T-23 | Pendiente | Extraer y traducir las 18 cadenas | `xliff/*`, `src/i18n/*` | DIV-13 | Traducción a 10 idiomas | medio | Ninguna cadena `msg()` falta en XLIFF |
+| T-24 | Pendiente | Traducir la ayuda breve y añadir francés | `algorithm-help/*`, `model-learn.js` | DIV-12 | Tras decidir KNN y Naive Bayes | medio | Ninguna traducción es idéntica al inglés |
+| T-25 | Pendiente | Pasar los avisos fijos al sistema de traducción | `file-menu.js`, bridge, `model-eval.js`, `lml-app.js` | UND-16 | Antes de la extracción | bajo | No quedan avisos fijos |
+| T-26 | Pendiente | Escribir una guía breve de uso y datos | Ubicación por decidir (repo o manual externo) | UND-03, UND-06, UND-08, UND-09, UND-10, UND-11, UND-17 | Contrastar con el manual externo | medio | Cubre guardado, formatos, mínimos y playground |
+| T-27 | Pendiente | Informar sobre servicios externos | `README.md` y aviso de privacidad | UND-07 | Decisión del responsable | bajo | Se enumeran los servicios y su finalidad |
+| T-28 | Pendiente | Revisar y retirar restos sin uso | Ficheros de UND-18 | UND-18 | Confirmar que nadie los usa | bajo | La build y las pruebas pasan sin ellos |
+
+## Registro de arreglos
+
+Del más reciente al más antiguo.
+
+### 2026-12-30: T-01 y T-02, pérdidas de datos (UND-01 y UND-02)
+
+- **Commit:** [`4f529db`](https://github.com/LearningML-Education/lml-editor/commit/4f529dbe9fae549449d132b0152a4b4520b12982).
+- **T-01:** el fichero se interpreta completo antes de tocar el dataset. Si es erróneo, se avisa y se conservan los ejemplos, el tipo de datos y el nombre del proyecto.
+- **T-02:** renombrar una clase con un nombre ya usado se bloquea con un aviso y el campo sigue abierto. Se eligió bloquear y no fusionar porque la fusión no se puede deshacer.
+- **Archivos:** `src/utils/dataset.js` (nuevo), `src/components/main-menu/file-menu.js`, `src/components/model-editor/dataset-manager.js`, `xliff/*` y `src/i18n/*` (aviso nuevo en 10 idiomas), `tests/unit/dataset.test.js` (nuevo).
+- **Comprobado:** 33 pruebas de Bun correctas, 15 de ellas nuevas; ambos casos en Chromium sobre la build de producción; 4 de los 9 E2E, los que cargan datasets. Los otros 5 no se ejecutaron.
+- **Queda pendiente:** revisar las traducciones del aviso nuevo. El aviso de fichero erróneo sigue solo en español (UND-16) y cargar datos en producción no descarta el modelo anterior (UND-05).
+
+## Cómo registrar un arreglo
+
+1. Cambiar el **Estado** de la tarea y los totales en este documento.
+2. Añadir una entrada al registro: commit, cambio, archivos, comprobaciones y lo que queda pendiente.
+3. Cambiar el **Estado** del hallazgo en `03-divergencias.md` o `04-funcionalidades-no-documentadas.md`. Si solo se resuelve una parte, dejarlo **En curso**.
+4. Actualizar la tabla de avance de `01-resumen-ejecutivo.md`.
+
+La matriz (`02`), la metodología (`06`) y el porcentaje de coincidencia no cambian: son la foto del commit auditado. Para obtener cifras nuevas hay que repetir la auditoría sobre otro commit.
