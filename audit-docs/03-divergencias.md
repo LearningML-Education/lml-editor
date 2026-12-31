@@ -215,7 +215,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-04: El ejemplo de Softmax redondea mal
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2026-12-31 en [`be1ab60`](https://github.com/LearningML-Education/lml-editor/commit/be1ab60b0217e11098cde22f55d063422dab33e8) (T-15)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Softmax de 3, 1 y 0 da 84 %, 11 % y 5 %.
 - **Comportamiento implementado:** Da 84,4 %, 11,4 % y 4,2 %: el último valor es 4 %.
