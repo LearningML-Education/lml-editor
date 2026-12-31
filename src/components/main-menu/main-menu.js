@@ -4,6 +4,7 @@ import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { ContextConsumer } from '@lit/context';
 import { modelContext, dataTypeContext } from '../../contexts';
 import { assetUrl } from '../../utils/assetPaths.js';
+import { buildScratchUrl } from '../../utils/scratch-url.js';
 import packageJson from '../../../package.json';
 import './language-menu';
 import './file-menu';
@@ -47,11 +48,7 @@ export class MainMenu extends LitElement {
         const url = new URL(window.location.href);
         const locale = url.searchParams.get('locale');
 
-        let urlScratch = process.env.URL_SCRATCH;
-        
-        if (locale != null) {
-            urlScratch += '?locale=' + locale;
-        }
+        const urlScratch = buildScratchUrl(process.env.URL_SCRATCH, locale, url);
         
         if (!this.scratchWindow || this.scratchWindow.closed) {            
             this.scratchWindow = window.open(urlScratch, 'scratch');           
