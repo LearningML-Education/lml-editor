@@ -6,8 +6,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 8 |
-| Pendiente | 20 |
+| Corregido | 9 |
+| Pendiente | 19 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -29,7 +29,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-06 | Pendiente | Corregir tabla de variables y `.env.dist` | `README.md`, `.env.dist`, `Dockerfile` | DIV-06, DIV-18 | Decidir el modo por defecto | bajo | Cada valor documentado coincide con Vite, Docker y `.env.dist` |
 | T-07 | Pendiente | Actualizar el despliegue de Scratch | `README.md` | DIV-10 | Confirmar el flujo en `lml-scratch-gui` | bajo | El README cita workflows existentes |
 | T-08 | Pendiente | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
-| T-09 | Pendiente | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
+| T-09 | Corregido | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
 | T-10 | Pendiente | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13, UND-14 | Ninguna | medio | Describe componentes, modelos, contrato con Scratch y API |
 | T-11 | Pendiente | Aclarar las referencias del CHANGELOG | `CHANGELOG.md` | DIV-14 | Decidir si se remapean los hashes | medio | Los hashes existen o una nota explica su origen |
 
@@ -68,6 +68,16 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2026-12-31: T-09, versiones de las dependencias (DIV-21)
+
+- **Commit:** [`51af5f1`](https://github.com/LearningML-Education/lml-editor/commit/51af5f12bdc1542573a53e5ae67b20b0dae1c1de).
+- **Cambio:** `bun.lock` se versiona. La imagen Docker instala con `--frozen-lockfile`, como ya hacían las pruebas y el despliegue.
+- **Versiones:** no cambia ninguna. El archivo es idéntico al que genera hoy Bun 1.3.6 desde cero.
+- **Duda resuelta:** sin `bun.lock`, `bun install --frozen-lockfile` termina bien y sin avisar, así que hasta ahora no fijaba nada.
+- **Archivos:** `bun.lock` (nuevo), `.gitignore`, `Dockerfile` y `README.md`.
+- **Comprobado:** en una copia limpia con Bun 1.3.6, la instalación congelada, las pruebas y la build son correctas; si `package.json` cambia sin actualizar `bun.lock`, la instalación falla.
+- **Sin comprobar:** no se ha construido la imagen Docker.
 
 ### 2026-12-31: T-15, ejemplo de Softmax (DIV-04)
 

@@ -143,6 +143,12 @@ bun run dev
 
 Con esto se tiene la aplicación corriendo en http://localhost:5173
 
+### Versiones de las dependencias
+
+`bun.lock` fija la versión exacta de cada dependencia y está en el repositorio. Las pruebas de los pull requests, el despliegue y la imagen Docker instalan con `--frozen-lockfile`, que falla si `bun.lock` no corresponde a `package.json`.
+
+Al añadir o actualizar una dependencia (`bun add`, `bun update`), incluir en el commit `package.json` y `bun.lock`.
+
 ### Dev: Scratch bajo el mismo dominio (localStorage compartido)
 
 En desarrollo, Scratch suele correr en otro puerto (por ejemplo 8601). Para compartir `localStorage` con el editor (Vite en 5173), el dev server hace proxy de Scratch bajo `/scratch/`, de modo que ambos quedan en el mismo origen.
