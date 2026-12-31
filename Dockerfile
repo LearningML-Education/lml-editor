@@ -10,7 +10,7 @@ ARG FORCE_CPU_BACKEND_CHROME=false
 
 WORKDIR /app
 COPY . /app
-RUN bun install && bun run build
+RUN bun install --frozen-lockfile && bun run build
 
 FROM nginx
 COPY --from=builder /app/dist /usr/share/nginx/html
