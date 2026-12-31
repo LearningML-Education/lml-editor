@@ -6,8 +6,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 9 |
-| Pendiente | 19 |
+| Corregido | 11 |
+| Pendiente | 17 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -58,9 +58,9 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 
 | Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
 |---|---|---|---|---|---|---|---|
-| T-23 | Pendiente | Extraer y traducir las 18 cadenas | `xliff/*`, `src/i18n/*` | DIV-13 | Traducción a 10 idiomas | medio | Ninguna cadena `msg()` falta en XLIFF |
+| T-23 | Corregido | Extraer y traducir las 18 cadenas | `xliff/*`, `src/i18n/*` | DIV-13 | Traducción a 10 idiomas | medio | Ninguna cadena `msg()` falta en XLIFF |
 | T-24 | Pendiente | Traducir la ayuda breve y añadir francés | `algorithm-help/*`, `model-learn.js` | DIV-12 | Tras decidir KNN y Naive Bayes | medio | Ninguna traducción es idéntica al inglés |
-| T-25 | Pendiente | Pasar los avisos fijos al sistema de traducción | `file-menu.js`, bridge, `model-eval.js`, `lml-app.js` | UND-16 | Antes de la extracción | bajo | No quedan avisos fijos |
+| T-25 | Corregido | Pasar los avisos fijos al sistema de traducción | `file-menu.js`, bridge, `model-eval.js`, `lml-app.js` | UND-16 | Antes de la extracción | bajo | No quedan avisos fijos |
 | T-26 | Pendiente | Escribir una guía breve de uso y datos | Ubicación por decidir (repo o manual externo) | UND-03, UND-06, UND-08, UND-09, UND-10, UND-11, UND-17 | Contrastar con el manual externo | medio | Cubre guardado, formatos, mínimos y playground |
 | T-27 | Pendiente | Informar sobre servicios externos | `README.md` y aviso de privacidad | UND-07 | Decisión del responsable | bajo | Se enumeran los servicios y su finalidad |
 | T-28 | Pendiente | Revisar y retirar restos sin uso | Ficheros de UND-18 | UND-18 | Confirmar que nadie los usa | bajo | La build y las pruebas pasan sin ellos |
@@ -68,6 +68,16 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2026-12-31: T-23 y T-25, textos sin traducir (DIV-13, UND-16)
+
+- **Commit:** [`b031efa`](https://github.com/LearningML-Education/lml-editor/commit/b031efad65ef37265f5adc660b67ebd70ab33fc0).
+- **Cambio:** los 18 textos que faltaban en los XLIFF y 14 que estaban escritos a mano (avisos de la API, fichero erróneo, Naive Bayes, textos de ayuda de dos casillas y `Batch`) se traducen a los 10 idiomas. Se retira `Validation`, sin uso.
+- **También:** «Learn about … on ML playground», que seguía en inglés en gl, eu, de, el y nl.
+- **Archivos:** `lml-algorithms-bridge.js`, `lml-app.js`, `file-menu.js`, `dataset-manager.js`, `model-eval.js`, `model-learn.js`, `xliff/*` y `src/i18n/*`.
+- **Pruebas nuevas:** `tests/unit/translations.test.js` falla si un texto `msg()` no está traducido y compilado en algún idioma; `tests/integration/api-errors.spec.js` y `tests/e2e/translated-messages.spec.js` comprueban los avisos en inglés y español.
+- **Comprobado:** la prueba de traducciones falla en los 10 idiomas con los XLIFF anteriores; 76 pruebas de Bun y 25 E2E correctas; en la build de producción, los textos nuevos se ven traducidos en los 11 idiomas.
+- **Queda pendiente:** revisión de las traducciones por hablantes de cada idioma; los errores técnicos de `alert(error)` en `model-eval.js`; los textos `alt` y `aria-label` en inglés; y la ayuda breve de los algoritmos (T-24). El pie y «Acerca de» siguen en español: sus textos legales dependen de T-03.
 
 ### 2026-12-31: T-09, versiones de las dependencias (DIV-21)
 
