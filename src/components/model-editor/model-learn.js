@@ -14,6 +14,7 @@ import {
   featuresContext,
   modelContext
 } from '../../contexts.js';
+import { MAX_VALIDATION_PERCENTAGE, usableValidationPercentage } from '../../utils/validation.js';
 import { isSequentialModel as isSequentialModelUtil } from '../../utils/model-kind.js';
 
 
@@ -62,6 +63,7 @@ export class ModelLearn extends LitElement {
     loss: { type: Number },
     learningPercentage: { type: Number },
     percentageForValidation: { type: Number },
+    hasConfusionMatrix: { type: Boolean },
     learningTime: { type: Number },
     showMetricsModal: { type: Boolean },
     historyLegendItems: { type: Array },
@@ -80,6 +82,7 @@ export class ModelLearn extends LitElement {
     this.loss = 0;
     this.learningPercentage = 0;
     this.percentageForValidation = 0;
+    this.hasConfusionMatrix = false;
     this.learningTime = 0;
     this.showMetricsModal = false;
     this.historyLegendItems = [];
@@ -254,9 +257,12 @@ export class ModelLearn extends LitElement {
         return total;
       }
 
+      const totalExamples = totalElementsInDataset(this._datasetConsumer.value);
+      const validationPercentage = usableValidationPercentage(totalExamples, this.percentageForValidation);
+
       let onBatchEnd = null;
       if (this._modelConsumer.value.getAlgorithmName() === 'LMLSequential') {
-        let batchPerEpoch = totalElementsInDataset(this._datasetConsumer.value) / this._modelConsumer.value.hyperparams.batchSize;
+        let batchPerEpoch = totalExamples / this._modelConsumer.value.hyperparams.batchSize;
         let totalIterations = batchPerEpoch * this._modelConsumer.value.hyperparams.epochs;
         let iteration = 0;
         onBatchEnd = (batch, logs) => {
@@ -271,7 +277,7 @@ export class ModelLearn extends LitElement {
         };
       }
 
-      this._modelConsumer.value.train(this._featuresConsumer.value, this.percentageForValidation, onBatchEnd).then(result => {
+      this._modelConsumer.value.train(this._featuresConsumer.value, validationPercentage, onBatchEnd).then(result => {
         console.log(result);
         return result;
       }).then(r => {
@@ -290,7 +296,8 @@ export class ModelLearn extends LitElement {
         return dataForPlotly;
       }).then(d => {
         console.log(d);
-        if (this.advancedMode.enabled && this.percentageForValidation != 0) {
+        this.hasConfusionMatrix = this.advancedMode.enabled && validationPercentage != 0;
+        if (this.hasConfusionMatrix) {
           confusionMatrixPayload = {
             data: this.getReadableConfusionMatrixData(d.data || []),
             layout: this.getReadableConfusionMatrixLayout(d.layout || {})
@@ -810,7 +817,7 @@ export class ModelLearn extends LitElement {
                     : html``}
                 </div>
               ` : html``}
-              ${this.percentageForValidation != 0 ? html`
+              ${this.hasConfusionMatrix ? html`
                 <div>
                   <h6 class="title is-6 mb-2">${msg("Confusion matrix")}</h6>
                   <div style="display:flex;align-items:flex-start;gap:0.65rem;">
@@ -892,7 +899,7 @@ export class ModelLearn extends LitElement {
                 name="percentageforvalidation"
                 type="range"
                 min="0"
-                max="100"
+                max=${MAX_VALIDATION_PERCENTAGE}
                 step="1"
                 .value=${String(this.percentageForValidation)}
                 @input=${(e) => { this.percentageForValidation = e.target.valueAsNumber; }}
