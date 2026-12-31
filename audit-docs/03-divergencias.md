@@ -201,7 +201,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-21: Las compilaciones no son reproducibles: falta el lockfile
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2026-12-31 en [`51af5f1`](https://github.com/LearningML-Education/lml-editor/commit/51af5f12bdc1542573a53e5ae67b20b0dae1c1de) (T-09)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Tests y builds deben ser reproducibles.
 - **Comportamiento implementado:** `bun.lock` está en `.gitignore` y no se versiona, mientras el despliegue ejecuta `bun install --frozen-lockfile` y las dependencias usan rangos `^`.
