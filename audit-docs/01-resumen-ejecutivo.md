@@ -8,11 +8,11 @@ Actualizado el 2026-12-31.
 
 | Hallazgos | Total | Corregidos | En curso | Pendientes |
 |---|---|---|---|---|
-| Divergencias (DIV) | 21 | 1 | 1 | 19 |
+| Divergencias (DIV) | 21 | 2 | 1 | 18 |
 | Sin documentar (UND) | 18 | 3 | 0 | 15 |
-| **Total** | 39 | 4 | 1 | 34 |
+| **Total** | 39 | 5 | 1 | 33 |
 
-Los dos P0 (UND-01 y UND-02) están corregidos en [`4f529db`](https://github.com/LearningML-Education/lml-editor/commit/4f529dbe9fae549449d132b0152a4b4520b12982). También UND-05, y DIV-16 en parte, en [`bf121cd`](https://github.com/LearningML-Education/lml-editor/commit/bf121cd651e468edc59a4530336c7eb1017e5dfe). DIV-11 está corregido en [`d503b56`](https://github.com/LearningML-Education/lml-editor/commit/d503b5639f447707ced19e53b37bfc484d56ab1f). Detalle en el [registro de arreglos](05-plan-actualizacion.md#registro-de-arreglos). El resto de este resumen describe el commit auditado, anterior a los arreglos.
+Los dos P0 (UND-01 y UND-02) están corregidos en [`4f529db`](https://github.com/LearningML-Education/lml-editor/commit/4f529dbe9fae549449d132b0152a4b4520b12982). También UND-05, y DIV-16 en parte, en [`bf121cd`](https://github.com/LearningML-Education/lml-editor/commit/bf121cd651e468edc59a4530336c7eb1017e5dfe). DIV-11 está corregido en [`d503b56`](https://github.com/LearningML-Education/lml-editor/commit/d503b5639f447707ced19e53b37bfc484d56ab1f). DIV-19 está corregido en [`7de771b`](https://github.com/LearningML-Education/lml-editor/commit/7de771b52fdaeae978d084520ea3cfe5c5218e0c). Detalle en el [registro de arreglos](05-plan-actualizacion.md#registro-de-arreglos). El resto de este resumen describe el commit auditado, anterior a los arreglos.
 
 ## Conclusión
 

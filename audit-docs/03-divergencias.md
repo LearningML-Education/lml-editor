@@ -189,7 +189,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-19: Elegir 100 % para validación no reserva ningún dato
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2026-12-31 en [`7de771b`](https://github.com/LearningML-Education/lml-editor/commit/7de771b52fdaeae978d084520ea3cfe5c5218e0c) (T-17)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** El control «porcentaje de muestras para validación» admite de 0 a 100.
 - **Comportamiento implementado:** Con 100 no se divide el conjunto: se entrena con todo, no hay validación y el diálogo muestra una matriz de confusión vacía. Con porcentajes bajos y pocos datos el redondeo hacia abajo también puede dar 0 muestras.

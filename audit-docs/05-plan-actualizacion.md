@@ -6,8 +6,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 5 |
-| Pendiente | 23 |
+| Corregido | 6 |
+| Pendiente | 22 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -42,7 +42,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-14 | Pendiente | Explicar la variante gaussiana de Naive Bayes | `algorithm-theory/naive-bayes.*.md` (11) | DIV-03 | Decisión pedagógica | medio | Se distingue el ejemplo por conteo del cálculo real |
 | T-15 | Pendiente | Corregir Softmax | `algorithm-theory/neural-network.*.md` (11) | DIV-04 | Ninguna | bajo | El tercer valor es 4 %, en texto y dibujo |
 | T-16 | Pendiente | Admitir letras de los idiomas ofrecidos en textos | Librería `lml-algorithms`, pruebas | UND-04 | Compatibilidad con modelos guardados y con Scratch | medio | Español y griego conservan sus palabras |
-| T-17 | Pendiente | Limitar o tratar el 100 % de validación | `model-learn.js`, prueba | DIV-19 | Ninguna | bajo | No aparece una matriz vacía |
+| T-17 | Corregido | Limitar o tratar el 100 % de validación | `model-learn.js`, prueba | DIV-19 | Ninguna | bajo | No aparece una matriz vacía |
 
 ## Bloque 4: funcionamiento del editor
 
@@ -68,6 +68,16 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2026-12-31: T-17, porcentaje de validación (DIV-19)
+
+- **Commit:** [`7de771b`](https://github.com/LearningML-Education/lml-editor/commit/7de771b52fdaeae978d084520ea3cfe5c5218e0c).
+- **Cambio:** el control llega como máximo al 90 %. Si el porcentaje elegido no alcanza para reservar ni un ejemplo, se entrena sin validación y no se muestra la matriz de confusión.
+- **Más grave de lo descrito en DIV-19:** con un porcentaje bajo y pocos datos (por ejemplo, 5 % de 10 ejemplos) no salía una matriz vacía: el entrenamiento fallaba con los tres algoritmos, sin avisar al usuario.
+- **Además:** mover el control después de entrenar ya no hace aparecer una matriz vacía en «View training charts».
+- **Archivos:** `src/utils/validation.js` (nuevo), `model-learn.js`, `tests/unit/validation.test.js` y `tests/e2e/validation-percentage.spec.js` (nuevos).
+- **Comprobado:** las 4 pruebas E2E nuevas fallan sin el arreglo y pasan con él; 43 pruebas de Bun, 16 E2E y la build de producción correctas.
+- **Queda pendiente:** no se avisa al usuario cuando el porcentaje no alcanza para reservar ejemplos. El origen del error está en `lml-algorithms`, que no se ha tocado.
 
 ### 2026-12-31: T-19, idioma al abrir Scratch (DIV-11)
 
