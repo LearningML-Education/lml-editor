@@ -38,11 +38,11 @@ Paso a paso (ejemplo):
    - `Perro = 1.0`
    - `Pájaro = 0.0`
 2. Softmax convierte esto en probabilidades:
-   - `P(Gato) = 84%`
-   - `P(Perro) = 11%`
-   - `P(Pájaro) = 5%`
+   - `P(Gato) = 84.4%`
+   - `P(Perro) = 11.4%`
+   - `P(Pájaro) = 4.2%`
 3. Elegir la probabilidad más alta:
-   - Predicción: **Gato** con **84% de confianza**.
+   - Predicción: **Gato** con **84.4% de confianza**.
 
 Importante: la confianza es una estimación, no una garantía.
 
@@ -76,9 +76,9 @@ Importante: la confianza es una estimación, no una garantía.
 
   <rect x="570" y="60" width="160" height="240" rx="12" fill="#ecfeff" stroke="#0891b2"/>
   <text x="588" y="90" font-family="Arial, sans-serif" font-size="16" fill="#164e63">Salida</text>
-  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Gato: 84%</text>
-  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Perro: 11%</text>
-  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Pájaro: 5%</text>
+  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Gato: 84.4%</text>
+  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Perro: 11.4%</text>
+  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Pájaro: 4.2%</text>
   <text x="588" y="220" font-family="Arial, sans-serif" font-size="16" fill="#0e7490">Predicción:</text>
   <text x="588" y="244" font-family="Arial, sans-serif" font-size="18" fill="#166534">GATO</text>
 </svg>

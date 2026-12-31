@@ -38,11 +38,11 @@ Pas a pas (exemple):
    - `Gos = 1.0`
    - `Ocell = 0.0`
 2. Softmax ho converteix en probabilitats:
-   - `P(Gat) = 84%`
-   - `P(Gos) = 11%`
-   - `P(Ocell) = 5%`
+   - `P(Gat) = 84.4%`
+   - `P(Gos) = 11.4%`
+   - `P(Ocell) = 4.2%`
 3. Triar la probabilitat més alta:
-   - Predicció: **Gat** amb **84% de confiança**.
+   - Predicció: **Gat** amb **84.4% de confiança**.
 
 Important: la confiança és una estimació, no una garantia.
 
@@ -76,9 +76,9 @@ Important: la confiança és una estimació, no una garantia.
 
   <rect x="570" y="60" width="160" height="240" rx="12" fill="#ecfeff" stroke="#0891b2"/>
   <text x="588" y="90" font-family="Arial, sans-serif" font-size="16" fill="#164e63">Sortida</text>
-  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Gat: 84%</text>
-  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Gos: 11%</text>
-  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Ocell: 5%</text>
+  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Gat: 84.4%</text>
+  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Gos: 11.4%</text>
+  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Ocell: 4.2%</text>
   <text x="588" y="220" font-family="Arial, sans-serif" font-size="16" fill="#0e7490">Predicció:</text>
   <text x="588" y="244" font-family="Arial, sans-serif" font-size="18" fill="#166534">GAT</text>
 </svg>

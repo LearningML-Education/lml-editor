@@ -38,11 +38,11 @@
    - `Σκύλος = 1.0`
    - `Πουλί = 0.0`
 2. Το Softmax τα μετατρέπει σε πιθανότητες:
-   - `P(Γάτα) = 84%`
-   - `P(Σκύλος) = 11%`
-   - `P(Πουλί) = 5%`
+   - `P(Γάτα) = 84.4%`
+   - `P(Σκύλος) = 11.4%`
+   - `P(Πουλί) = 4.2%`
 3. Επιλογή της μεγαλύτερης πιθανότητας:
-   - Πρόβλεψη: **Γάτα** με **84% εμπιστοσύνη**.
+   - Πρόβλεψη: **Γάτα** με **84.4% εμπιστοσύνη**.
 
 Σημαντικό: η εμπιστοσύνη είναι εκτίμηση, όχι εγγύηση.
 
@@ -76,9 +76,9 @@
 
   <rect x="570" y="60" width="160" height="240" rx="12" fill="#ecfeff" stroke="#0891b2"/>
   <text x="588" y="90" font-family="Arial, sans-serif" font-size="16" fill="#164e63">Έξοδος</text>
-  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Γάτα: 84%</text>
-  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Σκύλος: 11%</text>
-  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Πουλί: 5%</text>
+  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Γάτα: 84.4%</text>
+  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Σκύλος: 11.4%</text>
+  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Πουλί: 4.2%</text>
   <text x="588" y="220" font-family="Arial, sans-serif" font-size="16" fill="#0e7490">Πρόβλεψη:</text>
   <text x="588" y="244" font-family="Arial, sans-serif" font-size="18" fill="#166534">ΓΑΤΑ</text>
 </svg>
