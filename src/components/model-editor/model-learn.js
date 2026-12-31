@@ -14,6 +14,7 @@ import {
   featuresContext,
   modelContext
 } from '../../contexts.js';
+import { MAX_VALIDATION_PERCENTAGE, usableValidationPercentage } from '../../utils/validation.js';
 import { isSequentialModel as isSequentialModelUtil } from '../../utils/model-kind.js';
 
 
@@ -62,6 +63,7 @@ export class ModelLearn extends LitElement {
     loss: { type: Number },
     learningPercentage: { type: Number },
     percentageForValidation: { type: Number },
+    hasConfusionMatrix: { type: Boolean },
     learningTime: { type: Number },
     showMetricsModal: { type: Boolean },
     historyLegendItems: { type: Array },
@@ -80,6 +82,7 @@ export class ModelLearn extends LitElement {
     this.loss = 0;
     this.learningPercentage = 0;
     this.percentageForValidation = 0;
+    this.hasConfusionMatrix = false;
     this.learningTime = 0;
     this.showMetricsModal = false;
     this.historyLegendItems = [];
@@ -254,9 +257,12 @@ export class ModelLearn extends LitElement {
         return total;
       }
 
+      const totalExamples = totalElementsInDataset(this._datasetConsumer.value);
+      const validationPercentage = usableValidationPercentage(totalExamples, this.percentageForValidation);
+
       let onBatchEnd = null;
       if (this._modelConsumer.value.getAlgorithmName() === 'LMLSequential') {
-        let batchPerEpoch = totalElementsInDataset(this._datasetConsumer.value) / this._modelConsumer.value.hyperparams.batchSize;
+        let batchPerEpoch = totalExamples / this._modelConsumer.value.hyperparams.batchSize;
         let totalIterations = batchPerEpoch * this._modelConsumer.value.hyperparams.epochs;
         let iteration = 0;
         onBatchEnd = (batch, logs) => {
@@ -271,7 +277,7 @@ export class ModelLearn extends LitElement {
         };
       }
 
-      this._modelConsumer.value.train(this._featuresConsumer.value, this.percentageForValidation, onBatchEnd).then(result => {
+      this._modelConsumer.value.train(this._featuresConsumer.value, validationPercentage, onBatchEnd).then(result => {
         console.log(result);
         return result;
       }).then(r => {
@@ -290,7 +296,8 @@ export class ModelLearn extends LitElement {
         return dataForPlotly;
       }).then(d => {
         console.log(d);
-        if (this.advancedMode.enabled && this.percentageForValidation != 0) {
+        this.hasConfusionMatrix = this.advancedMode.enabled && validationPercentage != 0;
+        if (this.hasConfusionMatrix) {
           confusionMatrixPayload = {
             data: this.getReadableConfusionMatrixData(d.data || []),
             layout: this.getReadableConfusionMatrixLayout(d.layout || {})
@@ -468,10 +475,10 @@ export class ModelLearn extends LitElement {
     delete layout.title;
     delete layout.grid;
     layout.autosize = false;
-    layout.margin = { t: 12, r: 92, b: 48, l: 60 };
+    layout.margin = { t: 12, r: 56, b: 48, l: 60 };
     layout.xaxis = {
       ...(layout.xaxis || {}),
-      domain: [0, 0.9],
+      domain: [0, 1],
       automargin: true,
       constrain: 'domain'
     };
@@ -778,7 +785,32 @@ export class ModelLearn extends LitElement {
   }
 
   templateMetricsModal() {
+    const showsBothCharts = this.isSequentialModel() && this.hasConfusionMatrix;
     return html`
+      <style>
+        /* Se resta lo que ocupan el diálogo, los títulos y la leyenda. */
+        .training-charts {
+          --chart-height: clamp(220px, 100vh - 360px, 420px);
+          display: grid;
+          gap: 1.25rem;
+        }
+
+        .training-charts > div {
+          min-width: 0;
+        }
+
+        /* Con las dos gráficas, el objetivo es verlas sin desplazarse. */
+        .training-charts--both {
+          --chart-height: clamp(220px, (100vh - 450px) / 2, 360px);
+        }
+
+        @media screen and (min-width: 900px) {
+          .training-charts--both {
+            --chart-height: clamp(220px, 100vh - 360px, 420px);
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+      </style>
       <div class=${classMap({ "modal": true, "is-active": this.showMetricsModal })}>
         <div class="modal-background" @click=${this.closeMetricsModal}></div>
         <div class="modal-card" style="width:min(1200px,96vw);max-width:min(1200px,96vw);">
@@ -787,14 +819,14 @@ export class ModelLearn extends LitElement {
             <button class="delete" aria-label="close" @click=${this.closeMetricsModal}></button>
           </header>
           <section class="modal-card-body">
-            <div style="display:flex;flex-direction:column;gap:1.25rem;">
+            <div class=${classMap({ "training-charts": true, "training-charts--both": showsBothCharts })}>
               ${this.isSequentialModel() ? html`
                 <div>
                   <h6 class="title is-6 mb-2">${msg("Learning curves")}</h6>
                   <iframe
                     id="learningHistoryModalFrame"
                     title="${msg("Learning curves")}"
-                    style="width:100%;height:min(42vh,360px);border:0;background:#fff;"
+                    style="width:100%;height:var(--chart-height);border:0;background:#fff;"
                   ></iframe>
                   ${this.historyLegendItems.length
                     ? html`
@@ -810,18 +842,18 @@ export class ModelLearn extends LitElement {
                     : html``}
                 </div>
               ` : html``}
-              ${this.percentageForValidation != 0 ? html`
+              ${this.hasConfusionMatrix ? html`
                 <div>
                   <h6 class="title is-6 mb-2">${msg("Confusion matrix")}</h6>
                   <div style="display:flex;align-items:flex-start;gap:0.65rem;">
                     <iframe
                       id="confusionMatrixModalFrame"
                       title="${msg("Confusion matrix")}"
-                      style="flex:1;width:auto;height:min(44vh,400px);border:0;background:#fff;"
+                      style="flex:1;width:auto;height:var(--chart-height);border:0;background:#fff;"
                     ></iframe>
                     <div style="width:34px;display:flex;align-items:flex-start;justify-content:center;gap:0.2rem;padding-top:12px;">
-                      <div style="width:12px;height:calc(min(44vh,400px) - 88px);border:1px solid #9ca3af;background:linear-gradient(to top,#005a32 0%,#238b45 45%,#74c476 70%,#e5f5e0 100%);"></div>
-                      <div style="height:calc(min(44vh,400px) - 88px);display:flex;flex-direction:column;justify-content:space-between;font-size:0.72rem;color:#374151;">
+                      <div style="width:12px;height:calc(var(--chart-height) - 88px);border:1px solid #9ca3af;background:linear-gradient(to top,#005a32 0%,#238b45 45%,#74c476 70%,#e5f5e0 100%);"></div>
+                      <div style="height:calc(var(--chart-height) - 88px);display:flex;flex-direction:column;justify-content:space-between;font-size:0.72rem;color:#374151;">
                         <span>${this.formatScaleValue(this.confusionScaleMax)}</span>
                         <span>${this.formatScaleValue(this.confusionScaleMid)}</span>
                         <span>${this.formatScaleValue(this.confusionScaleMin)}</span>
@@ -892,7 +924,7 @@ export class ModelLearn extends LitElement {
                 name="percentageforvalidation"
                 type="range"
                 min="0"
-                max="100"
+                max=${MAX_VALIDATION_PERCENTAGE}
                 step="1"
                 .value=${String(this.percentageForValidation)}
                 @input=${(e) => { this.percentageForValidation = e.target.valueAsNumber; }}
