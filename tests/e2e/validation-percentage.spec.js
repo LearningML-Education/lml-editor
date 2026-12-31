@@ -1,17 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { smallDataset } from './helpers/datasets.js';
 import { waitForTrainingToFinish } from './helpers/training.js';
-
-const smallDataset = {
-  name: 'pequeno.json',
-  mimeType: 'application/json',
-  buffer: Buffer.from(JSON.stringify({
-    type: 'numerical',
-    data: {
-      bajo: ['1,1', '1,2', '2,1', '2,2', '1,3'],
-      alto: ['8,8', '8,9', '9,8', '9,9', '8,7']
-    }
-  }))
-};
 
 const openAdvancedMode = async (page, algorithm) => {
   await page.goto('/?locale=es');
@@ -26,7 +15,7 @@ const openAdvancedMode = async (page, algorithm) => {
 const train = async (page, percentage) => {
   await page.locator('#percentageforvalidation').fill(String(percentage));
   await page.locator('model-learn').getByRole('button', { name: /Aprender a reconocer n[uú]meros/i }).click();
-  await waitForTrainingToFinish(page, { timeout: 30_000 });
+  await waitForTrainingToFinish(page);
 };
 
 const matrix = (page) => page.locator('#confusionMatrixModalFrame');

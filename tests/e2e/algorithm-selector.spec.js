@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { smallDataset } from './helpers/datasets.js';
 import { waitForTrainingToFinish } from './helpers/training.js';
 
 const openLearnTab = (page) =>
@@ -18,7 +19,7 @@ const currentModel = (page) =>
 
 const train = async (page) => {
   await page.locator('model-learn').getByRole('button', { name: /Aprender a reconocer n[uú]meros/i }).click();
-  await waitForTrainingToFinish(page, { timeout: 30_000 });
+  await waitForTrainingToFinish(page);
 };
 
 const basicButton = (page) => page.getByRole('button', { name: /^(Basic|Básico)$/ });
@@ -29,7 +30,7 @@ const closeCharts = (page) =>
 test.describe('Algorithm selector', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/?locale=es');
-    await page.locator('file-menu #fileInput').setInputFiles('tests/fixtures/iris.json');
+    await page.locator('file-menu #fileInput').setInputFiles(smallDataset);
     await page.getByRole('button', { name: 'Avanzado' }).click();
     await openLearnTab(page);
   });
