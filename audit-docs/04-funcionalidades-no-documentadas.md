@@ -140,7 +140,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-15: El algoritmo elegido puede no ser el que se entrena
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2026-12-31 en [`882fa25`](https://github.com/LearningML-Education/lml-editor/commit/882fa2509e0e24a3b325f399c47926403dbddd94) (T-22)
 - **Documentación afectada:** Usuario · **Confianza:** medio
 - **Comportamiento:** Al volver al modo avanzado, el selector muestra red neuronal pero se conserva el último modelo. Con KNN previo se entrenaría KNN sin K, con 3 vecinos. Además, un clic en el selector descarta el modelo entrenado.
 - **Evidencia:** [model-learn.js:71](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-learn.js#L71), [model-learn.js:185-187](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-learn.js#L185-L187), [model-learn.js:866-867](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-learn.js#L866-L867), [lml-app.js:249-255](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/lml-app.js#L249-L255)
