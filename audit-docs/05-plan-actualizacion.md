@@ -6,8 +6,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 6 |
-| Pendiente | 22 |
+| Corregido | 7 |
+| Pendiente | 21 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -52,7 +52,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-19 | Corregido | Corregir el paso de idioma a Scratch | `main-menu.js`, `deploy.yml`, `Dockerfile`, `README.md` | DIV-11 | Ninguna | bajo | La URL contiene un único `?locale=xx` |
 | T-20 | Pendiente | Permitir guardar en modo servidor y delimitar su alcance | `lml-algorithms-bridge.js`, `README.md`, pruebas | DIV-05, UND-14 | Definir formato con la API | medio | Guardar funciona y el README dice qué queda en local |
 | T-21 | Corregido | Propagar el nombre del dataset cargado | `file-menu.js`, `dataset-manager.js`, prueba | DIV-16 | Ninguna | bajo | El campo muestra el nombre tras cargar |
-| T-22 | Pendiente | Reproducir la desincronización del selector de algoritmo | `model-learn.js`, prueba | UND-15 | Ninguna | bajo | Se confirma o descarta con una prueba |
+| T-22 | Corregido | Reproducir la desincronización del selector de algoritmo | `model-learn.js`, prueba | UND-15 | Ninguna | bajo | Se confirma o descarta con una prueba |
 
 ## Bloque 5: idiomas y documentación de usuario
 
@@ -68,6 +68,17 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2026-12-31: T-22, selector de algoritmo (UND-15)
+
+- **Commit:** [`882fa25`](https://github.com/LearningML-Education/lml-editor/commit/882fa2509e0e24a3b325f399c47926403dbddd94).
+- **Confirmado:** con KNN o Naive Bayes, al pasar al modo básico y volver al avanzado el selector marcaba «red neuronal», pero el modelo seguía siendo el anterior.
+- **Cambio:** el selector muestra siempre el algoritmo del modelo en uso, también al volver del laboratorio.
+- **Decisión:** el modo básico usa siempre la red neuronal. Al pasar a él con KNN o Naive Bayes se descarta ese modelo y hay que volver a entrenar; si ya se usaba la red neuronal, se conserva.
+- **Además:** abrir el selector sin cambiar nada ya no descarta el modelo entrenado, y elegir algoritmo con el teclado ya funciona. Antes solo se atendía al clic.
+- **Archivos:** `lml-app.js`, `model-learn.js`, `src/utils/model-kind.js`, `tests/unit/model-kind.test.js`, `tests/e2e/algorithm-selector.spec.js` (nuevo) y `tests/e2e/validation-percentage.spec.js`.
+- **Comprobado:** los tres fallos se reprodujeron antes del arreglo; 45 pruebas de Bun y 23 E2E correctas; build de producción en Chromium, incluida la vuelta desde el laboratorio.
+- **Queda pendiente:** si se entrena la red neuronal en el avanzado con otros parámetros, por ejemplo las épocas, el básico los mantiene sin indicarlo. Al volver al avanzado, los parámetros muestran sus valores por defecto y no los últimos usados.
 
 ### 2026-12-31: T-17, porcentaje de validación (DIV-19)
 

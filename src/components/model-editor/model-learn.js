@@ -15,7 +15,7 @@ import {
   modelContext
 } from '../../contexts.js';
 import { MAX_VALIDATION_PERCENTAGE, usableValidationPercentage } from '../../utils/validation.js';
-import { isSequentialModel as isSequentialModelUtil } from '../../utils/model-kind.js';
+import { selectorKey, isSequentialModel as isSequentialModelUtil } from '../../utils/model-kind.js';
 
 
 const algorithmHelpMdModules = import.meta.glob('./algorithm-help/*.md', {
@@ -46,8 +46,13 @@ export class ModelLearn extends LitElement {
   _modelConsumer = new ContextConsumer(this, {
     context: modelContext,
     subscribe: true,
-    // Un modelo nuevo está sin entrenar.
-    callback: () => { this.modelHasBeenTrained = false; }
+    callback: (model) => {
+      // Un modelo nuevo está sin entrenar.
+      this.modelHasBeenTrained = false;
+      // El componente se crea de nuevo al cambiar de modo o volver del
+      // laboratorio: el selector tiene que mostrar el algoritmo del modelo.
+      this.algorithm = selectorKey(model);
+    }
   });
 
   bcEditor = new BroadcastChannel('lml-editor');
@@ -900,8 +905,8 @@ export class ModelLearn extends LitElement {
           <div class="field">
             <label class="label">${msg("Choose Machine Learning Algorithm:")}</label>
             <div class="control">
-              <div @click=${this.chooseAlgorithm} class="select">
-                <select .value=${this.algorithm}>
+              <div class="select">
+                <select .value=${this.algorithm} @change=${this.chooseAlgorithm}>
                   <option value="ann">${msg("Neural network")}</option>
                   <option value="knn">${msg("KNN")}</option>
                   <option value="nb">${msg("Naive-Bayes")}</option>
