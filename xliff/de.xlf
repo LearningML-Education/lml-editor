@@ -210,10 +210,6 @@
         <source>KNN</source>
         <target>KNN</target>
       </trans-unit>
-      <trans-unit id="sd61653ebe961b17a">
-        <source>Validation</source>
-        <target>Validierung</target>
-      </trans-unit>
       <trans-unit id="s8f7b311d5a915ed5">
         <source>Percentage of samples for validation:</source>
         <target>Prozentsatz der Proben zur Validierung:</target>
@@ -448,7 +444,7 @@
 </trans-unit>
 <trans-unit id="hb081ea6ce699fe7d">
   <source>Learn about <x id="0" equiv-text="${algorithmName}"/> on ML playground</source>
-  <target>Learn about <x id="0" equiv-text="${algorithmName}"/> on ML playground</target>
+  <target>Erfahren Sie mehr über <x id="0" equiv-text="${algorithmName}"/> auf der Spielwiese</target>
 </trans-unit>
 <trans-unit id="s35e90a08decf0bbd">
   <source>Build ML model</source>
@@ -462,6 +458,134 @@
         <source>There is already a class with that name</source>
         <target>Es gibt bereits eine Klasse mit diesem Namen</target>
       </trans-unit>
+<trans-unit id="sae959f0077b74fd5">
+  <source>All student seats are in use right now. Wait a moment and try again.</source>
+  <target>Im Moment sind alle Zugänge für Lernende belegt. Warten Sie einen Moment und versuchen Sie es erneut.</target>
+</trans-unit>
+<trans-unit id="sba3da85fe8b10b6e">
+  <source>The algorithms service is not available at the moment. Try again later.</source>
+  <target>Der Algorithmendienst ist im Moment nicht verfügbar. Versuchen Sie es später erneut.</target>
+</trans-unit>
+<trans-unit id="seab757362e45306c">
+  <source>Your access to the algorithms is not active. Sign in or check your subscription.</source>
+  <target>Ihr Zugang zu den Algorithmen ist nicht aktiv. Melden Sie sich an oder überprüfen Sie Ihr Abonnement.</target>
+</trans-unit>
+<trans-unit id="s93a80583dc81fa19">
+  <source>We are having a temporary problem with the algorithms. Try again later.</source>
+  <target>Es gibt ein vorübergehendes Problem mit den Algorithmen. Versuchen Sie es später erneut.</target>
+</trans-unit>
+<trans-unit id="s2799201d840dbc29">
+  <source>We cannot use the algorithms right now. Try again later.</source>
+  <target>Die Algorithmen können gerade nicht verwendet werden. Versuchen Sie es später erneut.</target>
+</trans-unit>
+<trans-unit id="sce025f9d4d4cf450">
+  <source>We cannot use the algorithms because there is no connection. Check your network and try again.</source>
+  <target>Die Algorithmen können nicht verwendet werden, weil keine Verbindung besteht. Überprüfen Sie Ihr Netzwerk und versuchen Sie es erneut.</target>
+</trans-unit>
+<trans-unit id="s943cd349712f242d">
+  <source>We cannot connect to the algorithms. Check your connection and try again.</source>
+  <target>Es kann keine Verbindung zu den Algorithmen hergestellt werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.</target>
+</trans-unit>
+<trans-unit id="sf2000304ceaf646a">
+  <source>Wrong file. I can't interpret that file. Are you sure it is well built?</source>
+  <target>Fehlerhafte Datei. Diese Datei kann nicht gelesen werden. Ist sie sicher richtig aufgebaut?</target>
+</trans-unit>
+<trans-unit id="s37cbecaec58e2192">
+  <source>Mode</source>
+  <target>Modus</target>
+</trans-unit>
+<trans-unit id="sed2d45e3f811c81d">
+  <source>Basic</source>
+  <target>Einfach</target>
+</trans-unit>
+<trans-unit id="sd355ac0abb231598">
+  <source>Add one or more numeric examples</source>
+  <target>Ein oder mehrere Zahlenbeispiele hinzufügen</target>
+</trans-unit>
+<trans-unit id="s10c400a67c4ece11">
+  <source>Add one or more examples</source>
+  <target>Ein oder mehrere Beispiele hinzufügen</target>
+</trans-unit>
+<trans-unit id="sda96a5faef9fceb1">
+  <source>Separate each number by a line break</source>
+  <target>Trennen Sie jede Zahl durch einen Zeilenumbruch</target>
+</trans-unit>
+<trans-unit id="sac6a6618a82cc0c6">
+  <source>Enter the examples below, separated by line breaks</source>
+  <target>Geben Sie unten die Beispiele ein, getrennt durch Zeilenumbrüche</target>
+</trans-unit>
+<trans-unit id="sc37b97c4e595dfce">
+  <source>Add numeric examples</source>
+  <target>Zahlenbeispiele hinzufügen</target>
+</trans-unit>
+<trans-unit id="s5e5950463a26a064">
+  <source>Examples to add</source>
+  <target>Hinzuzufügende Beispiele</target>
+</trans-unit>
+<trans-unit id="s67c08fa2d3f1fef5">
+  <source>Edit numeric examples</source>
+  <target>Zahlenbeispiele bearbeiten</target>
+</trans-unit>
+<trans-unit id="s8aad8c69ac2090d0">
+  <source>Edit examples</source>
+  <target>Beispiele bearbeiten</target>
+</trans-unit>
+<trans-unit id="sda46a976068274ae">
+  <source>Text input</source>
+  <target>Texteingabe</target>
+</trans-unit>
+<trans-unit id="s12db7f32a3851306">
+  <source>Epoch</source>
+  <target>Epoche</target>
+</trans-unit>
+<trans-unit id="safda35e3d523b59b">
+  <source>Batch</source>
+  <target>Batch</target>
+</trans-unit>
+<trans-unit id="s6c02f2ec8c3f52a4">
+  <source>Accuracy</source>
+  <target>Genauigkeit</target>
+</trans-unit>
+<trans-unit id="s4f5eeeb48a97ea9a">
+  <source>Loss</source>
+  <target>Verlust</target>
+</trans-unit>
+<trans-unit id="sfe3ffa4e9e0d6318">
+  <source>Training charts</source>
+  <target>Trainingsdiagramme</target>
+</trans-unit>
+<trans-unit id="s98af85fc70f09189">
+  <source>Learning curves</source>
+  <target>Lernkurven</target>
+</trans-unit>
+<trans-unit id="s06d896abdd4bd3a8">
+  <source>Confusion matrix</source>
+  <target>Konfusionsmatrix</target>
+</trans-unit>
+<trans-unit id="s119895367208e6ef">
+  <source>View training charts</source>
+  <target>Trainingsdiagramme anzeigen</target>
+</trans-unit>
+<trans-unit id="sb810a1c5f477c73c">
+  <source>Introduce numbers separated by commas</source>
+  <target>Zahlen durch Kommas getrennt eingeben</target>
+</trans-unit>
+<trans-unit id="s5f343a43e7ea9f91">
+  <source>Error</source>
+  <target>Fehler</target>
+</trans-unit>
+<trans-unit id="s89f835f2cd33d0de">
+  <source>We cannot use the algorithms at the moment.</source>
+  <target>Die Algorithmen können im Moment nicht verwendet werden.</target>
+</trans-unit>
+<trans-unit id="s5929e8b391ec8740">
+  <source>Naive Bayes cannot be used: the installed version of lml-algorithms does not include it.</source>
+  <target>Naive Bayes kann nicht verwendet werden: Die installierte Version von lml-algorithms enthält es nicht.</target>
+</trans-unit>
+<trans-unit id="s6235b698299d8027">
+  <source>The algorithms cannot be used</source>
+  <target>Die Algorithmen können nicht verwendet werden</target>
+</trans-unit>
       
 
     </body>

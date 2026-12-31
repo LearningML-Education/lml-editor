@@ -687,13 +687,13 @@ export class ModelLearn extends LitElement {
         ? html`
               <div class="columns">
                 <div class="column">
-                  <span class="tag is-info">Batch</span> ${this.batch}
+                  <span class="tag is-info">${msg("Batch")}</span> ${this.batch}
                 </div>
                 <div class="column">
-                  <span class="tag is-info">Accuracy</span> ${this.acc}
+                  <span class="tag is-info">${msg("Accuracy")}</span> ${this.acc}
                 </div>
                 <div class="column">
-                  <span class="tag is-info">Loss</span> ${this.loss}
+                  <span class="tag is-info">${msg("Loss")}</span> ${this.loss}
                 </div>
               </div> 
               `

@@ -151,7 +151,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-16: Textos fuera del sistema de traducción
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2026-12-31 en [`b031efa`](https://github.com/LearningML-Education/lml-editor/commit/b031efad65ef37265f5adc660b67ebd70ab33fc0) (T-25)
 - **Documentación afectada:** Usuario y técnica · **Confianza:** alto
 - **Comportamiento:** Avisos de error solo en español y algún texto solo en inglés.
 - **Evidencia:** [file-menu.js:215](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/main-menu/file-menu.js#L215), [lml-algorithms-bridge.js:73-90](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/services/lml-algorithms-bridge.js#L73-L90), [model-eval.js:288](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-eval.js#L288)

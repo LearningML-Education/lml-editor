@@ -1,5 +1,6 @@
 import * as tf from '@tensorflow/tfjs';
 import * as client from 'lml-algorithms';
+import { msg } from '@lit/localize';
 
 const mode = process.env.LML_ALGO_MODE || 'client';
 const apiBase = process.env.LML_ALGO_BASE_URL || '';
@@ -72,21 +73,21 @@ const parseErrorPayload = (text) => {
 
 const getUserMessageForStatus = (status, rawMessage) => {
   if (status === 429) {
-    return 'Ahora mismo todos los accesos de estudiantes estan ocupados. Espera un momento y vuelve a intentarlo.';
+    return msg('All student seats are in use right now. Wait a moment and try again.');
   }
   if (status === 503) {
-    return 'El servicio de algoritmos no esta disponible en este momento. Intentalo mas tarde.';
+    return msg('The algorithms service is not available at the moment. Try again later.');
   }
   if (status === 401 || status === 403) {
-    return 'Tu acceso a los algoritmos no esta activo. Inicia sesion o revisa tu suscripcion.';
+    return msg('Your access to the algorithms is not active. Sign in or check your subscription.');
   }
   if (status >= 500) {
-    return 'Tenemos un problema temporal con los algoritmos. Intentalo de nuevo mas tarde.';
+    return msg('We are having a temporary problem with the algorithms. Try again later.');
   }
   if (rawMessage) {
-    return 'No podemos usar los algoritmos ahora mismo. Intentalo de nuevo mas tarde.';
+    return msg('We cannot use the algorithms right now. Try again later.');
   }
-  return 'No podemos usar los algoritmos porque no hay conexion. Revisa tu red e intentalo de nuevo.';
+  return msg('We cannot use the algorithms because there is no connection. Check your network and try again.');
 };
 
 const requestJson = async (path, payload) => {
@@ -104,7 +105,7 @@ const requestJson = async (path, payload) => {
       body: JSON.stringify(payload ?? {})
     });
   } catch (error) {
-    notifyApiError('No podemos conectar con los algoritmos. Revisa tu conexion e intentalo de nuevo.');
+    notifyApiError(msg('We cannot connect to the algorithms. Check your connection and try again.'));
     throw error;
   }
 

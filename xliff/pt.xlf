@@ -210,10 +210,6 @@
         <source>KNN</source>
         <target>KNN</target>
       </trans-unit>
-      <trans-unit id="sd61653ebe961b17a">
-        <source>Validation</source>
-        <target>Validação</target>
-      </trans-unit>
       <trans-unit id="s8f7b311d5a915ed5">
         <source>Percentage of samples for validation:</source>
         <target>Porcentagem de amostras para validação:</target>
@@ -462,6 +458,134 @@
         <source>There is already a class with that name</source>
         <target>Já existe uma classe com esse nome</target>
       </trans-unit>
+<trans-unit id="sae959f0077b74fd5">
+  <source>All student seats are in use right now. Wait a moment and try again.</source>
+  <target>Neste momento todos os acessos de estudantes estão ocupados. Espere um momento e tente novamente.</target>
+</trans-unit>
+<trans-unit id="sba3da85fe8b10b6e">
+  <source>The algorithms service is not available at the moment. Try again later.</source>
+  <target>O serviço de algoritmos não está disponível neste momento. Tente mais tarde.</target>
+</trans-unit>
+<trans-unit id="seab757362e45306c">
+  <source>Your access to the algorithms is not active. Sign in or check your subscription.</source>
+  <target>Seu acesso aos algoritmos não está ativo. Inicie sessão ou verifique sua assinatura.</target>
+</trans-unit>
+<trans-unit id="s93a80583dc81fa19">
+  <source>We are having a temporary problem with the algorithms. Try again later.</source>
+  <target>Temos um problema temporário com os algoritmos. Tente novamente mais tarde.</target>
+</trans-unit>
+<trans-unit id="s2799201d840dbc29">
+  <source>We cannot use the algorithms right now. Try again later.</source>
+  <target>Não podemos usar os algoritmos agora. Tente novamente mais tarde.</target>
+</trans-unit>
+<trans-unit id="sce025f9d4d4cf450">
+  <source>We cannot use the algorithms because there is no connection. Check your network and try again.</source>
+  <target>Não podemos usar os algoritmos porque não há conexão. Verifique sua rede e tente novamente.</target>
+</trans-unit>
+<trans-unit id="s943cd349712f242d">
+  <source>We cannot connect to the algorithms. Check your connection and try again.</source>
+  <target>Não podemos conectar com os algoritmos. Verifique sua conexão e tente novamente.</target>
+</trans-unit>
+<trans-unit id="sf2000304ceaf646a">
+  <source>Wrong file. I can't interpret that file. Are you sure it is well built?</source>
+  <target>Arquivo incorreto. Não consigo interpretar esse arquivo. Tem certeza de que está bem construído?</target>
+</trans-unit>
+<trans-unit id="s37cbecaec58e2192">
+  <source>Mode</source>
+  <target>Modo</target>
+</trans-unit>
+<trans-unit id="sed2d45e3f811c81d">
+  <source>Basic</source>
+  <target>Básico</target>
+</trans-unit>
+<trans-unit id="sd355ac0abb231598">
+  <source>Add one or more numeric examples</source>
+  <target>Adicionar um ou mais exemplos numéricos</target>
+</trans-unit>
+<trans-unit id="s10c400a67c4ece11">
+  <source>Add one or more examples</source>
+  <target>Adicionar um ou mais exemplos</target>
+</trans-unit>
+<trans-unit id="sda96a5faef9fceb1">
+  <source>Separate each number by a line break</source>
+  <target>Separe cada número por uma quebra de linha</target>
+</trans-unit>
+<trans-unit id="sac6a6618a82cc0c6">
+  <source>Enter the examples below, separated by line breaks</source>
+  <target>Insira os exemplos abaixo, separados por quebras de linha</target>
+</trans-unit>
+<trans-unit id="sc37b97c4e595dfce">
+  <source>Add numeric examples</source>
+  <target>Adicionar exemplos numéricos</target>
+</trans-unit>
+<trans-unit id="s5e5950463a26a064">
+  <source>Examples to add</source>
+  <target>Exemplos para adicionar</target>
+</trans-unit>
+<trans-unit id="s67c08fa2d3f1fef5">
+  <source>Edit numeric examples</source>
+  <target>Editar exemplos numéricos</target>
+</trans-unit>
+<trans-unit id="s8aad8c69ac2090d0">
+  <source>Edit examples</source>
+  <target>Editar exemplos</target>
+</trans-unit>
+<trans-unit id="sda46a976068274ae">
+  <source>Text input</source>
+  <target>Entrada de texto</target>
+</trans-unit>
+<trans-unit id="s12db7f32a3851306">
+  <source>Epoch</source>
+  <target>Época</target>
+</trans-unit>
+<trans-unit id="safda35e3d523b59b">
+  <source>Batch</source>
+  <target>Lote</target>
+</trans-unit>
+<trans-unit id="s6c02f2ec8c3f52a4">
+  <source>Accuracy</source>
+  <target>Acurácia</target>
+</trans-unit>
+<trans-unit id="s4f5eeeb48a97ea9a">
+  <source>Loss</source>
+  <target>Perda</target>
+</trans-unit>
+<trans-unit id="sfe3ffa4e9e0d6318">
+  <source>Training charts</source>
+  <target>Gráficos de treinamento</target>
+</trans-unit>
+<trans-unit id="s98af85fc70f09189">
+  <source>Learning curves</source>
+  <target>Curvas de aprendizagem</target>
+</trans-unit>
+<trans-unit id="s06d896abdd4bd3a8">
+  <source>Confusion matrix</source>
+  <target>Matriz de confusão</target>
+</trans-unit>
+<trans-unit id="s119895367208e6ef">
+  <source>View training charts</source>
+  <target>Ver gráficos de treinamento</target>
+</trans-unit>
+<trans-unit id="sb810a1c5f477c73c">
+  <source>Introduce numbers separated by commas</source>
+  <target>Insira números separados por vírgulas</target>
+</trans-unit>
+<trans-unit id="s5f343a43e7ea9f91">
+  <source>Error</source>
+  <target>Erro</target>
+</trans-unit>
+<trans-unit id="s89f835f2cd33d0de">
+  <source>We cannot use the algorithms at the moment.</source>
+  <target>Não podemos usar os algoritmos neste momento.</target>
+</trans-unit>
+<trans-unit id="s5929e8b391ec8740">
+  <source>Naive Bayes cannot be used: the installed version of lml-algorithms does not include it.</source>
+  <target>Não é possível usar Naive Bayes: a versão instalada de lml-algorithms não o inclui.</target>
+</trans-unit>
+<trans-unit id="s6235b698299d8027">
+  <source>The algorithms cannot be used</source>
+  <target>Não é possível usar os algoritmos</target>
+</trans-unit>
       
      
     </body>

@@ -290,7 +290,7 @@ export class ModelEval extends LitElement {
     return html`
     <h6 class="subtitle is-6">${msg("Introduces new numbers and checks they are correctly classified ")}</h6>
     <hr/>
-    <input class="input" type="text" placeholder="Introduce numbers separated by commas" id="numberInput" />
+    <input class="input" type="text" placeholder=${msg("Introduce numbers separated by commas")} id="numberInput" />
     
     <div class="field mt-2 is-grouped is-justify-content-center">
       <p class="control">

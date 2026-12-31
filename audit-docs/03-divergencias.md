@@ -153,7 +153,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-13: 18 textos de interfaz no pasaron por el proceso de traducción
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2026-12-31 en [`b031efa`](https://github.com/LearningML-Education/lml-editor/commit/b031efad65ef37265f5adc660b67ebd70ab33fc0) (T-23)
 - **Categoría:** PARCIAL · **Confianza:** alto · **Esfuerzo:** medio
 - **Afirmación documental:** Los textos se extraen a XLIFF y se compilan; el modal de añadir ejemplos «muestra texto correcto según tipo de modelo».
 - **Comportamiento implementado:** 18 cadenas `msg()` no están en ningún XLIFF y salen en inglés en los 10 idiomas de destino: los textos no textuales del modal, `Basic`, `Mode`, `Loss`, `Error`, `Accuracy`, `Epoch`, `Confusion matrix`, `Learning curves`, `Training charts`, etc. Sobra la entrada `Validation`.

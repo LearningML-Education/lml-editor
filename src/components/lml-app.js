@@ -237,7 +237,7 @@ class LMLApp extends LitElement {
             if (typeof message === 'string' && message.trim()) {
                 this.apiErrorMessage = message.trim();
             } else {
-                this.apiErrorMessage = 'No podemos usar los algoritmos en este momento.';
+                this.apiErrorMessage = msg('We cannot use the algorithms at the moment.');
             }
             this.requestUpdate();
         };
@@ -282,7 +282,7 @@ class LMLApp extends LitElement {
             } else if (e.detail == 'naive-bayes' || e.detail == 'nb' || e.detail == 'NaiveBayes') {
                 if (!NaiveBayes) {
                     window.dispatchEvent(new CustomEvent('lml-api-error', {
-                        detail: { message: 'No se puede usar Naive Bayes: la version de lml-algorithms instalada no lo incluye.' }
+                        detail: { message: msg('Naive Bayes cannot be used: the installed version of lml-algorithms does not include it.') }
                     }));
                     throw new Error('NaiveBayes export is missing from lml-algorithms');
                 }
@@ -320,14 +320,14 @@ class LMLApp extends LitElement {
             <div class="modal-background"></div>
             <div class="modal-card">
                 <header class="modal-card-head">
-                    <p class="modal-card-title">No se pueden usar los algoritmos</p>
+                    <p class="modal-card-title">${msg('The algorithms cannot be used')}</p>
                     <button @click=${() => { this.apiErrorMessage = ''; }} class="delete" aria-label="close"></button>
                 </header>
                 <section class="modal-card-body">
                     <p>${this.apiErrorMessage}</p>
                 </section>
                 <footer class="modal-card-foot">
-                    <button @click=${() => { this.apiErrorMessage = ''; }} class="button is-primary">Cerrar</button>
+                    <button @click=${() => { this.apiErrorMessage = ''; }} class="button is-primary">${msg('Close')}</button>
                 </footer>
             </div>
         </div>
