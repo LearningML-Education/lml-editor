@@ -6,8 +6,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 4 |
-| Pendiente | 24 |
+| Corregido | 5 |
+| Pendiente | 23 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -49,7 +49,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
 |---|---|---|---|---|---|---|---|
 | T-18 | Corregido | Reiniciar el algoritmo con `getAlgorithmName()` | `file-menu.js`, prueba | UND-05 | Ninguna | bajo | En la build, cargar datos descarta el modelo previo |
-| T-19 | Pendiente | Corregir el paso de idioma a Scratch | `main-menu.js`, `deploy.yml`, `Dockerfile`, `README.md` | DIV-11 | Ninguna | bajo | La URL contiene un único `?locale=xx` |
+| T-19 | Corregido | Corregir el paso de idioma a Scratch | `main-menu.js`, `deploy.yml`, `Dockerfile`, `README.md` | DIV-11 | Ninguna | bajo | La URL contiene un único `?locale=xx` |
 | T-20 | Pendiente | Permitir guardar en modo servidor y delimitar su alcance | `lml-algorithms-bridge.js`, `README.md`, pruebas | DIV-05, UND-14 | Definir formato con la API | medio | Guardar funciona y el README dice qué queda en local |
 | T-21 | Corregido | Propagar el nombre del dataset cargado | `file-menu.js`, `dataset-manager.js`, prueba | DIV-16 | Ninguna | bajo | El campo muestra el nombre tras cargar |
 | T-22 | Pendiente | Reproducir la desincronización del selector de algoritmo | `model-learn.js`, prueba | UND-15 | Ninguna | bajo | Se confirma o descarta con una prueba |
@@ -68,6 +68,14 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2026-12-31: T-19, idioma al abrir Scratch (DIV-11)
+
+- **Commit:** [`d503b56`](https://github.com/LearningML-Education/lml-editor/commit/d503b5639f447707ced19e53b37bfc484d56ab1f).
+- **Cambio:** la dirección de Scratch se construye como URL y lleva un único `?locale=xx`, termine o no en `?` el valor de `URL_SCRATCH`. Se retira el `?` sobrante de la configuración y del README.
+- **Archivos:** `src/utils/scratch-url.js` (nuevo), `main-menu.js`, `deploy.yml`, `Dockerfile`, `README.md`, `tests/unit/scratch-url.test.js` y `tests/e2e/open-scratch-locale.spec.js` (nuevos).
+- **Comprobado:** builds de producción con el valor antiguo y el nuevo de `URL_SCRATCH`, en Chromium, mirando la dirección que se abre. No se ha abierto Scratch: su lectura de `locale` se ha revisado en el código.
+- **Queda pendiente:** si la dirección del editor no lleva `?locale=`, el editor sale en inglés y Scratch en el idioma del navegador. No se ha cambiado.
 
 ### 2026-12-30: T-18 y T-21, estado del editor al cargar un dataset (UND-05 y DIV-16)
 

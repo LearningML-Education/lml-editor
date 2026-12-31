@@ -129,7 +129,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-11: El valor indicado para `URL_SCRATCH` impide pasar el idioma a Scratch
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2026-12-31 en [`d503b56`](https://github.com/LearningML-Education/lml-editor/commit/d503b5639f447707ced19e53b37bfc484d56ab1f) (T-19)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Usar `URL_SCRATCH=https://learningml.org/lml-scratch-gui/?`.
 - **Comportamiento implementado:** El editor añade `?locale=xx`, de modo que resulta `/??locale=xx`. Scratch lee la clave `?locale` en vez de `locale` y aplica el idioma del navegador.
