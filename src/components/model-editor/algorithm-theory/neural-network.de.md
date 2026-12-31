@@ -38,11 +38,11 @@ Schritt für Schritt (Beispiel):
    - `Hund = 1.0`
    - `Vogel = 0.0`
 2. Softmax macht daraus Wahrscheinlichkeiten:
-   - `P(Katze) = 84%`
-   - `P(Hund) = 11%`
-   - `P(Vogel) = 5%`
+   - `P(Katze) = 84.4%`
+   - `P(Hund) = 11.4%`
+   - `P(Vogel) = 4.2%`
 3. Höchste Wahrscheinlichkeit auswählen:
-   - Vorhersage: **Katze** mit **84% Vertrauen**.
+   - Vorhersage: **Katze** mit **84.4% Vertrauen**.
 
 Wichtig: Vertrauen ist eine Schätzung, keine Garantie.
 
@@ -76,9 +76,9 @@ Wichtig: Vertrauen ist eine Schätzung, keine Garantie.
 
   <rect x="570" y="60" width="160" height="240" rx="12" fill="#ecfeff" stroke="#0891b2"/>
   <text x="588" y="90" font-family="Arial, sans-serif" font-size="16" fill="#164e63">Ausgabe</text>
-  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Katze: 84%</text>
-  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Hund: 11%</text>
-  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Vogel: 5%</text>
+  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Katze: 84.4%</text>
+  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Hund: 11.4%</text>
+  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Vogel: 4.2%</text>
   <text x="588" y="220" font-family="Arial, sans-serif" font-size="16" fill="#0e7490">Vorhersage:</text>
   <text x="588" y="244" font-family="Arial, sans-serif" font-size="18" fill="#166534">KATZE</text>
 </svg>

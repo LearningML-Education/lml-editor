@@ -6,8 +6,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 7 |
-| Pendiente | 21 |
+| Corregido | 8 |
+| Pendiente | 20 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -40,7 +40,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-12 | Pendiente | Decidir la medida de KNN y aplicarla | Librería `lml-algorithms` o `algorithm-theory/knn.*.md` | DIV-01 | Decisión pedagógica; Scratch comparte la librería | medio | El caso (2, 1.2) da lo que la teoría predice |
 | T-13 | Pendiente | Corregir el dibujo de KNN | `algorithm-theory/knn.*.md` (11) | DIV-02 | Conviene tras decidir la medida | bajo | Las líneas unen los 5 más cercanos y el resultado coincide con el texto |
 | T-14 | Pendiente | Explicar la variante gaussiana de Naive Bayes | `algorithm-theory/naive-bayes.*.md` (11) | DIV-03 | Decisión pedagógica | medio | Se distingue el ejemplo por conteo del cálculo real |
-| T-15 | Pendiente | Corregir Softmax | `algorithm-theory/neural-network.*.md` (11) | DIV-04 | Ninguna | bajo | El tercer valor es 4 %, en texto y dibujo |
+| T-15 | Corregido | Corregir Softmax | `algorithm-theory/neural-network.*.md` (11) | DIV-04 | Ninguna | bajo | El tercer valor es 4 %, en texto y dibujo |
 | T-16 | Pendiente | Admitir letras de los idiomas ofrecidos en textos | Librería `lml-algorithms`, pruebas | UND-04 | Compatibilidad con modelos guardados y con Scratch | medio | Español y griego conservan sus palabras |
 | T-17 | Corregido | Limitar o tratar el 100 % de validación | `model-learn.js`, prueba | DIV-19 | Ninguna | bajo | No aparece una matriz vacía |
 
@@ -68,6 +68,14 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2026-12-31: T-15, ejemplo de Softmax (DIV-04)
+
+- **Commit:** [`be1ab60`](https://github.com/LearningML-Education/lml-editor/commit/be1ab60b0217e11098cde22f55d063422dab33e8).
+- **Cambio:** los porcentajes pasan de 84, 11 y 5 a 84.4, 11.4 y 4.2, en el texto y en el dibujo de los 11 idiomas.
+- **Decisión:** se usa un decimal en lugar del 4 % que proponía la tarea, porque 84, 11 y 4 suman 99 y el texto dice que las probabilidades suman 100 %. Se escribe con punto, como las puntuaciones del mismo ejemplo.
+- **Archivos:** `algorithm-theory/neural-network.*.md` (11) y `tests/unit/softmax-theory.test.js` (nuevo), que recalcula Softmax a partir de cada texto.
+- **Comprobado:** la prueba falla en los 11 idiomas con los valores anteriores; 57 pruebas de Bun y 23 E2E correctas; en la build de producción los números caben en el dibujo en todos los idiomas.
 
 ### 2026-12-31: T-22, selector de algoritmo (UND-15)
 

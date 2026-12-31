@@ -38,11 +38,11 @@ Passo dopo passo (esempio):
    - `Cane = 1.0`
    - `Uccello = 0.0`
 2. Softmax li trasforma in probabilità:
-   - `P(Gatto) = 84%`
-   - `P(Cane) = 11%`
-   - `P(Uccello) = 5%`
+   - `P(Gatto) = 84.4%`
+   - `P(Cane) = 11.4%`
+   - `P(Uccello) = 4.2%`
 3. Scegli la probabilità più alta:
-   - Predizione: **Gatto** con **84% di confidenza**.
+   - Predizione: **Gatto** con **84.4% di confidenza**.
 
 Importante: la confidenza è una stima, non una garanzia.
 
@@ -76,9 +76,9 @@ Importante: la confidenza è una stima, non una garanzia.
 
   <rect x="570" y="60" width="160" height="240" rx="12" fill="#ecfeff" stroke="#0891b2"/>
   <text x="588" y="90" font-family="Arial, sans-serif" font-size="16" fill="#164e63">Output</text>
-  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Gatto: 84%</text>
-  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Cane: 11%</text>
-  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Uccello: 5%</text>
+  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Gatto: 84.4%</text>
+  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Cane: 11.4%</text>
+  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Uccello: 4.2%</text>
   <text x="588" y="220" font-family="Arial, sans-serif" font-size="16" fill="#0e7490">Predizione:</text>
   <text x="588" y="244" font-family="Arial, sans-serif" font-size="18" fill="#166534">GATTO</text>
 </svg>

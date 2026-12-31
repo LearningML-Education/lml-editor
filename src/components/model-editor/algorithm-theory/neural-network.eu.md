@@ -38,11 +38,11 @@ Urratsez urrats (adibidea):
    - `Txakurra = 1.0`
    - `Txoria = 0.0`
 2. Softmaxek probabilitate bihurtzen ditu:
-   - `P(Katua) = 84%`
-   - `P(Txakurra) = 11%`
-   - `P(Txoria) = 5%`
+   - `P(Katua) = 84.4%`
+   - `P(Txakurra) = 11.4%`
+   - `P(Txoria) = 4.2%`
 3. Probabilitate handiena aukeratu:
-   - Iragarpena: **Katua**, **%84ko konfiantzarekin**.
+   - Iragarpena: **Katua**, **%84.4ko konfiantzarekin**.
 
 Garrantzitsua: konfiantza estimazio bat da, ez bermea.
 
@@ -76,9 +76,9 @@ Garrantzitsua: konfiantza estimazio bat da, ez bermea.
 
   <rect x="570" y="60" width="160" height="240" rx="12" fill="#ecfeff" stroke="#0891b2"/>
   <text x="588" y="90" font-family="Arial, sans-serif" font-size="16" fill="#164e63">Irteera</text>
-  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Katua: 84%</text>
-  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Txakurra: 11%</text>
-  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Txoria: 5%</text>
+  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Katua: 84.4%</text>
+  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Txakurra: 11.4%</text>
+  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Txoria: 4.2%</text>
   <text x="588" y="220" font-family="Arial, sans-serif" font-size="16" fill="#0e7490">Iragarpena:</text>
   <text x="588" y="244" font-family="Arial, sans-serif" font-size="18" fill="#166534">KATUA</text>
 </svg>

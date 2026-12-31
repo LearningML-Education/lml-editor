@@ -38,11 +38,11 @@ Step by step (example):
    - `Dog = 1.0`
    - `Bird = 0.0`
 2. Softmax turns these into probabilities:
-   - `P(Cat) = 84%`
-   - `P(Dog) = 11%`
-   - `P(Bird) = 5%`
+   - `P(Cat) = 84.4%`
+   - `P(Dog) = 11.4%`
+   - `P(Bird) = 4.2%`
 3. Pick the highest probability:
-   - Prediction: **Cat** with **84% confidence**.
+   - Prediction: **Cat** with **84.4% confidence**.
 
 Important: confidence is an estimate, not a guarantee.
 
@@ -76,9 +76,9 @@ Important: confidence is an estimate, not a guarantee.
 
   <rect x="570" y="60" width="160" height="240" rx="12" fill="#ecfeff" stroke="#0891b2"/>
   <text x="588" y="90" font-family="Arial, sans-serif" font-size="16" fill="#164e63">Output</text>
-  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Cat: 84%</text>
-  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Dog: 11%</text>
-  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Bird: 5%</text>
+  <text x="588" y="124" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Cat: 84.4%</text>
+  <text x="588" y="152" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Dog: 11.4%</text>
+  <text x="588" y="180" font-family="Arial, sans-serif" font-size="14" fill="#0e7490">Bird: 4.2%</text>
   <text x="588" y="220" font-family="Arial, sans-serif" font-size="16" fill="#0e7490">Prediction:</text>
   <text x="588" y="244" font-family="Arial, sans-serif" font-size="18" fill="#166534">CAT</text>
 </svg>
