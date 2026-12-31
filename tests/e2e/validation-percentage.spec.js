@@ -58,4 +58,15 @@ test.describe('Percentage of samples for validation', () => {
       await expect(matrix(page)).toHaveCount(0);
     });
   }
+
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 768, height: 1024 }]) {
+    test(`shows both training charts without scrolling (${viewport.width}x${viewport.height})`, async ({ page }) => {
+      await openAdvancedMode(page, 'ann');
+      await page.setViewportSize(viewport);
+      await train(page, 20);
+
+      await expect(page.locator('#learningHistoryModalFrame')).toBeInViewport({ ratio: 1 });
+      await expect(matrix(page)).toBeInViewport({ ratio: 1 });
+    });
+  }
 });
