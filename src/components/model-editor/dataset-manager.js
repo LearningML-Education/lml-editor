@@ -720,7 +720,7 @@ export class DatasetManager extends LitElement {
 <nav class="panel mb-3">
   <p class="panel-heading">
         ${this.editinglabelName
-        ? html`<input id="inputlabelName" style="width: 200px;" class="input" value=${this.labelName} type="text" placeholder="Text input">`
+        ? html`<input id="inputlabelName" style="width: 200px;" class="input" value=${this.labelName} type="text" placeholder=${msg("Text input")}>`
         : html`<span id="labelName">${this.labelName}</span> <span class="tag is-info">${this._datasetConsumer.value.get(this.labelName).size}</span>`
       }
 

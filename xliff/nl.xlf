@@ -210,10 +210,6 @@
         <source>KNN</source>
         <target>KNN</target>
       </trans-unit>
-      <trans-unit id="sd61653ebe961b17a">
-        <source>Validation</source>
-        <target>Validatie</target>
-      </trans-unit>
       <trans-unit id="s8f7b311d5a915ed5">
         <source>Percentage of samples for validation:</source>
         <target>Percentage van monsters voor validatie:</target>
@@ -448,7 +444,7 @@
 </trans-unit>
 <trans-unit id="hb081ea6ce699fe7d">
   <source>Learn about <x id="0" equiv-text="${algorithmName}"/> on ML playground</source>
-  <target>Learn about <x id="0" equiv-text="${algorithmName}"/> on ML playground</target>
+  <target>Leer meer over <x id="0" equiv-text="${algorithmName}"/> in de speelruimte</target>
 </trans-unit>
 <trans-unit id="s35e90a08decf0bbd">
   <source>Build ML model</source>
@@ -462,6 +458,134 @@
         <source>There is already a class with that name</source>
         <target>Er bestaat al een klasse met die naam</target>
       </trans-unit>
+<trans-unit id="sae959f0077b74fd5">
+  <source>All student seats are in use right now. Wait a moment and try again.</source>
+  <target>Op dit moment zijn alle plaatsen voor leerlingen bezet. Wacht even en probeer het opnieuw.</target>
+</trans-unit>
+<trans-unit id="sba3da85fe8b10b6e">
+  <source>The algorithms service is not available at the moment. Try again later.</source>
+  <target>De algoritmedienst is op dit moment niet beschikbaar. Probeer het later opnieuw.</target>
+</trans-unit>
+<trans-unit id="seab757362e45306c">
+  <source>Your access to the algorithms is not active. Sign in or check your subscription.</source>
+  <target>Uw toegang tot de algoritmen is niet actief. Meld u aan of controleer uw abonnement.</target>
+</trans-unit>
+<trans-unit id="s93a80583dc81fa19">
+  <source>We are having a temporary problem with the algorithms. Try again later.</source>
+  <target>Er is een tijdelijk probleem met de algoritmen. Probeer het later opnieuw.</target>
+</trans-unit>
+<trans-unit id="s2799201d840dbc29">
+  <source>We cannot use the algorithms right now. Try again later.</source>
+  <target>We kunnen de algoritmen nu niet gebruiken. Probeer het later opnieuw.</target>
+</trans-unit>
+<trans-unit id="sce025f9d4d4cf450">
+  <source>We cannot use the algorithms because there is no connection. Check your network and try again.</source>
+  <target>We kunnen de algoritmen niet gebruiken omdat er geen verbinding is. Controleer uw netwerk en probeer het opnieuw.</target>
+</trans-unit>
+<trans-unit id="s943cd349712f242d">
+  <source>We cannot connect to the algorithms. Check your connection and try again.</source>
+  <target>We kunnen geen verbinding maken met de algoritmen. Controleer uw verbinding en probeer het opnieuw.</target>
+</trans-unit>
+<trans-unit id="sf2000304ceaf646a">
+  <source>Wrong file. I can't interpret that file. Are you sure it is well built?</source>
+  <target>Onjuist bestand. Ik kan dat bestand niet interpreteren. Weet u zeker dat het goed is opgebouwd?</target>
+</trans-unit>
+<trans-unit id="s37cbecaec58e2192">
+  <source>Mode</source>
+  <target>Modus</target>
+</trans-unit>
+<trans-unit id="sed2d45e3f811c81d">
+  <source>Basic</source>
+  <target>Basis</target>
+</trans-unit>
+<trans-unit id="sd355ac0abb231598">
+  <source>Add one or more numeric examples</source>
+  <target>Voeg een of meer numerieke voorbeelden toe</target>
+</trans-unit>
+<trans-unit id="s10c400a67c4ece11">
+  <source>Add one or more examples</source>
+  <target>Voeg een of meer voorbeelden toe</target>
+</trans-unit>
+<trans-unit id="sda96a5faef9fceb1">
+  <source>Separate each number by a line break</source>
+  <target>Scheid elk getal met een regelonderbreking</target>
+</trans-unit>
+<trans-unit id="sac6a6618a82cc0c6">
+  <source>Enter the examples below, separated by line breaks</source>
+  <target>Voer de voorbeelden hieronder in, gescheiden door regelonderbrekingen</target>
+</trans-unit>
+<trans-unit id="sc37b97c4e595dfce">
+  <source>Add numeric examples</source>
+  <target>Numerieke voorbeelden toevoegen</target>
+</trans-unit>
+<trans-unit id="s5e5950463a26a064">
+  <source>Examples to add</source>
+  <target>Toe te voegen voorbeelden</target>
+</trans-unit>
+<trans-unit id="s67c08fa2d3f1fef5">
+  <source>Edit numeric examples</source>
+  <target>Numerieke voorbeelden bewerken</target>
+</trans-unit>
+<trans-unit id="s8aad8c69ac2090d0">
+  <source>Edit examples</source>
+  <target>Voorbeelden bewerken</target>
+</trans-unit>
+<trans-unit id="sda46a976068274ae">
+  <source>Text input</source>
+  <target>Tekstinvoer</target>
+</trans-unit>
+<trans-unit id="s12db7f32a3851306">
+  <source>Epoch</source>
+  <target>Epoch</target>
+</trans-unit>
+<trans-unit id="safda35e3d523b59b">
+  <source>Batch</source>
+  <target>Batch</target>
+</trans-unit>
+<trans-unit id="s6c02f2ec8c3f52a4">
+  <source>Accuracy</source>
+  <target>Nauwkeurigheid</target>
+</trans-unit>
+<trans-unit id="s4f5eeeb48a97ea9a">
+  <source>Loss</source>
+  <target>Verlies</target>
+</trans-unit>
+<trans-unit id="sfe3ffa4e9e0d6318">
+  <source>Training charts</source>
+  <target>Trainingsgrafieken</target>
+</trans-unit>
+<trans-unit id="s98af85fc70f09189">
+  <source>Learning curves</source>
+  <target>Leercurven</target>
+</trans-unit>
+<trans-unit id="s06d896abdd4bd3a8">
+  <source>Confusion matrix</source>
+  <target>Verwarringsmatrix</target>
+</trans-unit>
+<trans-unit id="s119895367208e6ef">
+  <source>View training charts</source>
+  <target>Trainingsgrafieken bekijken</target>
+</trans-unit>
+<trans-unit id="sb810a1c5f477c73c">
+  <source>Introduce numbers separated by commas</source>
+  <target>Voer getallen in, gescheiden door komma's</target>
+</trans-unit>
+<trans-unit id="s5f343a43e7ea9f91">
+  <source>Error</source>
+  <target>Fout</target>
+</trans-unit>
+<trans-unit id="s89f835f2cd33d0de">
+  <source>We cannot use the algorithms at the moment.</source>
+  <target>We kunnen de algoritmen op dit moment niet gebruiken.</target>
+</trans-unit>
+<trans-unit id="s5929e8b391ec8740">
+  <source>Naive Bayes cannot be used: the installed version of lml-algorithms does not include it.</source>
+  <target>Naive Bayes kan niet worden gebruikt: de geïnstalleerde versie van lml-algorithms bevat het niet.</target>
+</trans-unit>
+<trans-unit id="s6235b698299d8027">
+  <source>The algorithms cannot be used</source>
+  <target>De algoritmen kunnen niet worden gebruikt</target>
+</trans-unit>
       
       
     </body>

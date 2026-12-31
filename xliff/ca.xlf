@@ -210,10 +210,6 @@
         <source>KNN</source>
         <target>KNN</target>
       </trans-unit>
-      <trans-unit id="sd61653ebe961b17a">
-        <source>Validation</source>
-        <target>Validació</target>
-      </trans-unit>
       <trans-unit id="s8f7b311d5a915ed5">
         <source>Percentage of samples for validation:</source>
         <target>Percentatge de mostres per a la validació:</target>
@@ -462,6 +458,134 @@
         <source>There is already a class with that name</source>
         <target>Ja existeix una classe amb aquest nom</target>
       </trans-unit>
+<trans-unit id="sae959f0077b74fd5">
+  <source>All student seats are in use right now. Wait a moment and try again.</source>
+  <target>Ara mateix tots els accessos d'estudiants estan ocupats. Espera un moment i torna-ho a provar.</target>
+</trans-unit>
+<trans-unit id="sba3da85fe8b10b6e">
+  <source>The algorithms service is not available at the moment. Try again later.</source>
+  <target>El servei d'algorismes no està disponible en aquest moment. Prova-ho més tard.</target>
+</trans-unit>
+<trans-unit id="seab757362e45306c">
+  <source>Your access to the algorithms is not active. Sign in or check your subscription.</source>
+  <target>El teu accés als algorismes no està actiu. Inicia la sessió o revisa la teva subscripció.</target>
+</trans-unit>
+<trans-unit id="s93a80583dc81fa19">
+  <source>We are having a temporary problem with the algorithms. Try again later.</source>
+  <target>Tenim un problema temporal amb els algorismes. Torna-ho a provar més tard.</target>
+</trans-unit>
+<trans-unit id="s2799201d840dbc29">
+  <source>We cannot use the algorithms right now. Try again later.</source>
+  <target>No podem fer servir els algorismes ara mateix. Torna-ho a provar més tard.</target>
+</trans-unit>
+<trans-unit id="sce025f9d4d4cf450">
+  <source>We cannot use the algorithms because there is no connection. Check your network and try again.</source>
+  <target>No podem fer servir els algorismes perquè no hi ha connexió. Revisa la xarxa i torna-ho a provar.</target>
+</trans-unit>
+<trans-unit id="s943cd349712f242d">
+  <source>We cannot connect to the algorithms. Check your connection and try again.</source>
+  <target>No podem connectar amb els algorismes. Revisa la connexió i torna-ho a provar.</target>
+</trans-unit>
+<trans-unit id="sf2000304ceaf646a">
+  <source>Wrong file. I can't interpret that file. Are you sure it is well built?</source>
+  <target>Fitxer erroni. No puc interpretar aquest fitxer. Segur que està ben construït?</target>
+</trans-unit>
+<trans-unit id="s37cbecaec58e2192">
+  <source>Mode</source>
+  <target>Mode</target>
+</trans-unit>
+<trans-unit id="sed2d45e3f811c81d">
+  <source>Basic</source>
+  <target>Bàsic</target>
+</trans-unit>
+<trans-unit id="sd355ac0abb231598">
+  <source>Add one or more numeric examples</source>
+  <target>Afegeix un o més exemples numèrics</target>
+</trans-unit>
+<trans-unit id="s10c400a67c4ece11">
+  <source>Add one or more examples</source>
+  <target>Afegeix un o més exemples</target>
+</trans-unit>
+<trans-unit id="sda96a5faef9fceb1">
+  <source>Separate each number by a line break</source>
+  <target>Separa cada número amb un salt de línia</target>
+</trans-unit>
+<trans-unit id="sac6a6618a82cc0c6">
+  <source>Enter the examples below, separated by line breaks</source>
+  <target>Introdueix els exemples a continuació, separats per salts de línia</target>
+</trans-unit>
+<trans-unit id="sc37b97c4e595dfce">
+  <source>Add numeric examples</source>
+  <target>Afegeix exemples numèrics</target>
+</trans-unit>
+<trans-unit id="s5e5950463a26a064">
+  <source>Examples to add</source>
+  <target>Exemples per afegir</target>
+</trans-unit>
+<trans-unit id="s67c08fa2d3f1fef5">
+  <source>Edit numeric examples</source>
+  <target>Edita exemples numèrics</target>
+</trans-unit>
+<trans-unit id="s8aad8c69ac2090d0">
+  <source>Edit examples</source>
+  <target>Edita exemples</target>
+</trans-unit>
+<trans-unit id="sda46a976068274ae">
+  <source>Text input</source>
+  <target>Entrada de text</target>
+</trans-unit>
+<trans-unit id="s12db7f32a3851306">
+  <source>Epoch</source>
+  <target>Època</target>
+</trans-unit>
+<trans-unit id="safda35e3d523b59b">
+  <source>Batch</source>
+  <target>Lot</target>
+</trans-unit>
+<trans-unit id="s6c02f2ec8c3f52a4">
+  <source>Accuracy</source>
+  <target>Exactitud</target>
+</trans-unit>
+<trans-unit id="s4f5eeeb48a97ea9a">
+  <source>Loss</source>
+  <target>Pèrdua</target>
+</trans-unit>
+<trans-unit id="sfe3ffa4e9e0d6318">
+  <source>Training charts</source>
+  <target>Gràfiques d'entrenament</target>
+</trans-unit>
+<trans-unit id="s98af85fc70f09189">
+  <source>Learning curves</source>
+  <target>Corbes d'aprenentatge</target>
+</trans-unit>
+<trans-unit id="s06d896abdd4bd3a8">
+  <source>Confusion matrix</source>
+  <target>Matriu de confusió</target>
+</trans-unit>
+<trans-unit id="s119895367208e6ef">
+  <source>View training charts</source>
+  <target>Mostra les gràfiques d'entrenament</target>
+</trans-unit>
+<trans-unit id="sb810a1c5f477c73c">
+  <source>Introduce numbers separated by commas</source>
+  <target>Introdueix números separats per comes</target>
+</trans-unit>
+<trans-unit id="s5f343a43e7ea9f91">
+  <source>Error</source>
+  <target>Error</target>
+</trans-unit>
+<trans-unit id="s89f835f2cd33d0de">
+  <source>We cannot use the algorithms at the moment.</source>
+  <target>No podem fer servir els algorismes en aquest moment.</target>
+</trans-unit>
+<trans-unit id="s5929e8b391ec8740">
+  <source>Naive Bayes cannot be used: the installed version of lml-algorithms does not include it.</source>
+  <target>No es pot fer servir Naive Bayes: la versió de lml-algorithms instal·lada no l'inclou.</target>
+</trans-unit>
+<trans-unit id="s6235b698299d8027">
+  <source>The algorithms cannot be used</source>
+  <target>No es poden fer servir els algorismes</target>
+</trans-unit>
       
 
 

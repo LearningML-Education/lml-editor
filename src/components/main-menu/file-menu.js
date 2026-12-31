@@ -154,7 +154,7 @@ export class FileMenu extends LitElement {
       parsed = parseDataset(contents);
     } catch (error) {
       console.error(error);
-      alert("Fichero erróneo. No puedo interpretar ese fichero. ¿Seguro que está bien construido?");
+      alert(msg("Wrong file. I can't interpret that file. Are you sure it is well built?"));
       return;
     }
 
