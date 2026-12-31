@@ -21,7 +21,6 @@ const openAdvancedMode = async (page, algorithm) => {
   const select = page.locator('model-learn select').first();
   await expect(select).toBeVisible();
   await select.selectOption(algorithm);
-  await select.dispatchEvent('click');
 };
 
 const train = async (page, percentage) => {

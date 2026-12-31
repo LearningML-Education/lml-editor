@@ -10,6 +10,7 @@ import {
 } from '../contexts';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { setLocaleFromUrl } from './main-menu/localization';
+import { isSequentialModel } from '../utils/model-kind.js';
 import './main-menu/main-menu';
 import './model-selector/model-selector';
 import './footers/footer-copyright';
@@ -250,6 +251,10 @@ class LMLApp extends LitElement {
             this.advancedMode = Boolean(e?.detail?.advanced);
             if (!this.advancedMode && this.page === 'playground') {
                 this.page = 'model-editor';
+            }
+            // El modo básico no deja elegir algoritmo: usa siempre la red neuronal.
+            if (!this.advancedMode && !isSequentialModel(this.modelProvider.value)) {
+                this.modelProvider.setValue(new LMLSequential);
             }
             this.requestUpdate();
         });
