@@ -32,6 +32,15 @@ La previsione è **blu**, con **60% di confidenza**.
 
 È un ottimo modo per lavorare sulla probabilità di base: rapporto, frazione, decimale e percentuale.
 
+## Come si misura la distanza?
+
+Puoi scegliere tra due misure:
+
+- **Euclidea:** la distanza in linea retta tra due punti, come quella che misureresti con un righello. Prima di calcolarla, LearningML porta tutte le caratteristiche sulla stessa scala. Così un peso in grammi non conta più di una lunghezza in centimetri solo perché ha numeri più grandi.
+- **Coseno:** confronta la direzione in cui si vede ogni punto dall'origine, senza badare a quanto è lontano. Funziona bene con i testi: uno breve e uno lungo che usano le stesse parole puntano in direzioni simili.
+
+Provale entrambe nel Laboratorio di ML con lo schema «Cerchi» e guarda come cambiano le zone di ogni classe.
+
 ## Esempio visivo
 
 <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +64,7 @@ La previsione è **blu**, con **60% di confidenza**.
 
   <g fill="#f97316">
     <circle cx="470" cy="130" r="9"/><circle cx="510" cy="180" r="9"/><circle cx="550" cy="140" r="9"/>
-    <circle cx="500" cy="250" r="9"/><circle cx="560" cy="220" r="9"/>
+    <circle cx="560" cy="290" r="9"/><circle cx="560" cy="220" r="9"/>
   </g>
 
   <circle cx="380" cy="200" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>

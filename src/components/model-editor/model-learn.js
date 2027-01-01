@@ -15,6 +15,7 @@ import {
   modelContext
 } from '../../contexts.js';
 import { MAX_VALIDATION_PERCENTAGE, usableValidationPercentage } from '../../utils/validation.js';
+import { defaultDistance } from '../../utils/knn-distance.js';
 import { selectorKey, isSequentialModel as isSequentialModelUtil } from '../../utils/model-kind.js';
 
 
@@ -161,6 +162,7 @@ export class ModelLearn extends LitElement {
         break;
       case "knn":
         params['K'] = parseInt(this.querySelector("#numofneighbours").value);
+        params['distance'] = this.querySelector("#knndistance").value;
         break;
       case "nb":
         params['varianceSmoothing'] = parseFloat(this.querySelector("#variancesmoothing").value);
@@ -574,10 +576,27 @@ export class ModelLearn extends LitElement {
 
   templateKNNParams() {
     return html`
-<div class="field">
-  <label class="label">${msg("Number of neighbours:")}</label>
-  <div class="control">
-    <input class="input" type="number" id="numofneighbours" name="numofneighbours" min="1" value="5" />            
+<div class="columns">
+  <div class="column">
+    <div class="field">
+      <label class="label" for="numofneighbours">${msg("Number of neighbours:")}</label>
+      <div class="control">
+        <input class="input" type="number" id="numofneighbours" name="numofneighbours" min="1" value="5" />
+      </div>
+    </div>
+  </div>
+  <div class="column">
+    <div class="field">
+      <label class="label" for="knndistance">${msg("Distance:")}</label>
+      <div class="control">
+        <div class="select">
+          <select id="knndistance" name="knndistance" .value=${defaultDistance(this._dataTypeConsumer.value.type)}>
+            <option value="euclidean">${msg("Euclidean")}</option>
+            <option value="cosine">${msg("Cosine")}</option>
+          </select>
+        </div>
+      </div>
+    </div>
   </div>
 </div>`
   }

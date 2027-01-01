@@ -33,6 +33,15 @@ So the prediction is **blue**, with **60% confidence**.
 
 This is a great way to practice basic probability: ratio, fraction, decimal, and percentage are all the same idea.
 
+## How is distance measured?
+
+You can choose between two measures:
+
+- **Euclidean:** the straight-line distance between two points, as you would measure it with a ruler. Before calculating it, LearningML puts all the features on the same scale. That way, a weight in grams does not count more than a length in centimeters just because its numbers are bigger.
+- **Cosine:** compares the direction in which each point is seen from the origin, no matter how far away it is. It works well with texts: a short one and a long one that use the same words point in similar directions.
+
+Try both in the Playground with the “Circles” pattern and see how the zones of each class change.
+
 ## Visual example
 
 <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
@@ -56,7 +65,7 @@ This is a great way to practice basic probability: ratio, fraction, decimal, and
 
   <g fill="#f97316">
     <circle cx="470" cy="130" r="9"/><circle cx="510" cy="180" r="9"/><circle cx="550" cy="140" r="9"/>
-    <circle cx="500" cy="250" r="9"/><circle cx="560" cy="220" r="9"/>
+    <circle cx="560" cy="290" r="9"/><circle cx="560" cy="220" r="9"/>
   </g>
 
   <circle cx="380" cy="200" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>

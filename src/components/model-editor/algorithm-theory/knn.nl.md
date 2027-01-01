@@ -32,6 +32,15 @@ De voorspelling is **blauw**, met **60% vertrouwen**.
 
 Dit is een goede manier om basiswaarschijnlijkheid te oefenen: verhouding, breuk, decimaal en percentage.
 
+## Hoe wordt de afstand gemeten?
+
+Je kunt kiezen uit twee maten:
+
+- **Euclidisch:** de afstand in een rechte lijn tussen twee punten, zoals je die met een liniaal zou meten. Voor de berekening zet LearningML alle kenmerken op dezelfde schaal. Zo telt een gewicht in gram niet zwaarder dan een lengte in centimeters, alleen omdat de getallen groter zijn.
+- **Cosinus:** vergelijkt de richting waarin je elk punt vanuit de oorsprong ziet, hoe ver het ook weg is. Dit werkt goed met teksten: een korte en een lange tekst met dezelfde woorden wijzen in vergelijkbare richtingen.
+
+Probeer ze allebei in de Speelruimte met het patroon ‘Cirkels’ en kijk hoe de gebieden van elke klasse veranderen.
+
 ## Visueel voorbeeld
 
 <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +64,7 @@ Dit is een goede manier om basiswaarschijnlijkheid te oefenen: verhouding, breuk
 
   <g fill="#f97316">
     <circle cx="470" cy="130" r="9"/><circle cx="510" cy="180" r="9"/><circle cx="550" cy="140" r="9"/>
-    <circle cx="500" cy="250" r="9"/><circle cx="560" cy="220" r="9"/>
+    <circle cx="560" cy="290" r="9"/><circle cx="560" cy="220" r="9"/>
   </g>
 
   <circle cx="380" cy="200" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>

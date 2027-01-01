@@ -230,7 +230,8 @@ export class ModelPlayground extends LitElement {
     }
     if (this.algorithm === 'knn') {
       model.setHyperParameters({
-        K: parseInt(this.querySelector('#pgK').value)
+        K: parseInt(this.querySelector('#pgK').value),
+        distance: this.querySelector('#pgDistance').value
       });
       return;
     }
@@ -745,9 +746,20 @@ export class ModelPlayground extends LitElement {
     }
     if (this.algorithm === 'knn') {
       return html`
-        <div class="field">
-          <label class="label">${msg('Number of neighbours')}</label>
-          <input id="pgK" class="input" type="number" min="1" value="7" />
+        <div class="columns">
+          <div class="column">
+            <label class="label" for="pgK">${msg('Number of neighbours')}</label>
+            <input id="pgK" class="input" type="number" min="1" value="7" />
+          </div>
+          <div class="column">
+            <label class="label" for="pgDistance">${msg('Distance')}</label>
+            <div class="select is-fullwidth">
+              <select id="pgDistance">
+                <option value="euclidean">${msg('Euclidean')}</option>
+                <option value="cosine">${msg('Cosine')}</option>
+              </select>
+            </div>
+          </div>
         </div>
       `;
     }

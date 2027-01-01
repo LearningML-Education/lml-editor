@@ -19,7 +19,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-01: KNN no usa distancias: usa similitud coseno
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`8a347ba`](https://github.com/LearningML-Education/lml-editor/commit/8a347ba18bcea1f1c4120dc89064f30f929fd92d) (T-12)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** medio
 - **Afirmación documental:** KNN aprende «guardando ejemplos y comparando distancias»; el dibujo muestra puntos en un plano y vecinos por cercanía.
 - **Comportamiento implementado:** Cada ejemplo se normaliza a longitud 1 y se ordena por producto escalar (coseno). La magnitud se pierde: solo cuenta la dirección desde el origen. No es una variante terminológica, porque cambia el resultado con datos numéricos y en el playground. Un vector nulo provoca además una división 0/0.
@@ -81,7 +81,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-02: El dibujo de KNN no une los 5 vecinos más cercanos
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`8a347ba`](https://github.com/LearningML-Education/lml-editor/commit/8a347ba18bcea1f1c4120dc89064f30f929fd92d) (T-13)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Con K=5, las líneas unen el punto nuevo con sus vecinos (3 azules, 2 naranjas) y gana azul.
 - **Comportamiento implementado:** Medido sobre el propio SVG, el quinto vecino real es (500,250), a 130,0, y no (220,200), a 160,0. Con los correctos son 3 naranjas y 2 azules: ganaría naranja.

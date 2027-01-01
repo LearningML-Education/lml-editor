@@ -32,6 +32,15 @@ La predicción es **azul**, con **60% de confianza**.
 
 Es una buena forma de practicar probabilidad básica: razón, fracción, decimal y porcentaje.
 
+## ¿Cómo se mide la distancia?
+
+Puedes elegir entre dos medidas:
+
+- **Euclídea:** la distancia en línea recta entre dos puntos, como la que medirías con una regla. Antes de calcularla, LearningML pone todas las características en la misma escala. Así, un peso en gramos no cuenta más que una longitud en centímetros solo por tener números más grandes.
+- **Coseno:** compara la dirección en la que se ve cada punto desde el origen, sin importar lo lejos que esté. Va bien con textos: uno corto y otro largo que usan las mismas palabras apuntan en direcciones parecidas.
+
+Prueba las dos en el Laboratorio de ML con el patrón «Círculos» y mira cómo cambian las zonas de cada clase.
+
 ## Ejemplo visual
 
 <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +64,7 @@ Es una buena forma de practicar probabilidad básica: razón, fracción, decimal
 
   <g fill="#f97316">
     <circle cx="470" cy="130" r="9"/><circle cx="510" cy="180" r="9"/><circle cx="550" cy="140" r="9"/>
-    <circle cx="500" cy="250" r="9"/><circle cx="560" cy="220" r="9"/>
+    <circle cx="560" cy="290" r="9"/><circle cx="560" cy="220" r="9"/>
   </g>
 
   <circle cx="380" cy="200" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
