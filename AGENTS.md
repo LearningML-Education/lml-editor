@@ -33,27 +33,18 @@ criterios de aceptación deben cumplirse en PRs.
 
 ------------------------------------------------------------------------
 
-## 2) Estructura recomendada del repositorio
+## 2) Estructura del repositorio
 
-/src
-  /assets
-  /components
-  /i18n
-  /services
-  /utils
-
-
-/tests
-  /unit
-  /components
-  /integration
-  /e2e
-  /helpers
-
-los archivos de traducción en 
-
-/xliff
-
+-   `src/components`: componentes Lit
+-   `src/services`: acceso a los algoritmos
+-   `src/utils`: funciones sin interfaz
+-   `src/i18n`: traducciones generadas; no se editan a mano
+-   `xliff`: traducciones que se editan (ver «Traducciones» en el README)
+-   `examples/datasets`: datasets de ejemplo del menú Archivo
+-   `public`: imágenes y modelos de MobileNet
+-   `tests/unit`, `tests/components`, `tests/integration` y `tests/e2e`
+-   `tests/fixtures`: datos de prueba
+-   `tests/helpers` y `tests/e2e/helpers`: código compartido por las pruebas
 
 ------------------------------------------------------------------------
 
@@ -81,9 +72,9 @@ los archivos de traducción en
 ### 4.1 Unit tests (bun:test)
 
 Para: 
-- /src/utils/** 
-- /src/state/** 
-- lógica pura de /src/services/**
+- `src/utils/**` 
+- lógica sin interfaz de `src/services/**` 
+- coherencia de textos y documentación (teoría, traducciones, README)
 
 Reglas: 
 - Testear comportamiento, no implementación. 
@@ -111,19 +102,17 @@ Ruta: tests/components/**/*.test.js
 
 ------------------------------------------------------------------------
 
-### 4.3 Integration tests (Playwright + MSW)
+### 4.3 Integration tests (bun:test)
 
 Para: 
 
-- integración entre componentes + servicios 
-- estados loading/error/success 
-- navegación básica 
-- interacción real
+- varios módulos juntos, sin navegador: cambio de idioma, mensajes de error de la API
 
 Reglas: 
 
-- No usar red real. 
-- Preferir getByRole o data-testid frente a selectores frágiles.
+- No usar red real: sustituir `fetch` en la prueba y restaurarlo al terminar. 
+- Si hace falta un DOM mínimo, usar `tests/helpers/dom-shim.js`. 
+- Lo que necesite un navegador real va en E2E.
 
 Ruta: tests/integration/**/*.spec.js
 
@@ -131,12 +120,18 @@ Ruta: tests/integration/**/*.spec.js
 
 ### 4.4 E2E (Playwright)
 
-Para: - flujos críticos completos - smoke tests
+Para: 
 
-Reglas: - Pocos pero representativos. - Ejecutar contra build real o dev
-server controlado.
+- flujos completos en Chromium: cargar datos, entrenar y clasificar 
+- interacción entre componentes que necesite un navegador
 
-Ruta: tests/e2e/\*\*/\*.spec.ts
+Reglas: 
+
+- Pocos pero representativos. 
+- Preferir getByRole o data-testid frente a selectores frágiles. 
+- Playwright arranca el servidor de desarrollo; no hace falta levantarlo antes.
+
+Ruta: tests/e2e/**/*.spec.js
 
 ------------------------------------------------------------------------
 
@@ -145,8 +140,8 @@ Ruta: tests/e2e/\*\*/\*.spec.ts
 Un PR es aceptable si:
 
 1.  Incluye tests adecuados.
-2.  bun test pasa.
-3.  Playwright (si aplica) pasa.
+2.  `bun run test` y `bun run build` pasan.
+3.  `bun run test:e2e` pasa.
 4.  No introduce flakiness.
 5.  No depende de red real.
 

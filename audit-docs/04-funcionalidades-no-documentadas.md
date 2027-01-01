@@ -113,7 +113,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-12: Arquitectura de los modelos
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`149ed40`](https://github.com/LearningML-Education/lml-editor/commit/149ed406eda2aa6a73a2b7ebd2c04f0a0e47b702) (T-10)
 - **Documentación afectada:** Técnica · **Confianza:** alto
 - **Comportamiento:** Red con capas densas de 200 y 100, ReLU, Softmax y Adam. Imágenes con MobileNet v1 1.00 (1024 características) y texto como bolsa de palabras.
 - **Evidencia:** `lml-algorithms@1.0.38/src/algorithms/sequential.js:317-352`, `lml-algorithms@1.0.38/src/feature-extraction/mobilenet.js:18-46`
@@ -122,7 +122,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-13: Contrato con Scratch
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`149ed40`](https://github.com/LearningML-Education/lml-editor/commit/149ed406eda2aa6a73a2b7ebd2c04f0a0e47b702) (T-10)
 - **Documentación afectada:** Técnica · **Confianza:** alto
 - **Comportamiento:** El modelo se deja en `localStorage` (`lmlModel`) y se avisa por `BroadcastChannel` `lml-editor` con `updateModel`. Exige el mismo origen; solo hay un modelo por navegador.
 - **Evidencia:** [model-learn.js:301-310](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-learn.js#L301-L310)
@@ -169,7 +169,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-18: Restos sin uso
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`d79bbcb`](https://github.com/LearningML-Education/lml-editor/commit/d79bbcb13905ac95f38520cb369dbbb49da1c7aa) (T-28)
 - **Documentación afectada:** Técnica · **Confianza:** medio
 - **Comportamiento:** `src/assets/i18n`, `pills.json`, `uploadImages.js`, los dos grabadores de audio y `jsdoc` no se referencian desde el código, las pruebas ni la configuración.
 - **Evidencia:** [uploadImages.js:1-7](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/uploadImages.js#L1-L7), [package.json:35-40](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/package.json#L35-L40)

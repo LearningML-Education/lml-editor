@@ -6,9 +6,9 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 18 |
-| En curso | 1 |
-| Pendiente | 9 |
+| Corregido | 21 |
+| En curso | 0 |
+| Pendiente | 7 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -29,9 +29,9 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-05 | Corregido | Corregir o retirar la guía Docker de desarrollo | `README.md` | DIV-07 | Decidido: se retira, junto con las referencias a `lml-dev` | bajo | La guía abre un Vite funcional o ya no existe |
 | T-06 | Corregido | Corregir tabla de variables y `.env.dist` | `README.md`, `.env.dist`, `Dockerfile` | DIV-06, DIV-18 | Decidido: `LML_ALGO_MODE=client` en `.env.dist` | bajo | Cada valor documentado coincide con Vite, Docker y `.env.dist` |
 | T-07 | Corregido | Actualizar el despliegue de Scratch | `README.md` | DIV-10 | Confirmar el flujo en `lml-scratch-gui` | bajo | El README cita workflows existentes |
-| T-08 | Pendiente | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
+| T-08 | Corregido | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
 | T-09 | Corregido | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
-| T-10 | En curso | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13 | Ninguna | medio | Describe componentes, modelos y contrato con Scratch |
+| T-10 | Corregido | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13 | Ninguna | medio | Describe componentes, modelos y contrato con Scratch |
 | T-11 | Pendiente | Aclarar las referencias del CHANGELOG | `CHANGELOG.md` | DIV-14 | Decidir si se remapean los hashes | medio | Los hashes existen o una nota explica su origen |
 
 ## Bloque 3: algoritmos y pedagogía
@@ -64,11 +64,20 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-25 | Corregido | Pasar los avisos fijos al sistema de traducción | `file-menu.js`, bridge, `model-eval.js`, `lml-app.js` | UND-16 | Antes de la extracción | bajo | No quedan avisos fijos |
 | T-26 | Pendiente | Escribir una guía breve de uso y datos | Ubicación por decidir (repo o manual externo) | UND-03, UND-06, UND-08, UND-09, UND-10, UND-11, UND-17 | Contrastar con el manual externo | medio | Cubre guardado, formatos, mínimos y playground |
 | T-27 | Pendiente | Informar sobre servicios externos | `README.md` y aviso de privacidad | UND-07 | Decisión del responsable | bajo | Se enumeran los servicios y su finalidad |
-| T-28 | Pendiente | Revisar y retirar restos sin uso | Ficheros de UND-18 | UND-18 | Confirmar que nadie los usa | bajo | La build y las pruebas pasan sin ellos |
+| T-28 | Corregido | Revisar y retirar restos sin uso | Ficheros de UND-18 | UND-18 | Confirmar que nadie los usa | bajo | La build y las pruebas pasan sin ellos |
 
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-01: T-08, resto de T-10 y T-28, tareas breves (DIV-15, DIV-20, UND-12, UND-13, UND-18)
+
+- **Commits:** [`66f41d9`](https://github.com/LearningML-Education/lml-editor/commit/66f41d9ee944cc0118723c3b661ec3d90cbb5db7) (T-08), [`149ed40`](https://github.com/LearningML-Education/lml-editor/commit/149ed406eda2aa6a73a2b7ebd2c04f0a0e47b702) (T-10) y [`d79bbcb`](https://github.com/LearningML-Education/lml-editor/commit/d79bbcb13905ac95f38520cb369dbbb49da1c7aa) (T-28).
+- **T-08:** `AGENTS.md` describe las pruebas que hay. Se decide no añadir MSW: los E2E ya cubren el navegador y las pruebas de integración sustituyen `fetch`.
+- **T-10:** el README explica los modelos y la comunicación con Scratch: qué contiene `lmlModel`, cuándo se borra y qué implica cambiar su formato. También avisa de arrancar con `--force` al cambiar dependencias.
+- **T-28:** se retiran `src/assets`, `pills.json`, `uploadImages.js`, los dos grabadores de audio, `numeros.csv`, `textos.txt`, `vite.svg`, 9 imágenes de `public/images` y las dependencias `blueimp-md5`, `dotenv` y `jsdoc`. Los consejos de `pills.json` se pueden recuperar del historial de Git.
+- **Comprobado:** la build solo pierde esas imágenes y `vite.svg`. Ningún repositorio local de LearningML ni la página principal de `learningml.org` enlazan las imágenes. En Chromium se abren los cuatro tipos de datos sin recursos perdidos, y el contenido de `lmlModel` es el descrito con los tres algoritmos.
+- **Queda pendiente:** no hay pruebas automáticas del contrato con Scratch, que sugería UND-13. `encoder.name` guarda un nombre abreviado en producción, así que no identifica la codificación.
 
 ### 2027-01-01: T-12 y T-13, distancia de KNN (DIV-01, DIV-02)
 
