@@ -72,7 +72,7 @@ Del más reciente al más antiguo.
 
 ### 2027-01-01: T-12 y T-13, distancia de KNN (DIV-01, DIV-02)
 
-- **Commits:** [`8a347ba`](https://github.com/LearningML-Education/lml-editor/commit/8a347ba18bcea1f1c4120dc89064f30f929fd92d) en el editor; [PR #2](https://github.com/LearningML-Education/lml-algorithms/pull/2) de `lml-algorithms`, versión 1.1.0.
+- **Commits:** [`8a347ba`](https://github.com/LearningML-Education/lml-editor/commit/8a347ba18bcea1f1c4120dc89064f30f929fd92d) en el editor; [PR #2](https://github.com/LearningML-Education/lml-algorithms/pull/2) de `lml-algorithms`, versión 1.1.1 (npm no admite la 1.1.0, publicada y retirada en 2022).
 - **Decisión:** la distancia es un hiperparámetro de KNN, como K. Se puede elegir entre euclídea y coseno en el modo avanzado y en el laboratorio. Con números se empieza con la euclídea; con textos, imágenes y sonidos, con el coseno.
 - **Por qué no euclídea en todo:** con los datasets de ejemplo y K=5, prehistoria (textos) baja del 62 % al 44 % de aciertos y pingüinos del 96 % al 80 %. Con las características escaladas, pingüinos sube al 99 %, así que la euclídea las escala siempre.
 - **Modelos guardados:** si no indican la distancia, usan el coseno, como antes.
