@@ -6,8 +6,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 11 |
-| Pendiente | 17 |
+| Corregido | 12 |
+| Pendiente | 16 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -18,15 +18,15 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 |---|---|---|---|---|---|---|---|
 | T-01 | Corregido | Validar el fichero antes de vaciar el dataset | `file-menu.js`, prueba nueva | UND-01 | Ninguna | bajo | Cargar un JSON inválido deja el dataset intacto; hay una prueba que lo cubre |
 | T-02 | Corregido | Impedir o confirmar el renombrado a una clase existente | `dataset-manager.js`, prueba nueva | UND-02 | Decidir si se bloquea o se fusiona | bajo | Ningún ejemplo desaparece sin confirmación |
-| T-03 | Pendiente | Unificar la licencia | `footer-copyright.js`, `about-menu.js`, `README.md`, `package.json` | DIV-17 | Decisión del titular | bajo | Todos los textos remiten a la misma licencia; la marca se trata aparte |
+| T-03 | Corregido | Unificar la licencia | `footer-copyright.js`, `about-menu.js`, `README.md`, `package.json` | DIV-17 | Decisión del titular | bajo | Todos los textos remiten a la misma licencia; la marca se trata aparte |
 
 ## Bloque 2: guías de desarrollo
 
 | Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
 |---|---|---|---|---|---|---|---|
-| T-04 | Pendiente | Reescribir clonado e instalación | `README.md` | DIV-08 | Decidir de dónde se clona `lml-algorithms` | bajo | Los comandos funcionan en una carpeta vacía |
-| T-05 | Pendiente | Corregir o retirar la guía Docker de desarrollo | `README.md` | DIV-07 | Decidir si se remite a `lml-dev` | bajo | La guía abre un Vite funcional o ya no existe |
-| T-06 | Pendiente | Corregir tabla de variables y `.env.dist` | `README.md`, `.env.dist`, `Dockerfile` | DIV-06, DIV-18 | Decidir el modo por defecto | bajo | Cada valor documentado coincide con Vite, Docker y `.env.dist` |
+| T-04 | Pendiente | Reescribir clonado e instalación | `README.md` | DIV-08 | Decidido: se clona de GitHub y se reescribe sin usar el PR #1 | bajo | Los comandos funcionan en una carpeta vacía |
+| T-05 | Pendiente | Corregir o retirar la guía Docker de desarrollo | `README.md` | DIV-07 | Decidido: se retira, junto con las referencias a `lml-dev` | bajo | La guía abre un Vite funcional o ya no existe |
+| T-06 | Pendiente | Corregir tabla de variables y `.env.dist` | `README.md`, `.env.dist`, `Dockerfile` | DIV-06, DIV-18 | Decidido: `LML_ALGO_MODE=client` en `.env.dist` | bajo | Cada valor documentado coincide con Vite, Docker y `.env.dist` |
 | T-07 | Pendiente | Actualizar el despliegue de Scratch | `README.md` | DIV-10 | Confirmar el flujo en `lml-scratch-gui` | bajo | El README cita workflows existentes |
 | T-08 | Pendiente | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
 | T-09 | Corregido | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
@@ -68,6 +68,16 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-01: T-03, licencia (DIV-17)
+
+- **Commit:** [`332ed45`](https://github.com/LearningML-Education/lml-editor/commit/332ed45242e5817314b285819c8501898c6aea0b).
+- **Cambio:** el pie, «Acerca de», el README y `package.json` remiten a la AGPL, versión 3 o posterior (`AGPL-3.0-or-later`). Se retiran la prohibición de copiar y «Todos los derechos reservados». La marca LearningML® se trata aparte.
+- **Decisiones del titular:** el pie destaca que quien modifique el programa y lo ofrezca en otro servidor debe dar acceso a su código (sección 13 de la AGPL). También pide que se avise a info@learningml.org si se usa. Es voluntario: la licencia no permite exigirlo.
+- **Además:** el pie y «Acerca de», que estaban solo en español, se traducen a los 10 idiomas. El copyright pasa a 2024-2027 y «Traducciones realizadas con chatGPT», a «con IA».
+- **Archivos:** `footer-copyright.js`, `about-menu.js`, `src/utils/project-links.js` (nuevo), `package.json`, `README.md`, `xliff/*`, `src/i18n/*`, `tests/components/license-texts.test.js` (nuevo) y `tests/e2e/translated-messages.spec.js`.
+- **Comprobado:** las pruebas nuevas fallan con los textos anteriores; 80 pruebas de Bun correctas; en la build de producción, el pie y «Acerca de» caben en los 11 idiomas. En la suite E2E completa pasaron 26 de 27: la de descartar el modelo al cargar datos falló esperando el entrenamiento. Repetida 3 veces por separado, pasó las 3.
+- **Queda pendiente:** revisión de las traducciones por hablantes de cada idioma; `lml-algorithms` se declara GPL-3.0-or-later pero no tiene fichero `LICENSE`; aclarar si la imagen del genio y los logotipos quedan bajo la AGPL.
 
 ### 2026-12-31: T-23 y T-25, textos sin traducir (DIV-13, UND-16)
 
