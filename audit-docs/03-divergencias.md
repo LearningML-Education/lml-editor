@@ -165,7 +165,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-15: La integración con Playwright y MSW no existe
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`66f41d9`](https://github.com/LearningML-Education/lml-editor/commit/66f41d9ee944cc0118723c3b661ec3d90cbb5db7) (T-08)
 - **Categoría:** NO IMPLEMENTADA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Las pruebas de integración usan Playwright y MSW y cubren estados de carga, error y éxito.
 - **Comportamiento implementado:** Hay un único fichero, con 2 pruebas de idioma, que ejecuta Bun. MSW no es dependencia, y Playwright solo mira `tests/e2e`.
@@ -263,7 +263,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-20: Otras rutas de `AGENTS.md` no coinciden
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`66f41d9`](https://github.com/LearningML-Education/lml-editor/commit/66f41d9ee944cc0118723c3b661ec3d90cbb5db7) (T-08)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** E2E en `.spec.ts`; pruebas unitarias de `/src/state` y de servicios.
 - **Comportamiento implementado:** Los E2E son `.spec.js`, `src/state` no ha existido nunca en el historial y `src/services` no tiene pruebas unitarias.
