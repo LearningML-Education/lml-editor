@@ -32,6 +32,15 @@ Die Vorhersage ist **blau**, mit **60% Vertrauen**.
 
 Das ist eine gute Übung für Grundwahrscheinlichkeit: Verhältnis, Bruch, Dezimalzahl und Prozent.
 
+## Wie wird der Abstand gemessen?
+
+Du kannst zwischen zwei Maßen wählen:
+
+- **Euklidisch:** der geradlinige Abstand zwischen zwei Punkten, wie du ihn mit einem Lineal messen würdest. Vor der Berechnung bringt LearningML alle Merkmale auf dieselbe Skala. So zählt ein Gewicht in Gramm nicht mehr als eine Länge in Zentimetern, nur weil die Zahlen größer sind.
+- **Kosinus:** vergleicht die Richtung, in der man jeden Punkt vom Ursprung aus sieht, egal wie weit er entfernt ist. Das funktioniert gut mit Texten: Ein kurzer und ein langer Text mit denselben Wörtern zeigen in ähnliche Richtungen.
+
+Probiere beide in der Spielwiese mit dem Muster „Kreise“ aus und schau, wie sich die Bereiche der Klassen verändern.
+
 ## Visuelles Beispiel
 
 <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +64,7 @@ Das ist eine gute Übung für Grundwahrscheinlichkeit: Verhältnis, Bruch, Dezim
 
   <g fill="#f97316">
     <circle cx="470" cy="130" r="9"/><circle cx="510" cy="180" r="9"/><circle cx="550" cy="140" r="9"/>
-    <circle cx="500" cy="250" r="9"/><circle cx="560" cy="220" r="9"/>
+    <circle cx="560" cy="290" r="9"/><circle cx="560" cy="220" r="9"/>
   </g>
 
   <circle cx="380" cy="200" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>

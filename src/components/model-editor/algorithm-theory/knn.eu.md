@@ -32,6 +32,15 @@ Iragarpena **urdina** da, **%60ko konfiantzarekin**.
 
 Oinarrizko probabilitatea lantzeko modu ona da: arrazoia, zatikia, hamartarra eta ehunekoa.
 
+## Nola neurtzen da distantzia?
+
+Bi neurriren artean aukera dezakezu:
+
+- **Euklidearra:** bi punturen arteko distantzia zuzena, erregela batekin neurtuko zenukeena bezalakoa. Kalkulatu aurretik, LearningMLk ezaugarri guztiak eskala berean jartzen ditu. Horrela, gramotan emandako pisu batek ez du zentimetrotan emandako luzera batek baino gehiago balio, zenbaki handiagoak izate hutsagatik.
+- **Kosinua:** puntu bakoitza jatorritik zein norabidetan ikusten den alderatzen du, zenbat urrun dagoen kontuan hartu gabe. Ondo dabil testuekin: hitz berak erabiltzen dituzten testu labur batek eta luze batek antzeko norabideak dituzte.
+
+Probatu biak Probagunean «Zirkuluak» ereduarekin, eta begiratu nola aldatzen diren klase bakoitzaren eremuak.
+
 ## Adibide bisuala
 
 <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +64,7 @@ Oinarrizko probabilitatea lantzeko modu ona da: arrazoia, zatikia, hamartarra et
 
   <g fill="#f97316">
     <circle cx="470" cy="130" r="9"/><circle cx="510" cy="180" r="9"/><circle cx="550" cy="140" r="9"/>
-    <circle cx="500" cy="250" r="9"/><circle cx="560" cy="220" r="9"/>
+    <circle cx="560" cy="290" r="9"/><circle cx="560" cy="220" r="9"/>
   </g>
 
   <circle cx="380" cy="200" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>

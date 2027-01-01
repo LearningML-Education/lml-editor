@@ -642,6 +642,22 @@
   <source>Image of the genie courtesy of <x id="0" equiv-text="&lt;a target=&quot;_blank&quot; href=&quot;https://robermargan.blogspot.com/p/curriculum-vitae.html&quot;&gt;"/>Roberto Marcano Ganzo<x id="1" equiv-text="&lt;/a&gt;"/></source>
   <target>Imatge del geni gràcies a <x id="0" equiv-text="&lt;a target=&quot;_blank&quot; href=&quot;https://robermargan.blogspot.com/p/curriculum-vitae.html&quot;&gt;"/>Roberto Marcano Ganzo<x id="1" equiv-text="&lt;/a&gt;"/></target>
 </trans-unit>
+<trans-unit id="s719beddd4bb593c8">
+  <source>Distance:</source>
+  <target>Distància:</target>
+</trans-unit>
+<trans-unit id="safe650e87c7353c7">
+  <source>Euclidean</source>
+  <target>Euclidiana</target>
+</trans-unit>
+<trans-unit id="sc5e35ae3ed59afa2">
+  <source>Cosine</source>
+  <target>Cosinus</target>
+</trans-unit>
+<trans-unit id="s30d8afddc9716922">
+  <source>Distance</source>
+  <target>Distància</target>
+</trans-unit>
       
 
 

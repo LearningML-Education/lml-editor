@@ -32,6 +32,15 @@ La prédiction est **bleu**, avec **60% de confiance**.
 
 C'est une très bonne façon de travailler la probabilité de base : ratio, fraction, décimal et pourcentage.
 
+## Comment mesure-t-on la distance ?
+
+Tu peux choisir entre deux mesures :
+
+- **Euclidienne :** la distance en ligne droite entre deux points, comme celle que tu mesurerais avec une règle. Avant de la calculer, LearningML met toutes les caractéristiques à la même échelle. Ainsi, un poids en grammes ne compte pas plus qu'une longueur en centimètres simplement parce que ses nombres sont plus grands.
+- **Cosinus :** compare la direction dans laquelle on voit chaque point depuis l'origine, peu importe son éloignement. Cela marche bien avec les textes : un court et un long qui utilisent les mêmes mots pointent dans des directions proches.
+
+Essaie les deux dans le Laboratoire de ML avec le motif « Cercles » et regarde comment changent les zones de chaque classe.
+
 ## Exemple visuel
 
 <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +64,7 @@ C'est une très bonne façon de travailler la probabilité de base : ratio, frac
 
   <g fill="#f97316">
     <circle cx="470" cy="130" r="9"/><circle cx="510" cy="180" r="9"/><circle cx="550" cy="140" r="9"/>
-    <circle cx="500" cy="250" r="9"/><circle cx="560" cy="220" r="9"/>
+    <circle cx="560" cy="290" r="9"/><circle cx="560" cy="220" r="9"/>
   </g>
 
   <circle cx="380" cy="200" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>

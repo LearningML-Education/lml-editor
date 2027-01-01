@@ -32,6 +32,15 @@ La predicció és **blau**, amb **60% de confiança**.
 
 És una bona manera de practicar probabilitat bàsica: raó, fracció, decimal i percentatge.
 
+## Com es mesura la distància?
+
+Pots triar entre dues mesures:
+
+- **Euclidiana:** la distància en línia recta entre dos punts, com la que mesuraries amb un regle. Abans de calcular-la, LearningML posa totes les característiques a la mateixa escala. Així, un pes en grams no compta més que una longitud en centímetres només perquè té números més grans.
+- **Cosinus:** compara la direcció en què es veu cada punt des de l'origen, sense importar com de lluny és. Va bé amb textos: un de curt i un de llarg que fan servir les mateixes paraules apunten en direccions semblants.
+
+Prova-les totes dues al Laboratori de ML amb el patró «Cercles» i mira com canvien les zones de cada classe.
+
 ## Exemple visual
 
 <svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +64,7 @@ La predicció és **blau**, amb **60% de confiança**.
 
   <g fill="#f97316">
     <circle cx="470" cy="130" r="9"/><circle cx="510" cy="180" r="9"/><circle cx="550" cy="140" r="9"/>
-    <circle cx="500" cy="250" r="9"/><circle cx="560" cy="220" r="9"/>
+    <circle cx="560" cy="290" r="9"/><circle cx="560" cy="220" r="9"/>
   </g>
 
   <circle cx="380" cy="200" r="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
