@@ -6,9 +6,9 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 16 |
+| Corregido | 18 |
 | En curso | 1 |
-| Pendiente | 11 |
+| Pendiente | 9 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -31,15 +31,15 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-07 | Corregido | Actualizar el despliegue de Scratch | `README.md` | DIV-10 | Confirmar el flujo en `lml-scratch-gui` | bajo | El README cita workflows existentes |
 | T-08 | Pendiente | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
 | T-09 | Corregido | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
-| T-10 | En curso | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13, UND-14 | Ninguna | medio | Describe componentes, modelos, contrato con Scratch y API |
+| T-10 | En curso | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13 | Ninguna | medio | Describe componentes, modelos y contrato con Scratch |
 | T-11 | Pendiente | Aclarar las referencias del CHANGELOG | `CHANGELOG.md` | DIV-14 | Decidir si se remapean los hashes | medio | Los hashes existen o una nota explica su origen |
 
 ## Bloque 3: algoritmos y pedagogía
 
 | Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
 |---|---|---|---|---|---|---|---|
-| T-12 | Pendiente | Decidir la medida de KNN y aplicarla | Librería `lml-algorithms` o `algorithm-theory/knn.*.md` | DIV-01 | Decisión pedagógica; Scratch comparte la librería | medio | El caso (2, 1.2) da lo que la teoría predice |
-| T-13 | Pendiente | Corregir el dibujo de KNN | `algorithm-theory/knn.*.md` (11) | DIV-02 | Conviene tras decidir la medida | bajo | Las líneas unen los 5 más cercanos y el resultado coincide con el texto |
+| T-12 | Corregido | Decidir la medida de KNN y aplicarla | Librería `lml-algorithms` o `algorithm-theory/knn.*.md` | DIV-01 | Decisión pedagógica; Scratch comparte la librería | medio | El caso (2, 1.2) da lo que la teoría predice |
+| T-13 | Corregido | Corregir el dibujo de KNN | `algorithm-theory/knn.*.md` (11) | DIV-02 | Conviene tras decidir la medida | bajo | Las líneas unen los 5 más cercanos y el resultado coincide con el texto |
 | T-14 | Pendiente | Explicar la variante gaussiana de Naive Bayes | `algorithm-theory/naive-bayes.*.md` (11) | DIV-03 | Decisión pedagógica | medio | Se distingue el ejemplo por conteo del cálculo real |
 | T-15 | Corregido | Corregir Softmax | `algorithm-theory/neural-network.*.md` (11) | DIV-04 | Ninguna | bajo | El tercer valor es 4 %, en texto y dibujo |
 | T-16 | Pendiente | Admitir letras de los idiomas ofrecidos en textos | Librería `lml-algorithms`, pruebas | UND-04 | Compatibilidad con modelos guardados y con Scratch | medio | Español y griego conservan sus palabras |
@@ -51,7 +51,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 |---|---|---|---|---|---|---|---|
 | T-18 | Corregido | Reiniciar el algoritmo con `getAlgorithmName()` | `file-menu.js`, prueba | UND-05 | Ninguna | bajo | En la build, cargar datos descarta el modelo previo |
 | T-19 | Corregido | Corregir el paso de idioma a Scratch | `main-menu.js`, `deploy.yml`, `Dockerfile`, `README.md` | DIV-11 | Ninguna | bajo | La URL contiene un único `?locale=xx` |
-| T-20 | Pendiente | Permitir guardar en modo servidor y delimitar su alcance | `lml-algorithms-bridge.js`, `README.md`, pruebas | DIV-05, UND-14 | Definir formato con la API | medio | Guardar funciona y el README dice qué queda en local |
+| T-20 | Pendiente | Retirar el modo servidor, una prueba de concepto que no prosperó | `lml-algorithms-bridge.js`, `vite.config.js`, `Dockerfile`, `.env.dist`, `README.md`, pruebas | DIV-05, UND-14 | Decidido: se hace en último lugar. Scratch tiene su propio modo servidor | medio | No queda código, variables ni documentación del modo servidor |
 | T-21 | Corregido | Propagar el nombre del dataset cargado | `file-menu.js`, `dataset-manager.js`, prueba | DIV-16 | Ninguna | bajo | El campo muestra el nombre tras cargar |
 | T-22 | Corregido | Reproducir la desincronización del selector de algoritmo | `model-learn.js`, prueba | UND-15 | Ninguna | bajo | Se confirma o descarta con una prueba |
 
@@ -70,13 +70,26 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 
 Del más reciente al más antiguo.
 
+### 2027-01-01: T-12 y T-13, distancia de KNN (DIV-01, DIV-02)
+
+- **Commits:** [`8a347ba`](https://github.com/LearningML-Education/lml-editor/commit/8a347ba18bcea1f1c4120dc89064f30f929fd92d) en el editor; [PR #2](https://github.com/LearningML-Education/lml-algorithms/pull/2) de `lml-algorithms`, versión 1.1.0.
+- **Decisión:** la distancia es un hiperparámetro de KNN, como K. Se puede elegir entre euclídea y coseno en el modo avanzado y en el laboratorio. Con números se empieza con la euclídea; con textos, imágenes y sonidos, con el coseno.
+- **Por qué no euclídea en todo:** con los datasets de ejemplo y K=5, prehistoria (textos) baja del 62 % al 44 % de aciertos y pingüinos del 96 % al 80 %. Con las características escaladas, pingüinos sube al 99 %, así que la euclídea las escala siempre.
+- **Modelos guardados:** si no indican la distancia, usan el coseno, como antes.
+- **T-13:** en el dibujo se mueve un punto naranja. Las líneas unen ahora los 5 vecinos más cercanos, 3 azules y 2 naranjas, como dice el texto.
+- **Fallo no descrito en la auditoría:** un modelo KNN abierto en Scratch clasificaba siempre con K=5, aunque se hubiera elegido otro K en el editor. Se corrige en `lml-algorithms`.
+- **Otro fallo:** desde que usa `?.` y `??`, `lml-algorithms` no se podía compilar con el webpack de Scratch, que seguía en la 1.0.34 y por eso no abría modelos Naive Bayes. También corregido.
+- **Archivos:** `src/utils/knn-distance.js` (nuevo), `model-learn.js`, `model-playground.js`, `algorithm-theory/knn.*.md` (11), `algorithm-help/knn.*.md` (10), `xliff/*`, `src/i18n/*`, `tests/unit/knn-distance.test.js`, `tests/unit/knn-theory.test.js` y `tests/e2e/knn-distance.spec.js` (nuevos).
+- **Comprobado:** el caso (2, 1.2) de DIV-01 da la clase cercana con la euclídea y la lejana con el coseno. Entrenando en el editor y clasificando en Scratch, con las dos distancias y K=3, los resultados coinciden.
+- **Queda pendiente:** elegir la distancia desde un bloque de Scratch; un KNN creado desde cero en Scratch usa el coseno. En el laboratorio, los colores de las zonas no son los de los puntos de su clase; ya ocurría antes.
+
 ### 2027-01-01: T-10 en parte, diagrama de componentes (DIV-09)
 
 - **Commit:** [`486169c`](https://github.com/LearningML-Education/lml-editor/commit/486169ca800dc52062cfe10e88b7b39d833e4d67).
 - **Cambio:** la imagen que faltaba en el README se sustituye por un diagrama Mermaid con los 20 componentes, sacado del código.
 - **Archivos:** `README.md` y `tests/unit/component-diagram.test.js` (nuevo), que falla si falta o sobra un componente. No comprueba las flechas.
 - **Comprobado:** el diagrama se dibuja bien con Mermaid 11; las pruebas de Bun pasan.
-- **Queda pendiente de T-10:** describir los modelos (UND-12), el contrato con Scratch (UND-13) y la API del modo servidor (UND-14).
+- **Queda pendiente de T-10:** describir los modelos (UND-12) y el contrato con Scratch (UND-13). La API del modo servidor (UND-14) ya no se describe: se retirará con T-20.
 
 ### 2027-01-01: T-04 a T-07, guías del README (DIV-06, DIV-07, DIV-08, DIV-10, DIV-18)
 
