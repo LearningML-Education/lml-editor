@@ -107,6 +107,8 @@ Para volver a la versión publicada: `bun install --force`.
 
 Al añadir o actualizar una dependencia (`bun add`, `bun update`), incluir en el commit `package.json` y `bun.lock`.
 
+Después de actualizar una dependencia, o de cambiar a una rama que use otra versión, hay que ejecutar `bun install` y arrancar una vez con `bun run dev --force`. Vite 5 no detecta los cambios de `bun.lock` y, sin `--force`, puede seguir usando la versión anterior.
+
 ### Dev: Scratch bajo el mismo dominio (localStorage compartido)
 
 En desarrollo, Scratch suele correr en otro puerto (por ejemplo 8601). Para compartir `localStorage` con el editor (Vite en 5173), el dev server hace proxy de Scratch bajo `/scratch/`, de modo que ambos quedan en el mismo origen.
@@ -325,6 +327,49 @@ flowchart LR
 ```
 
 `lml-app` guarda el estado común (tipo de datos, dataset, características, codificación y modelo) y lo comparte con los demás mediante los contextos de `src/contexts.js`.
+
+## Modelos
+
+Los algoritmos están en [`lml-algorithms`](https://github.com/LearningML-Education/lml-algorithms) y se ejecutan en el navegador. Primero se convierte cada ejemplo en una lista de números (sus características) y después se entrena con ellas.
+
+|Tipo de datos|Características|
+|--|--|
+|Texto|Veces que aparece cada palabra del vocabulario, formado por las palabras de los ejemplos|
+|Imagen|1024 valores de MobileNet v1 1.00, servida desde `public/models`|
+|Números|Los propios números, separados por comas|
+|Sonido|Una capa interna de la red de [`lml-speech-commands`](https://github.com/LearningML-Education/lml-speech-commands)|
+
+|Algoritmo|Cómo funciona|Parámetros iniciales en el editor|
+|--|--|--|
+|Red neuronal|Capas densas de 200 y 100 neuronas (ReLU) y salida Softmax. Optimizador Adam|20 épocas, lotes de 10, tasa de aprendizaje 0,001|
+|KNN|Votan los K ejemplos más cercanos|K = 5. Distancia euclídea con números y coseno con lo demás|
+|Naive Bayes|Variante gaussiana: media y varianza de cada característica en cada clase|Suavizado de la varianza 0,000000001 y de las clases 1|
+
+El modo básico usa siempre la red neuronal. El algoritmo y sus parámetros se eligen en el modo avanzado.
+
+## Comunicación con Scratch
+
+El editor y Scratch comparten el modelo a través del navegador:
+
+1. Al terminar de entrenar, el editor guarda el modelo en `localStorage`, en la clave `lmlModel`.
+2. Envía el mensaje `updateModel` por el `BroadcastChannel` `lml-editor`.
+3. Scratch descarta sus ejemplos y carga el modelo. También lo carga al abrir un proyecto.
+
+`lmlModel` es un JSON con tres partes:
+
+|Parte|Contenido|
+|--|--|
+|`model`|`metadata` (`modelAlgorithm`, `labels` y `hyperparameters`) y lo aprendido: `jsonFile`, `weights` y `features` en la red neuronal, `features` en KNN y `parameters` en Naive Bayes|
+|`data`|Tipo de datos, nombre y dimensión|
+|`encoder`|Con textos, el vocabulario (`vocabulary`). `name` no sirve para identificar la codificación, porque la build lo abrevia|
+
+Conviene tener en cuenta:
+
+- **Mismo origen:** el editor y Scratch deben servirse desde el mismo protocolo, dominio y puerto. En desarrollo se consigue con el [proxy](#dev-scratch-bajo-el-mismo-dominio-localstorage-compartido).
+- **Un solo modelo por navegador:** cada entrenamiento sustituye al anterior, aunque haya varias pestañas.
+- **Cuándo se borra:** al abrir o recargar el editor, y al entrenar en Scratch con el bloque «Learn and wait».
+- **Proyectos de Scratch:** al guardar un proyecto, se incluye el `lmlModel` que haya en ese momento. Al abrirlo, se restaura en `localStorage`.
+- **Cambios de formato:** afectan a `lml-editor`, `lml-algorithms` y `lml-scratch-vm`, y también a los modelos y proyectos ya guardados, que deben poder seguir abriéndose.
 
 ## Licencia
 
