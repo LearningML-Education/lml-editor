@@ -586,6 +586,62 @@
   <source>The algorithms cannot be used</source>
   <target>Non se poden usar os algoritmos</target>
 </trans-unit>
+<trans-unit id="s639e9bc78ef47512">
+  <source>Free software under the GNU AGPL license, version 3 or later.</source>
+  <target>Software libre baixo licenza GNU AGPL, versión 3 ou posterior.</target>
+</trans-unit>
+<trans-unit id="sfe5e1c61832aaa36">
+  <source>The name LearningML® is a registered trademark of Juan David Rodríguez García and is not covered by that license.</source>
+  <target>O nome LearningML® é unha marca rexistrada de Juan David Rodríguez García e non está incluído nesa licenza.</target>
+</trans-unit>
+<trans-unit id="s17597a8bb4810524">
+  <source>License</source>
+  <target>Licenza</target>
+</trans-unit>
+<trans-unit id="sfebb69bee8b5102d">
+  <source>Source code</source>
+  <target>Código fonte</target>
+</trans-unit>
+<trans-unit id="s9a60ad65db944c14">
+  <source>Translations made with AI (subject to review).</source>
+  <target>Traducións realizadas con IA (suxeitas a revisión).</target>
+</trans-unit>
+<trans-unit id="scafded549b997bcc">
+  <source>Cover images generated with DALL-E.</source>
+  <target>Imaxes de portada xeradas con DALL-E.</target>
+</trans-unit>
+<trans-unit id="sb733cddb7f7467fa">
+  <source>Learn Machine Learning in the easiest and most fun way</source>
+  <target>Aprende Machine Learning da maneira máis fácil e divertida</target>
+</trans-unit>
+<trans-unit id="s401e84910ccb252c">
+  <source>Acknowledgements</source>
+  <target>Agradecementos</target>
+</trans-unit>
+<trans-unit id="sdbf79727b3cfcbae">
+  <source>Sponsors</source>
+  <target>Patrocinadores</target>
+</trans-unit>
+<trans-unit id="sdfb7ebda10c4a339">
+  <source>The Project</source>
+  <target>O Proxecto</target>
+</trans-unit>
+<trans-unit id="sc98f9f46760e2a8f">
+  <source>LearningML is free software: you can use, study, modify and share it under the GNU AGPL license, version 3 or later.</source>
+  <target>LearningML é software libre: podes usalo, estudalo, modificalo e compartilo segundo a licenza GNU AGPL, versión 3 ou posterior.</target>
+</trans-unit>
+<trans-unit id="s870c23cd602dd54e">
+  <source>If you modify it and offer it on another server, you must give its users access to the source code of your version.</source>
+  <target>Se o modificas e o ofreces noutro servidor, debes dar aos seus usuarios acceso ao código fonte da túa versión.</target>
+</trans-unit>
+<trans-unit id="h6a8788dcda85717f">
+  <source>If you use LearningML in your own project or server, we would be grateful if you told us at <x id="0" equiv-text="&lt;a href=&quot;mailto:info@learningml.org&quot;&gt;"/>info@learningml.org<x id="1" equiv-text="&lt;/a&gt;"/>.</source>
+  <target>Se usas LearningML no teu propio proxecto ou servidor, agradecerémosche que nolo contes en <x id="0" equiv-text="&lt;a href=&quot;mailto:info@learningml.org&quot;&gt;"/>info@learningml.org<x id="1" equiv-text="&lt;/a&gt;"/>.</target>
+</trans-unit>
+<trans-unit id="hb6fc57408078ecd4">
+  <source>Image of the genie courtesy of <x id="0" equiv-text="&lt;a target=&quot;_blank&quot; href=&quot;https://robermargan.blogspot.com/p/curriculum-vitae.html&quot;&gt;"/>Roberto Marcano Ganzo<x id="1" equiv-text="&lt;/a&gt;"/></source>
+  <target>Imaxe do xenio grazas a <x id="0" equiv-text="&lt;a target=&quot;_blank&quot; href=&quot;https://robermargan.blogspot.com/p/curriculum-vitae.html&quot;&gt;"/>Roberto Marcano Ganzo<x id="1" equiv-text="&lt;/a&gt;"/></target>
+</trans-unit>
       
      
     </body>

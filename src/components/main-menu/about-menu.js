@@ -1,6 +1,7 @@
 import { LitElement, html } from 'lit';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { assetUrl } from '../../utils/assetPaths.js';
+import { LICENSE_URL, SOURCE_URL } from '../../utils/project-links.js';
 
 export class AboutMenu extends LitElement {
 
@@ -43,22 +44,27 @@ export class AboutMenu extends LitElement {
             <div class="card-content">
                 <div class="media">                                    
                     <div class="media-content">
-                        <p>LearningML® Copyright ©2024 Juan David Rodríguez García</p>
-                        <p class="is-size-7">Todos los derechos reservados. "LearningML®" es una marca registrada de Juan David Rodríguez García.</p>
+                        <p>LearningML® Copyright © 2024-2027 Juan David Rodríguez García</p>
+                        <p class="is-size-7">${msg("Free software under the GNU AGPL license, version 3 or later.")}</p>
+                        <p class="is-size-7">${msg("The name LearningML® is a registered trademark of Juan David Rodríguez García and is not covered by that license.")}</p>
+                        <p class="is-size-7">
+                          <a target="_blank" href="${LICENSE_URL}">${msg("License")}</a> |
+                          <a target="_blank" href="${SOURCE_URL}">${msg("Source code")}</a>
+                        </p>
                     </div>
                 </div>
                 <div class="media">
                   <div class="media-content">
-                        <p>Traducciones realizadas con chatGPT (sujetas a revisión).</p>
-                        <p>Imágenes de portada generadas con DALL-E.</p>
-                        <p>Imagen del genio gracias a <a target="_blank" href="https://robermargan.blogspot.com/p/curriculum-vitae.html">Roberto Marcano Ganzo</a></p>
+                        <p>${msg("Translations made with AI (subject to review).")}</p>
+                        <p>${msg("Cover images generated with DALL-E.")}</p>
+                        <p>${msg(html`Image of the genie courtesy of <a target="_blank" href="https://robermargan.blogspot.com/p/curriculum-vitae.html">Roberto Marcano Ganzo</a>`)}</p>
                     </div>   
                   </div>
                 <div class="content">
-                  <p>Aprende Machine Learning de la manera más fácil y divertida</p>
-                  <a target="_blank" href="https://web.learningml.org/agradecimientos/">Agradecimientos</a> |
-                  <a target="_blank" href="https://web.learningml.org/patrocinadores-de-learningml/">Patrocinadores</a> |
-                  <a target="_blank" href="https://web.learningml.org/acerca-de-learningml-y-su-autor/">El Proyecto</a>
+                  <p>${msg("Learn Machine Learning in the easiest and most fun way")}</p>
+                  <a target="_blank" href="https://web.learningml.org/agradecimientos/">${msg("Acknowledgements")}</a> |
+                  <a target="_blank" href="https://web.learningml.org/patrocinadores-de-learningml/">${msg("Sponsors")}</a> |
+                  <a target="_blank" href="https://web.learningml.org/acerca-de-learningml-y-su-autor/">${msg("The Project")}</a>
                 </div>
               
             </div>

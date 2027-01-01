@@ -4,15 +4,15 @@ Commit auditado: [`8b7cb4f`](https://github.com/LearningML-Education/lml-editor/
 
 ## Avance de los arreglos
 
-Actualizado el 2026-12-31.
+Actualizado el 2027-01-01.
 
 | Hallazgos | Total | Corregidos | En curso | Pendientes |
 |---|---|---|---|---|
-| Divergencias (DIV) | 21 | 5 | 1 | 15 |
+| Divergencias (DIV) | 21 | 6 | 1 | 14 |
 | Sin documentar (UND) | 18 | 5 | 0 | 13 |
-| **Total** | 39 | 10 | 1 | 28 |
+| **Total** | 39 | 11 | 1 | 27 |
 
-Los dos P0 (UND-01 y UND-02) están corregidos en [`4f529db`](https://github.com/LearningML-Education/lml-editor/commit/4f529dbe9fae549449d132b0152a4b4520b12982). También UND-05, y DIV-16 en parte, en [`bf121cd`](https://github.com/LearningML-Education/lml-editor/commit/bf121cd651e468edc59a4530336c7eb1017e5dfe). DIV-11 está corregido en [`d503b56`](https://github.com/LearningML-Education/lml-editor/commit/d503b5639f447707ced19e53b37bfc484d56ab1f). DIV-19 está corregido en [`7de771b`](https://github.com/LearningML-Education/lml-editor/commit/7de771b52fdaeae978d084520ea3cfe5c5218e0c). UND-15 está corregido en [`882fa25`](https://github.com/LearningML-Education/lml-editor/commit/882fa2509e0e24a3b325f399c47926403dbddd94). DIV-04 está corregido en [`be1ab60`](https://github.com/LearningML-Education/lml-editor/commit/be1ab60b0217e11098cde22f55d063422dab33e8). DIV-21 está corregido en [`51af5f1`](https://github.com/LearningML-Education/lml-editor/commit/51af5f12bdc1542573a53e5ae67b20b0dae1c1de). DIV-13 y UND-16 están corregidos en [`b031efa`](https://github.com/LearningML-Education/lml-editor/commit/b031efad65ef37265f5adc660b67ebd70ab33fc0). Detalle en el [registro de arreglos](05-plan-actualizacion.md#registro-de-arreglos). El resto de este resumen describe el commit auditado, anterior a los arreglos.
+Los dos P0 (UND-01 y UND-02) están corregidos en [`4f529db`](https://github.com/LearningML-Education/lml-editor/commit/4f529dbe9fae549449d132b0152a4b4520b12982). También UND-05, y DIV-16 en parte, en [`bf121cd`](https://github.com/LearningML-Education/lml-editor/commit/bf121cd651e468edc59a4530336c7eb1017e5dfe). DIV-11 está corregido en [`d503b56`](https://github.com/LearningML-Education/lml-editor/commit/d503b5639f447707ced19e53b37bfc484d56ab1f). DIV-19 está corregido en [`7de771b`](https://github.com/LearningML-Education/lml-editor/commit/7de771b52fdaeae978d084520ea3cfe5c5218e0c). UND-15 está corregido en [`882fa25`](https://github.com/LearningML-Education/lml-editor/commit/882fa2509e0e24a3b325f399c47926403dbddd94). DIV-04 está corregido en [`be1ab60`](https://github.com/LearningML-Education/lml-editor/commit/be1ab60b0217e11098cde22f55d063422dab33e8). DIV-21 está corregido en [`51af5f1`](https://github.com/LearningML-Education/lml-editor/commit/51af5f12bdc1542573a53e5ae67b20b0dae1c1de). DIV-13 y UND-16 están corregidos en [`b031efa`](https://github.com/LearningML-Education/lml-editor/commit/b031efad65ef37265f5adc660b67ebd70ab33fc0). DIV-17 está corregido en [`332ed45`](https://github.com/LearningML-Education/lml-editor/commit/332ed45242e5817314b285819c8501898c6aea0b). Detalle en el [registro de arreglos](05-plan-actualizacion.md#registro-de-arreglos). El resto de este resumen describe el commit auditado, anterior a los arreglos.
 
 ## Conclusión
 
@@ -35,7 +35,7 @@ Hay también 18 comportamientos sin documentar: 2 P0, 5 P1, 8 P2 y 3 P3.
 
 1. **Pérdida de datos al cargar un fichero inválido** (UND-01, P0, ya corregido). El editor vacía los ejemplos antes de comprobar el fichero.
 2. **Pérdida de datos al renombrar una clase** (UND-02, P0, ya corregido). Si el nombre ya existe, los ejemplos de la otra clase desaparecen sin aviso.
-3. **Licencia contradictoria** (DIV-17, P1). La interfaz prohíbe copiar y modificar; el repositorio es AGPL v3.
+3. **Licencia contradictoria** (DIV-17, P1, ya corregido). La interfaz prohíbe copiar y modificar; el repositorio es AGPL v3.
 4. **KNN no hace lo que explica la teoría** (DIV-01, P1). Compara direcciones, no distancias, y puede clasificar un punto en la clase lejana.
 5. **Textos con tildes o en griego** (UND-04, P1). Solo se reconocen letras a-z y cifras; en griego no queda ninguna palabra.
 6. **Modelo antiguo tras cargar otros datos** (UND-05, P1, ya corregido). Afecta a la versión publicada, no a la de desarrollo.
@@ -57,7 +57,7 @@ Hay también 18 comportamientos sin documentar: 2 P0, 5 P1, 8 P2 y 3 P3.
 
 ## Primer conjunto de acciones
 
-Tareas T-01 a T-05 de [05-plan-actualizacion.md](05-plan-actualizacion.md), todas de esfuerzo bajo. Hechas T-01 y T-02 (pérdidas de datos); quedan T-03 (licencia, requiere decisión), T-04 y T-05 (guías de instalación y Docker).
+Tareas T-01 a T-05 de [05-plan-actualizacion.md](05-plan-actualizacion.md), todas de esfuerzo bajo. Hechas T-01 y T-02 (pérdidas de datos) y T-03 (licencia); quedan T-04 y T-05 (guías de instalación y Docker).
 
 ## Alcance y limitaciones
 

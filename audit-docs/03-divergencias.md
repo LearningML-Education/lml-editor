@@ -67,7 +67,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-17: La interfaz prohíbe copiar y modificar; el repositorio es AGPL v3
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`332ed45`](https://github.com/LearningML-Education/lml-editor/commit/332ed45242e5817314b285819c8501898c6aea0b) (T-03)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Pie: «Queda estrictamente prohibida cualquier reproducción, distribución o modificación». Acerca de: «Todos los derechos reservados».
 - **Comportamiento implementado:** `LICENSE` es la GNU AGPL v3, que concede esos permisos. `README.md` no menciona licencia, `package.json` no tiene campo `license` y la dependencia `lml-algorithms` se declara GPL-3.0-or-later.
