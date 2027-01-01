@@ -291,9 +291,40 @@ bunx lit-localize build
 
 ```
 Referencia: https://lit.dev/docs/localization/overview/
+
 ## Estructura de componentes
 
-![Estructura de componentes](./doc/img-doc/Estructura-lml-editor-lit.excalidraw.png)
+Cada caja es un componente de `src/components`. Las flechas van del componente que contiene al contenido, y las discontinuas indican los que solo se muestran en algunos casos.
+
+```mermaid
+flowchart LR
+    app[lml-app]
+
+    app -.->|durante la carga| loading[loading-message]
+    app -.->|INIT_MESSAGE_SHOW| init[init-message]
+    app --> menu[main-menu]
+    app -.->|página inicial| selector[model-selector]
+    app -.->|editor| editor[model-editor]
+    app -.->|laboratorio| playground[model-playground]
+    app -.->|SHOW_FOOTER_SPONSORS| sponsors[footer-sponsors]
+    app --> copyright[footer-copyright]
+
+    menu --> language[language-menu]
+    menu --> file[file-menu]
+    menu --> learnmenu[learn-menu]
+    menu --> about[about-menu]
+    menu -.->|salvo en la página inicial| input[input-menu]
+    menu -.->|salvo en la página inicial| mode[mode-toggle-menu]
+
+    selector --> card["model-card (uno por tipo de datos)"]
+
+    editor --> train[model-train]
+    editor --> learn[model-learn]
+    editor --> eval[model-eval]
+    train --> dataset[dataset-manager]
+```
+
+`lml-app` guarda el estado común (tipo de datos, dataset, características, codificación y modelo) y lo comparte con los demás mediante los contextos de `src/contexts.js`.
 
 ## Licencia
 
