@@ -7,7 +7,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 | Estado | Tareas |
 |---|---|
 | Corregido | 16 |
-| Pendiente | 12 |
+| En curso | 1 |
+| Pendiente | 11 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -30,7 +31,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-07 | Corregido | Actualizar el despliegue de Scratch | `README.md` | DIV-10 | Confirmar el flujo en `lml-scratch-gui` | bajo | El README cita workflows existentes |
 | T-08 | Pendiente | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
 | T-09 | Corregido | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
-| T-10 | Pendiente | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13, UND-14 | Ninguna | medio | Describe componentes, modelos, contrato con Scratch y API |
+| T-10 | En curso | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13, UND-14 | Ninguna | medio | Describe componentes, modelos, contrato con Scratch y API |
 | T-11 | Pendiente | Aclarar las referencias del CHANGELOG | `CHANGELOG.md` | DIV-14 | Decidir si se remapean los hashes | medio | Los hashes existen o una nota explica su origen |
 
 ## Bloque 3: algoritmos y pedagogía
@@ -68,6 +69,14 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-01: T-10 en parte, diagrama de componentes (DIV-09)
+
+- **Commit:** [`486169c`](https://github.com/LearningML-Education/lml-editor/commit/486169ca800dc52062cfe10e88b7b39d833e4d67).
+- **Cambio:** la imagen que faltaba en el README se sustituye por un diagrama Mermaid con los 20 componentes, sacado del código.
+- **Archivos:** `README.md` y `tests/unit/component-diagram.test.js` (nuevo), que falla si falta o sobra un componente. No comprueba las flechas.
+- **Comprobado:** el diagrama se dibuja bien con Mermaid 11; las pruebas de Bun pasan.
+- **Queda pendiente de T-10:** describir los modelos (UND-12), el contrato con Scratch (UND-13) y la API del modo servidor (UND-14).
 
 ### 2027-01-01: T-04 a T-07, guías del README (DIV-06, DIV-07, DIV-08, DIV-10, DIV-18)
 

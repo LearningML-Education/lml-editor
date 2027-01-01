@@ -227,7 +227,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-09: El diagrama de componentes enlazado no existe
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`486169c`](https://github.com/LearningML-Education/lml-editor/commit/486169ca800dc52062cfe10e88b7b39d833e4d67) (T-10)
 - **Categoría:** DESACTUALIZADA · **Confianza:** alto · **Esfuerzo:** medio
 - **Afirmación documental:** Imagen en `doc/img-doc/`.
 - **Comportamiento implementado:** El directorio `doc/` no está en el repo.
