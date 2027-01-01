@@ -338,3 +338,13 @@ Referencia: https://lit.dev/docs/localization/overview/
 ## Estructura de componentes
 
 ![Estructura de componentes](./doc/img-doc/Estructura-lml-editor-lit.excalidraw.png)
+
+## Licencia
+
+LearningML es software libre: se puede usar, estudiar, modificar y compartir según la [GNU Affero General Public License](LICENSE), versión 3 o posterior (`AGPL-3.0-or-later`).
+
+**Si se modifica y se ofrece a otras personas a través de la red, hay que darles acceso al código fuente de la versión modificada.** Lo establece la [sección 13 de la licencia](https://www.gnu.org/licenses/agpl-3.0.html#section13). En ese caso, el enlace «Código fuente» del pie y de «Acerca de» debe apuntar a ese código: se cambia en `src/utils/project-links.js`.
+
+El nombre LearningML® es una marca registrada de Juan David Rodríguez García y no está incluido en la licencia.
+
+Si usas LearningML en tu propio proyecto o servidor, te agradeceremos que nos lo cuentes en [info@learningml.org](mailto:info@learningml.org). Es una petición, no una condición de la licencia.
