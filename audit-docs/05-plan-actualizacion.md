@@ -6,8 +6,9 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 12 |
-| Pendiente | 16 |
+| Corregido | 16 |
+| En curso | 1 |
+| Pendiente | 11 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -24,13 +25,13 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 
 | Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
 |---|---|---|---|---|---|---|---|
-| T-04 | Pendiente | Reescribir clonado e instalación | `README.md` | DIV-08 | Decidido: se clona de GitHub y se reescribe sin usar el PR #1 | bajo | Los comandos funcionan en una carpeta vacía |
-| T-05 | Pendiente | Corregir o retirar la guía Docker de desarrollo | `README.md` | DIV-07 | Decidido: se retira, junto con las referencias a `lml-dev` | bajo | La guía abre un Vite funcional o ya no existe |
-| T-06 | Pendiente | Corregir tabla de variables y `.env.dist` | `README.md`, `.env.dist`, `Dockerfile` | DIV-06, DIV-18 | Decidido: `LML_ALGO_MODE=client` en `.env.dist` | bajo | Cada valor documentado coincide con Vite, Docker y `.env.dist` |
-| T-07 | Pendiente | Actualizar el despliegue de Scratch | `README.md` | DIV-10 | Confirmar el flujo en `lml-scratch-gui` | bajo | El README cita workflows existentes |
+| T-04 | Corregido | Reescribir clonado e instalación | `README.md` | DIV-08 | Decidido: se clona de GitHub y se reescribe sin usar el PR #1 | bajo | Los comandos funcionan en una carpeta vacía |
+| T-05 | Corregido | Corregir o retirar la guía Docker de desarrollo | `README.md` | DIV-07 | Decidido: se retira, junto con las referencias a `lml-dev` | bajo | La guía abre un Vite funcional o ya no existe |
+| T-06 | Corregido | Corregir tabla de variables y `.env.dist` | `README.md`, `.env.dist`, `Dockerfile` | DIV-06, DIV-18 | Decidido: `LML_ALGO_MODE=client` en `.env.dist` | bajo | Cada valor documentado coincide con Vite, Docker y `.env.dist` |
+| T-07 | Corregido | Actualizar el despliegue de Scratch | `README.md` | DIV-10 | Confirmar el flujo en `lml-scratch-gui` | bajo | El README cita workflows existentes |
 | T-08 | Pendiente | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
 | T-09 | Corregido | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
-| T-10 | Pendiente | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13, UND-14 | Ninguna | medio | Describe componentes, modelos, contrato con Scratch y API |
+| T-10 | En curso | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13, UND-14 | Ninguna | medio | Describe componentes, modelos, contrato con Scratch y API |
 | T-11 | Pendiente | Aclarar las referencias del CHANGELOG | `CHANGELOG.md` | DIV-14 | Decidir si se remapean los hashes | medio | Los hashes existen o una nota explica su origen |
 
 ## Bloque 3: algoritmos y pedagogía
@@ -68,6 +69,26 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-01: T-10 en parte, diagrama de componentes (DIV-09)
+
+- **Commit:** [`486169c`](https://github.com/LearningML-Education/lml-editor/commit/486169ca800dc52062cfe10e88b7b39d833e4d67).
+- **Cambio:** la imagen que faltaba en el README se sustituye por un diagrama Mermaid con los 20 componentes, sacado del código.
+- **Archivos:** `README.md` y `tests/unit/component-diagram.test.js` (nuevo), que falla si falta o sobra un componente. No comprueba las flechas.
+- **Comprobado:** el diagrama se dibuja bien con Mermaid 11; las pruebas de Bun pasan.
+- **Queda pendiente de T-10:** describir los modelos (UND-12), el contrato con Scratch (UND-13) y la API del modo servidor (UND-14).
+
+### 2027-01-01: T-04 a T-07, guías del README (DIV-06, DIV-07, DIV-08, DIV-10, DIV-18)
+
+- **Commit:** [`3d9e846`](https://github.com/LearningML-Education/lml-editor/commit/3d9e846288d5451fdd93b8a99475601c382f8682).
+- **T-04:** se clona de GitHub y se instala con Bun. Trabajar con `lml-algorithms` queda como paso opcional, con dos avisos nuevos: hay que reiniciar con `bun run dev --force` para ver sus cambios, y `bun install --force` deshace el enlace.
+- **T-05:** se retiran la guía Docker de desarrollo y las referencias a `lml-dev`. Docker queda solo para producción.
+- **T-06:** la tabla muestra el valor real de cada variable sin configurar, en `.env.dist` y en el `Dockerfile`. `.env.dist` pasa a `LML_ALGO_MODE=client` y se corrige la errata `BASE_URl`. El `Dockerfile` admite `BASE_URL`, `LML_ALGO_MODE` y `LML_ALGO_BASE_URL`.
+- **T-07:** Scratch se despliega desde `lml-scratch-gui` con `deploy-pages.yml`, comprobado en el repositorio remoto y en sus últimas ejecuciones.
+- **Archivos:** `README.md`, `.env.dist`, `Dockerfile` y `tests/unit/env-docs.test.js` (nuevo), que compara la tabla con los tres orígenes.
+- **Comprobado:** la guía de instalación, seguida en una carpeta vacía, incluida la librería enlazada y un entrenamiento con el `.env.dist` nuevo, sin llamadas al servidor; 92 pruebas de Bun y la build correctas. La prueba nueva falla con el `Dockerfile` y el `.env.dist` anteriores.
+- **Sin comprobar:** no se ha construido la imagen Docker, porque Docker no estaba en marcha. Se ha hecho la build con las mismas variables, con los valores por defecto y con otros. La guía se probó con Bun 1.3.11, no con la 1.3.6.
+- **Queda pendiente:** el README de `lml-scratch-gui` todavía clona de GitLab; `package.json` de `lml-algorithms` apunta también a GitLab; no hay `.dockerignore`, así que la imagen copia `node_modules` y el `.env` local al construir.
 
 ### 2027-01-01: T-03, licencia (DIV-17)
 

@@ -36,112 +36,70 @@ En el paso `Build editor` de `deploy.yml` se compila con:
 Con esto, el build queda preparado para publicarse en el subpath de GitHub Pages correspondiente
 a `lml-editor`.
 
-## Proceso de construcción de `lml-scratch` en GitHub Pages
+## Despliegue de Scratch en GitHub Pages
 
-Aunque este repositorio publica `lml-editor`, el flujo de `lml-scratch` está acoplado porque el
-editor apunta a su URL pública. Este proceso vive en otros repos y no se ve afectado por lo
-anterior.
+El editor abre la versión de Scratch publicada en `https://learningml.org/lml-scratch-gui/`. Se
+construye y publica desde el repositorio
+[`lml-scratch-gui`](https://github.com/LearningML-Education/lml-scratch-gui), con independencia
+de este.
 
 ### Flujo automático
 
-1. Se crea un tag en `lml-scratch-gui`.
-2. La action `lml-scratch-gui/.github/workflows/dispatch-public-deploy.yml` envía un
-   `repository_dispatch` al repo público `lml-scratch` con el evento `lml-scratch-deploy`.
-3. En `lml-scratch/.github/workflows/deploy-from-tag.yml`:
-   1. Se clonan en ese tag: `lml-scratch-l10n`, `lml-scratch-vm` y `lml-scratch-gui`.
-   2. Se construye `l10n`, se enlazan dependencias con `npm link`, y se genera el build de
+1. Se crea el mismo tag (por ejemplo, `v2.0.2`) en `lml-scratch-l10n`, `lml-scratch-vm` y `lml-scratch-gui`, y se empuja
+   en ese orden. El de `lml-scratch-gui` va el último porque es el que dispara el despliegue.
+2. El workflow `.github/workflows/deploy-pages.yml` de `lml-scratch-gui`:
+   1. Obtiene los tres repositorios en ese tag.
+   2. Construye `lml-scratch-l10n`, enlaza las dependencias con `npm link` y construye
       `lml-scratch-gui` con `BUILD_MODE=dist`.
-   3. Se publica `lml-scratch-gui/build` en GitHub Pages.
+   3. Publica `build/` en GitHub Pages.
+
+El procedimiento completo está en el `AGENTS.md` de `lml-scratch-gui`.
 
 ### Flujo manual
 
-En el repo `lml-scratch`:
+En `lml-scratch-gui`: `Actions -> Deploy Pages -> Run workflow`, indicando el tag. Debe existir en
+los tres repositorios.
 
-1. Ir a `Actions -> Deploy from private tag -> Run workflow`.
-2. Indicar el `tag` a desplegar.
+### Variables de la build de Scratch
 
-### Variables de entorno relevantes
+La build usa `MOBILENET_BASE_URL`, definida en el environment `github-pages` de `lml-scratch-gui`.
 
-En la action de `lml-scratch` se usa:
+## Entorno de desarrollo
 
-- `MOBILENET_BASE_URL: ${{ vars.MOBILENET_BASE_URL }}`
+Requisitos: Git y [Bun](https://bun.sh) 1.3.6, la versión que usan las pruebas y el despliegue.
 
-El job está asociado al environment `github-pages`, por lo que esa variable debe definirse en ese
-environment para que esté disponible en build.
-
-## Entorno de desarrollo con docker
-
-Requisitos: docker 27.1.1
-
-1. Clonar el proyecto: 
-```bash
-git clone git@gitlab.com:lml-corp/lml-editor-lit.git
-```
-
-2. Clonar la dependencia lml-algorithm
-```bash
-git clone git@gitlab.com:lml-corp/lml-algorithms.git
-```
-
-3. Construir una imagen para el desarrollo
-```bash
-cd lml-editor-lit
-docker build -t lml-editor . 
-```
-
-4. Arrancar un contenedor de desarrollo
+1. Clonar el proyecto e instalar las dependencias:
 
 ```bash
-docker run -v ${PWD}/src:/app/src \
-    -v ${PWD}/public:/app/public \
-    -v ${PWD}/xliff:/app/xliff \
-    -v ${PWD}/vite.config.js:/app/vite.config.js \
-    -v ${PWD}/.env:/app/.env \
-    -v ${PWD}/../lml-algorithms:/app/node_modules/lml-algorithms \
-    -p 5173:5173 \
-    --rm -d lml-editor
-```
-
-Se accede a través de `http://localhost:5173`
-
-Este procedimiento no arranca *lml-scratch*. Si se quiere trabajar con *lml-scratch* clonar el proyecto [`https://gitlab.com/lml-corp/lml-dev`](https://gitlab.com/lml-corp/lml-dev) y seguir las instrucciones del `README.md`. 
-
-## Entorno de desarrollo sin docker
-
-1. Clonar el proyecto: 
-```bash
-git clone git@gitlab.com:lml-corp/lml-editor-lit.git
-```
-
-2. Clonar la dependencia lml-algorithm (opcional si se va a tocar código de lml-algorithm)
-```bash
-git clone git@gitlab.com:lml-corp/lml-algorithms.git
-```
-
-2.1 Instalar dependencias lml-algorithms
-
-```bash
-cd lml-algorithms.git
+git clone https://github.com/LearningML-Education/lml-editor.git
+cd lml-editor
 bun install
-bun link
-cd ..
 ```
 
-2. Instalar dependencias lml-editor-lit
+2. Levantar el servidor de desarrollo:
 
 ```bash
-cd lml-editor-lit.git
-bun install
-bun link lml-algorithms (opcional)
-```
-
-3. Levantar servidor de desarrollo
-
-```
 bun run dev
 ```
 
-Con esto se tiene la aplicación corriendo en http://localhost:5173
+La aplicación queda disponible en http://localhost:5173. No hace falta configurar nada más; para cambiar la configuración, ver [Variables de entorno](#variables-de-entorno).
+
+### Modificar también `lml-algorithms`
+
+`bun install` descarga `lml-algorithms` ya publicada. Solo hay que clonarla para cambiar su código. Desde la carpeta que contiene `lml-editor`:
+
+```bash
+git clone https://github.com/LearningML-Education/lml-algorithms.git
+cd lml-algorithms
+bun install
+bun link
+cd ../lml-editor
+bun link lml-algorithms
+```
+
+Vite guarda en caché las dependencias. Para ver los cambios hechos en `lml-algorithms`, hay que reiniciar el servidor con `bun run dev --force`.
+
+Para volver a la versión publicada: `bun install --force`.
 
 ### Versiones de las dependencias
 
@@ -154,7 +112,7 @@ Al añadir o actualizar una dependencia (`bun add`, `bun update`), incluir en el
 En desarrollo, Scratch suele correr en otro puerto (por ejemplo 8601). Para compartir `localStorage` con el editor (Vite en 5173), el dev server hace proxy de Scratch bajo `/scratch/`, de modo que ambos quedan en el mismo origen.
 
 Pasos:
-1. Arranca Scratch en `http://localhost:8601`.
+1. Arranca Scratch en `http://localhost:8601`. Está repartido en tres repositorios: [`lml-scratch-l10n`](https://github.com/LearningML-Education/lml-scratch-l10n), [`lml-scratch-vm`](https://github.com/LearningML-Education/lml-scratch-vm) y [`lml-scratch-gui`](https://github.com/LearningML-Education/lml-scratch-gui), cuyo README explica cómo instalarlos.
 2. Arranca el editor en `http://localhost:5173`.
 3. Accede a Scratch a traves de `http://localhost:5173/scratch/`.
 
@@ -176,53 +134,51 @@ Para forzar el modo local:
 LML_ALGO_MODE=client bun run dev
 ```
 
-## Construcción de un desplegable de producción
+## Imagen Docker de producción
 
-1. Clonar el proyecto: 
-```bash
-git clone git@gitlab.com:lml-corp/lml-editor-lit.git
-```
+El `Dockerfile` construye la aplicación y la sirve con nginx. No sirve para desarrollar: para eso, ver [Entorno de desarrollo](#entorno-de-desarrollo).
 
-2. Construir la imagen de producción:
+Desde la carpeta del proyecto:
+
 ```bash
-cd lml-editor-lit
 docker build -t lml-editor:prod .
-```
-
-3. Arrancar el contendor:
-```bash
 docker run -p 8080:80 --rm -d lml-editor:prod
 ```
 
->Nota: 
+La aplicación queda disponible en http://localhost:8080.
 
-## Fichero `.env`
+## Variables de entorno
 
-En el despliegue de desarrollo, es decir, usando el `docker-compose.yml` del proyecto `lml-dev` (que usa `Dockerfile-dev`), la aplicación se configura a través de variables de entorno que se declara en el fichero `.env`. Pot tanto, se pueden cambiar los valores de estas variables en tiempo de ejecución. 
+La configuración se fija al arrancar el servidor de desarrollo o al construir la aplicación. Cambiarla después no afecta a una build ya hecha.
 
-En el despliegue de producción (`Dockerfile`), la aplicación se configura a través de las variables de entorno de tipo ARG que se declaran en el `Dockerfile`. Si se desean cambiar hay que usar `--build-arg` en la instrucción de creación de la imagen. Solo se pueden cambiar estas variables en tiempo de construcción
+- **Desarrollo y build local:** en un fichero `.env`, que no se versiona, o delante del comando. Para partir de un ejemplo: `cp .env.dist .env`.
+- **Imagen Docker:** con `--build-arg`, por ejemplo `docker build --build-arg INIT_MESSAGE_SHOW=true -t lml-editor:prod .`
+- **GitHub Pages:** en `deploy.yml` (ver [más arriba](#variables-de-entorno-usadas-en-la-build-de-pages)).
 
+Valor de cada variable si no se indica otro:
 
-|variable| Valor por defecto| Descripción|
-|--|--|--|
-|`INIT_MESSAGE_SHOW`|true| Para mostrar un mensaje de inicio|
-|`INIT_MESSAGE_TITLE`|Atención|Título del mensaje de inicio|
-|`INIT_MESSAGE_DESCRIPTION`|LearningML necesita tu ayuda|Descripción del mensahe de incio|
-|`INIT_MESSAGE_TIMEOUT`|3000|Tiempo en milisegundos durante el que se mostrará el mensaje de incio|
-|`SHOW_FOOTER_SPONSORS`|true|Mostrar o no la parte del footer dedicada a patrocinadores|
-|`URL_SCRATCH`|/scratch/|URL de la instancia de Scratch|
-|`BASE_URL`|/|Base path de despliegue cuando la app se sirve bajo un subpath (por ejemplo, `/lml-editor/`). Vite sustituye `%BASE_URL%` en `index.html` usando `base`.|
-|`LML_ALGO_MODE`|client|Modo de ejecucion de algoritmos: `client` (local en navegador) o `server` (API `/api/lml/v2`)|
-|`LML_ALGO_BASE_URL`|""|Base URL para la API de algoritmos cuando `LML_ALGO_MODE=server`|
-|`FORCE_CPU_BACKEND_CHROME`|false|Si vale `true`, desactiva WebGL en Chrome forzando backend CPU en TensorFlow.js|
+|Variable|Sin configurar|`.env.dist`|`Dockerfile`|Descripción|
+|--|--|--|--|--|
+|`INIT_MESSAGE_SHOW`|`false`|`true`|`false`|Mostrar un mensaje de inicio|
+|`INIT_MESSAGE_TITLE`|sin definir|`Atención`|`Atención`|Título del mensaje de inicio|
+|`INIT_MESSAGE_DESCRIPTION`|sin definir|`Un mensaje de inicio`|`LearningML necesita tu ayuda`|Texto del mensaje de inicio|
+|`INIT_MESSAGE_TIMEOUT`|sin definir|`5000`|`3000`|Milisegundos que se muestra el mensaje. Sin definir, se cierra al momento|
+|`SHOW_FOOTER_SPONSORS`|`false`|`true`|`true`|Mostrar los patrocinadores en el pie|
+|`URL_SCRATCH`|`/scratch/`|`http://localhost:5173/scratch/`|`https://learningml.org/lml-scratch-gui/`|Dirección de Scratch|
+|`BASE_URL`|`/`|sin definir|`/`|Ruta en la que se publica la aplicación, por ejemplo `/lml-editor/`|
+|`LML_ALGO_MODE`|`client`|`client`|`client`|Dónde se ejecutan los algoritmos: `client` (en el navegador) o `server` (API `/api/lml/v2`)|
+|`LML_ALGO_BASE_URL`|vacío|sin definir|vacío|Dirección de la API cuando `LML_ALGO_MODE=server`|
+|`FORCE_CPU_BACKEND_CHROME`|`false`|`false`|`false`|Con `true`, TensorFlow.js usa la CPU en Chrome en lugar de WebGL|
 
-Ejemplo de build con `BASE_URL` para desplegar en subpath:
+Ejemplo de build para publicar en una subruta:
 
 ```bash
 BASE_URL=/lml-editor/ \
 URL_SCRATCH=https://learningml.org/lml-scratch-gui/ \
 bun run build
 ```
+
+La imagen Docker sirve siempre los ficheros desde la raíz. Si se construye con otra `BASE_URL`, el proxy que haya delante debe quitar ese prefijo.
 
 ## Tests
 
@@ -335,9 +291,40 @@ bunx lit-localize build
 
 ```
 Referencia: https://lit.dev/docs/localization/overview/
+
 ## Estructura de componentes
 
-![Estructura de componentes](./doc/img-doc/Estructura-lml-editor-lit.excalidraw.png)
+Cada caja es un componente de `src/components`. Las flechas van del componente que contiene al contenido, y las discontinuas indican los que solo se muestran en algunos casos.
+
+```mermaid
+flowchart LR
+    app[lml-app]
+
+    app -.->|durante la carga| loading[loading-message]
+    app -.->|INIT_MESSAGE_SHOW| init[init-message]
+    app --> menu[main-menu]
+    app -.->|página inicial| selector[model-selector]
+    app -.->|editor| editor[model-editor]
+    app -.->|laboratorio| playground[model-playground]
+    app -.->|SHOW_FOOTER_SPONSORS| sponsors[footer-sponsors]
+    app --> copyright[footer-copyright]
+
+    menu --> language[language-menu]
+    menu --> file[file-menu]
+    menu --> learnmenu[learn-menu]
+    menu --> about[about-menu]
+    menu -.->|salvo en la página inicial| input[input-menu]
+    menu -.->|salvo en la página inicial| mode[mode-toggle-menu]
+
+    selector --> card["model-card (uno por tipo de datos)"]
+
+    editor --> train[model-train]
+    editor --> learn[model-learn]
+    editor --> eval[model-eval]
+    train --> dataset[dataset-manager]
+```
+
+`lml-app` guarda el estado común (tipo de datos, dataset, características, codificación y modelo) y lo comparte con los demás mediante los contextos de `src/contexts.js`.
 
 ## Licencia
 

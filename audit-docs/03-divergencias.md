@@ -43,7 +43,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-07: La guía de desarrollo con Docker usa la imagen de producción
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`3d9e846`](https://github.com/LearningML-Education/lml-editor/commit/3d9e846288d5451fdd93b8a99475601c382f8682) (T-05)
 - **Categoría:** DESACTUALIZADA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Construir el `Dockerfile`, montar `src/` y abrir `http://localhost:5173`.
 - **Comportamiento implementado:** El `Dockerfile` compila y sirve `dist/` con nginx. No hay servidor Vite en 5173 y los montajes sobre `/app` no tienen efecto en la imagen final.
@@ -55,7 +55,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-08: Las instrucciones de instalación clonan otro repositorio y entran en carpetas inexistentes
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`3d9e846`](https://github.com/LearningML-Education/lml-editor/commit/3d9e846288d5451fdd93b8a99475601c382f8682) (T-04)
 - **Categoría:** DESACTUALIZADA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Clonar `lml-editor-lit` y `lml-algorithms` desde GitLab y hacer `cd lml-editor-lit.git` y `cd lml-algorithms.git`.
 - **Comportamiento implementado:** El repositorio de referencia es `LearningML-Education/lml-editor` en GitHub; la propia skill de release describe `lml-editor-lit` como heredado. `git clone` crea la carpeta sin `.git`, así que los `cd` fallan. La numeración repite el paso 2.
@@ -105,7 +105,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-06: Los valores por defecto de las variables no son los documentados
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`3d9e846`](https://github.com/LearningML-Education/lml-editor/commit/3d9e846288d5451fdd93b8a99475601c382f8682) (T-06)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** Sin configurar nada: `INIT_MESSAGE_SHOW=true`, título, descripción, 3000 ms y `SHOW_FOOTER_SPONSORS=true`.
 - **Comportamiento implementado:** Sin `.env`, Vite evalúa las dos variables lógicas como `false` y deja sin definir título, descripción y tiempo. El `Dockerfile` usa `INIT_MESSAGE_SHOW=false` y otra `URL_SCRATCH`. `.env.dist` usa 5000 ms, otra descripción y `LML_ALGO_MODE=server`, contra el «por defecto local» del README.
@@ -117,7 +117,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-10: El README describe el despliegue de Scratch por un repositorio retirado
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`3d9e846`](https://github.com/LearningML-Education/lml-editor/commit/3d9e846288d5451fdd93b8a99475601c382f8682) (T-07)
 - **Categoría:** DESACTUALIZADA · **Confianza:** medio · **Esfuerzo:** bajo
 - **Afirmación documental:** Un tag en `lml-scratch-gui` dispara un evento hacia `lml-scratch`, que publica.
 - **Comportamiento implementado:** El CHANGELOG declara `lml-scratch` retirado y dice que se despliega `lml-scratch-gui`. En la copia local de `lml-scratch-gui` solo existe `deploy-pages.yml`; `dispatch-public-deploy.yml` no está.
@@ -227,7 +227,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-09: El diagrama de componentes enlazado no existe
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`486169c`](https://github.com/LearningML-Education/lml-editor/commit/486169ca800dc52062cfe10e88b7b39d833e4d67) (T-10)
 - **Categoría:** DESACTUALIZADA · **Confianza:** alto · **Esfuerzo:** medio
 - **Afirmación documental:** Imagen en `doc/img-doc/`.
 - **Comportamiento implementado:** El directorio `doc/` no está en el repo.
@@ -251,7 +251,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-18: El `Dockerfile` no declara todas las variables documentadas
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-01 en [`3d9e846`](https://github.com/LearningML-Education/lml-editor/commit/3d9e846288d5451fdd93b8a99475601c382f8682) (T-06)
 - **Categoría:** PARCIAL · **Confianza:** alto · **Esfuerzo:** bajo
 - **Afirmación documental:** En producción la configuración se cambia con `--build-arg` sobre los ARG.
 - **Comportamiento implementado:** Faltan `BASE_URL`, `LML_ALGO_MODE` y `LML_ALGO_BASE_URL`; no se pueden fijar por esa vía.
