@@ -1,6 +1,7 @@
 import { LitElement, html } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
+import { newProjectUrl } from './localization.js';
 import { ContextConsumer } from '@lit/context';
 import { datasetContext, dataTypeContext, modelContext } from '../../contexts.js';
 import { saveAs } from 'file-saver-es';
@@ -287,7 +288,7 @@ export class FileMenu extends LitElement {
     
         <div class="navbar-dropdown">
           
-          <a href="" class="navbar-item" @click=${this.closeDropdown}>${msg("New")}</a>
+          <a href=${newProjectUrl()} class="navbar-item" @click=${this.closeDropdown}>${msg("New")}</a>
           <a @click=${this.openFileBrowser} class="navbar-item">${msg("Upload dataset from your computer")}</a>
           ${this.showSaveDataset
         ? html`<a @click=${(e) => { this.closeDropdown(); this.saveDataset(e); }} class="navbar-item">${msg("Save dataset to your computer")}</a>`
