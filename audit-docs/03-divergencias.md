@@ -239,7 +239,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-14: El CHANGELOG cita commits y tags que no están en este repositorio
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en [`b75526a`](https://github.com/LearningML-Education/lml-editor/commit/b75526ac6f0573fadf9bf86f6075679445e9ed39) (T-11)
 - **Categoría:** INCORRECTA · **Confianza:** alto · **Esfuerzo:** medio
 - **Afirmación documental:** Rangos entre tags beta y «commits destacados» con hash.
 - **Comportamiento implementado:** Los 20 hashes citados no existen aquí; solo hay tags v2.0.1 y v2.0.2. Faltan entradas de beta9 a beta12.
