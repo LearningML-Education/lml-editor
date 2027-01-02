@@ -5,6 +5,7 @@ import { ContextConsumer } from '@lit/context';
 import { modelContext, dataTypeContext } from '../../contexts';
 import { assetUrl } from '../../utils/assetPaths.js';
 import { buildScratchUrl } from '../../utils/scratch-url.js';
+import { newProjectUrl } from './localization.js';
 import packageJson from '../../../package.json';
 import './language-menu';
 import './file-menu';
@@ -120,7 +121,7 @@ export class MainMenu extends LitElement {
         </style>
         <nav class="navbar is-primary" role="navigation" aria-label="main navigation">
             <div class="navbar-brand">
-                <a class="navbar-item" href="">
+                <a class="navbar-item" href=${newProjectUrl()}>
                     <img src="${assetUrl('images/cabeza_genio.png')}" alt="LearningML, Artificial Intelligence made easy">
                 </a>
                 <div class="navbar-item app-version app-version--mobile">
