@@ -29,6 +29,7 @@ import {
     NaiveBayes
 } from '../services/lml-algorithms-bridge.js';
 import * as tf from '@tensorflow/tfjs';
+import bulmaUrl from 'bulma/css/bulma.min.css?url';
 import {
     appendFontAwesomeStyles,
     renderFontAwesomeIcons,
@@ -36,6 +37,16 @@ import {
 } from '../utils/fontawesome.js';
 
 setupFontAwesome();
+
+const createBulmaLink = () => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = bulmaUrl;
+    return link;
+};
+
+// Va antes que los estilos de index.html, que tienen que prevalecer.
+document.head.insertBefore(createBulmaLink(), document.head.querySelector('style'));
 
 const SHARED_SHADOW_STYLES = `
   .is-clickable {
@@ -104,16 +115,7 @@ if (typeof globalThis.__lmlInitShadowRoot !== 'function') {
         if (!root || root.__lmlSharedStylesApplied) return;
         root.__lmlSharedStylesApplied = true;
 
-        const links = [
-            'https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css'
-        ];
-
-        for (const href of links) {
-            const link = document.createElement('link');
-            link.rel = 'stylesheet';
-            link.href = href;
-            root.appendChild(link);
-        }
+        root.appendChild(createBulmaLink());
 
         const style = document.createElement('style');
         style.textContent = SHARED_SHADOW_STYLES;

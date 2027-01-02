@@ -66,7 +66,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-07: La página usa servicios externos
 
-- **Estado:** Pendiente
+- **Estado:** En curso: estilos locales en [`8566c97`](https://github.com/LearningML-Education/lml-editor/commit/8566c9736af6a54a6198f06ec87ccdc705ff4063) (T-27). Faltan el modelo de sonidos, Google Analytics e informar de ello
 - **Documentación afectada:** Usuario y técnica · **Confianza:** alto
 - **Comportamiento:** Google Analytics al abrir la página, estilos Bulma desde jsDelivr y el modelo de voz desde `storage.googleapis.com`.
 - **Evidencia:** [index.html:9-22](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/index.html#L9-L22), [lml-app.js:106-108](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/lml-app.js#L106-L108), `lml-algorithms@1.0.38/src/feature-extraction/audioEncoder.js:7-10`
