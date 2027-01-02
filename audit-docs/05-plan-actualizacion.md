@@ -70,6 +70,14 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 
 Del más reciente al más antiguo.
 
+### 2027-01-02: T-27 en parte, modelo de sonidos local (UND-07)
+
+- **Commits:** [`80cd845`](https://github.com/LearningML-Education/lml-editor/commit/80cd845e1a3996c2d1a013df0743df57290febc2) y [PR #5](https://github.com/LearningML-Education/lml-algorithms/pull/5) de `lml-algorithms` (versión 1.3.0)
+- **Cambio:** el modelo de sonidos (5,9 MB) se sirve desde `public/models`. Antes se descargaba de Google al abrir la página, aunque no se usaran sonidos; ahora se carga al elegir ese tipo de datos.
+- **Archivos:** `public/models/speech-commands_v0.5_browser_fft_18w/`, `lml-app.js`, `model-train.js`, `lml-algorithms-bridge.js`, `README.md` y `tests/e2e/no-external-services.spec.js`.
+- **Comprobado:** los ficheros del modelo son idénticos a los de Google, y su licencia (Apache 2.0) permite incluirlos. Sin Internet y con un micrófono simulado, el editor graba, entrena y clasifica. La prueba E2E falla si el editor intenta conectarse a otro servicio que no sea Google Analytics.
+- **Queda pendiente:** la decisión sobre Google Analytics e informar de ello. Scratch sigue descargando el modelo de Google.
+
 ### 2027-01-02: T-27 en parte, estilos locales (UND-07)
 
 - **Commit:** [`8566c97`](https://github.com/LearningML-Education/lml-editor/commit/8566c9736af6a54a6198f06ec87ccdc705ff4063)

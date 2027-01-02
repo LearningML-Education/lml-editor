@@ -170,6 +170,8 @@ export const audioEncoder = async (samples) => {
   return withWebglFallback(() => client.audioEncoder(samples));
 };
 
+export const setAudioModelUrl = (baseUrl) => client.setAudioModelUrl(baseUrl);
+export const loadAudioModel = () => withWebglFallback(() => client.loadAudioModel());
 export const collectExample = (...args) => client.collectExample(...args);
 export const playRawAudio = (...args) => client.playRawAudio(...args);
 

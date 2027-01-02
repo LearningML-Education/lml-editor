@@ -3,6 +3,7 @@ import { repeat } from 'lit/directives/repeat.js';
 import { msg, updateWhenLocaleChanges } from '@lit/localize';
 import { ContextConsumer } from '@lit/context';
 import { datasetContext, dataTypeContext } from '../../contexts.js';
+import { loadAudioModel } from '../../services/lml-algorithms-bridge.js';
 import './dataset-manager.js';
 
 
@@ -35,6 +36,15 @@ export class ModelTrain extends LitElement {
     this.addEventListener('remove-label', e => {
       this.requestUpdate();
     });
+  }
+
+  updated() {
+    // Se prepara el modelo de sonidos antes de la primera grabación. Solo se
+    // intenta una vez: este componente se actualiza cada segundo.
+    if (this._dataTypeConsumer.value?.type === 'audio' && !this.audioModelRequested) {
+      this.audioModelRequested = true;
+      loadAudioModel().catch((error) => console.error('Error al cargar el modelo de sonidos:', error));
+    }
   }
 
   addNewLabel() {
