@@ -3,6 +3,8 @@
 Repositorio de referencia del editor LearningML: contiene el código fuente y publica
 directamente en GitHub Pages (`https://learningml.org/lml-editor/`).
 
+Para aprender a usarlo está el [manual](https://learningml.org/lml-doc/01-intro/), que incluye una [guía breve](https://learningml.org/lml-doc/05-guia-breve/) sobre qué guardar, los formatos de datos y los mínimos para entrenar. Su código está en [`lml-doc`](https://github.com/LearningML-Education/lml-doc).
+
 ## Despliegue en GitHub Pages
 
 La build que se publica en GitHub Pages se construye y despliega en este mismo repo, sin
