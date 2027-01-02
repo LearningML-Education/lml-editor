@@ -93,7 +93,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-03: El ejemplo de Naive Bayes no describe la variante implementada
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en [`41fca4d`](https://github.com/LearningML-Education/lml-editor/commit/41fca4d4f4d97f238fc89ace537323180300d7c3) (T-14)
 - **Categoría:** PARCIAL · **Confianza:** alto · **Esfuerzo:** medio
 - **Afirmación documental:** Probabilidades por presencia de palabra (6/10, 3/10) y resultado del 90 % para «free win».
 - **Comportamiento implementado:** El código ajusta una gaussiana (media y varianza) por característica y clase, también con texto. La fórmula general y la hipótesis de independencia sí coinciden.

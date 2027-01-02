@@ -59,6 +59,27 @@ Pas a pas (missatge: `"free win"`), amb comptatges simples:
 Per això funciona: l'algorisme compara "quina classe explica millor el mateix missatge" i després reescala perquè les probabilitats sumin 100%.
 Els valors de score poden ser petits perquè multipliquem probabilitats, i això és normal.
 
+## Com ho calcula LearningML
+
+L'exemple anterior està simplificat: compta en quants missatges apareix cada paraula. LearningML fa un altre càlcul, la variant **gaussiana**, que serveix per a qualsevol característica numèrica.
+
+Per a cada classe i cada característica calcula:
+- **Mitjana:** el valor habitual.
+- **Variància:** com se separen els valors de la mitjana.
+
+Per exemple, per classificar un animal pel seu pes en kg:
+- **Gat:** 3, 4, 5 (mitjana 4, variància 0.67)
+- **Gos:** 8, 10, 12 (mitjana 10, variància 2.67)
+
+Un animal de 7 kg és a la mateixa distància de les dues mitjanes: 3 kg. Però el pes dels gossos varia més, així que 7 kg és més propi d'un gos:
+- `P(Gos|7 kg) = 98.7%`
+- `P(Gat|7 kg) = 1.3%`
+
+Amb textos, cada característica és el nombre de vegades que apareix una paraula. Amb els missatges de l'exemple anterior, LearningML dona un **98.8%** de correu brossa, no un 90%.
+
+- **Suavitzat de variància:** quantitat que se suma a totes les variàncies. Evita dividir entre 0 quan una paraula no apareix mai en una classe. En augmentar-la, les probabilitats solen ser menys extremes.
+- **Una confiança alta no garanteix encertar:** l'algorisme tracta cada característica com una pista independent i en multiplica moltes. Amb textos és habitual veure gairebé un 100%, també quan s'equivoca.
+
 ## Per què és útil
 
 - Molt ràpid per entrenar i predir

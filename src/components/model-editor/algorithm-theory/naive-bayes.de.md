@@ -59,6 +59,27 @@ Schritt für Schritt (Nachricht: `"free win"`), mit einfachen Zählungen:
 Darum funktioniert es: Der Algorithmus vergleicht, "welche Klasse dieselbe Nachricht besser erklärt", und skaliert dann so, dass die Wahrscheinlichkeiten 100% ergeben.
 Die Score-Werte können klein sein, weil wir Wahrscheinlichkeiten multiplizieren. Das ist normal.
 
+## So berechnet es LearningML
+
+Das Beispiel oben ist vereinfacht: Es zählt, in wie vielen Nachrichten jedes Wort vorkommt. LearningML rechnet anders, mit der **gaußschen** Variante, die mit jedem numerischen Merkmal funktioniert.
+
+Für jede Klasse und jedes Merkmal berechnet es:
+- **Mittelwert:** der übliche Wert.
+- **Varianz:** wie weit die Werte um den Mittelwert streuen.
+
+Ein Beispiel: ein Tier nach seinem Gewicht in kg klassifizieren.
+- **Katze:** 3, 4, 5 (Mittelwert 4, Varianz 0.67)
+- **Hund:** 8, 10, 12 (Mittelwert 10, Varianz 2.67)
+
+Ein Tier mit 7 kg ist von beiden Mittelwerten gleich weit entfernt: 3 kg. Aber das Gewicht der Hunde schwankt stärker, deshalb passen 7 kg besser zu einem Hund:
+- `P(Hund|7 kg) = 98.7%`
+- `P(Katze|7 kg) = 1.3%`
+
+Bei Texten ist jedes Merkmal die Anzahl, wie oft ein Wort vorkommt. Mit den Nachrichten aus dem Beispiel oben ergibt LearningML **98.8%** Spam, nicht 90%.
+
+- **Varianzglättung:** ein Betrag, der zu allen Varianzen addiert wird. So wird nicht durch 0 geteilt, wenn ein Wort in einer Klasse nie vorkommt. Wird er erhöht, sind die Wahrscheinlichkeiten meist weniger extrem.
+- **Hohes Vertrauen garantiert keine richtige Antwort:** Der Algorithmus behandelt jedes Merkmal als unabhängigen Hinweis und multipliziert viele davon. Bei Texten sieht man oft fast 100%, auch wenn die Antwort falsch ist.
+
 ## Warum es nützlich ist
 
 - Sehr schnell beim Trainieren und Vorhersagen

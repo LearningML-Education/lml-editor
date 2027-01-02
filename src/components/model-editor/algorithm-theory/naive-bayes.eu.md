@@ -59,6 +59,27 @@ Urratsez urrats (mezua: `"free win"`), zenbaketa sinpleekin:
 Horregatik dabil: algoritmoak alderatzen du "zein klasek azaltzen duen hobeto mezu bera", eta gero eskalatzen du probabilitateek %100 eman dezaten.
 Score balioak txikiak izan daitezke probabilitateak biderkatzen ditugulako, eta hori normala da.
 
+## Nola kalkulatzen duen LearningMLk
+
+Aurreko adibidea sinplifikatuta dago: hitz bakoitza zenbat mezutan agertzen den zenbatzen du. LearningMLk beste kalkulu bat egiten du, aldaera **gaussiarra**, edozein zenbakizko ezaugarritarako balio duena.
+
+Klase eta ezaugarri bakoitzerako hau kalkulatzen du:
+- **Batezbestekoa:** ohiko balioa.
+- **Bariantza:** balioak batezbestekotik zenbat urruntzen diren.
+
+Adibidez, animalia bat pisuaren arabera (kg) sailkatzeko:
+- **Katua:** 3, 4, 5 (batezbestekoa 4, bariantza 0.67)
+- **Txakurra:** 8, 10, 12 (batezbestekoa 10, bariantza 2.67)
+
+7 kg-ko animalia bat bi batezbestekoetatik distantzia berera dago: 3 kg. Baina txakurren pisua gehiago aldatzen da; beraz, 7 kg ohikoagoa da txakur batean:
+- `P(Txakurra|7 kg) = 98.7%`
+- `P(Katua|7 kg) = 1.3%`
+
+Testuekin, ezaugarri bakoitza hitz bat agertzen den aldi kopurua da. Aurreko adibideko mezuekin, LearningMLk **98.8%** ematen dio spam klaseari, ez 90%.
+
+- **Bariantzaren leuntzea:** bariantza guztiei gehitzen zaien kopurua. Hitz bat klase batean inoiz agertzen ez denean, 0z zatitzea saihesten du. Handitzean, probabilitateak ez dira hain muturrekoak izaten.
+- **Konfiantza handiak ez du asmatzea bermatzen:** algoritmoak ezaugarri bakoitza pista independente gisa hartzen du, eta asko biderkatzen ditu. Testuekin ohikoa da ia 100% ikustea, baita oker dagoenean ere.
+
 ## Zergatik den erabilgarria
 
 - Oso azkar entrenatzeko eta iragartzeko

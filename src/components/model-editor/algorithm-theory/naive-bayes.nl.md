@@ -59,6 +59,27 @@ Stap voor stap (bericht: `"free win"`), met eenvoudige tellingen:
 Waarom dit werkt: het algoritme vergelijkt "welke klasse hetzelfde bericht beter verklaart" en herschaalt daarna zodat de kansen optellen tot 100%.
 De scorewaarden kunnen klein zijn omdat we kansen vermenigvuldigen, en dat is normaal.
 
+## Hoe LearningML het berekent
+
+Het voorbeeld hierboven is vereenvoudigd: het telt in hoeveel berichten elk woord voorkomt. LearningML rekent anders, met de **gaussiaanse** variant, die met elk numeriek kenmerk werkt.
+
+Voor elke klasse en elk kenmerk berekent het:
+- **Gemiddelde:** de gebruikelijke waarde.
+- **Variantie:** hoe ver de waarden van het gemiddelde af liggen.
+
+Bijvoorbeeld om een dier te classificeren op basis van zijn gewicht in kg:
+- **Kat:** 3, 4, 5 (gemiddelde 4, variantie 0.67)
+- **Hond:** 8, 10, 12 (gemiddelde 10, variantie 2.67)
+
+Een dier van 7 kg ligt even ver van beide gemiddelden: 3 kg. Maar het gewicht van honden verschilt meer, dus 7 kg past beter bij een hond:
+- `P(Hond|7 kg) = 98.7%`
+- `P(Kat|7 kg) = 1.3%`
+
+Bij teksten is elk kenmerk het aantal keren dat een woord voorkomt. Met de berichten uit het voorbeeld hierboven geeft LearningML **98.8%** spam, niet 90%.
+
+- **Variantie-afvlakking:** een waarde die bij alle varianties wordt opgeteld. Zo wordt niet door 0 gedeeld als een woord nooit in een klasse voorkomt. Bij een hogere waarde zijn de kansen meestal minder extreem.
+- **Een hoog vertrouwen garandeert geen goed antwoord:** het algoritme behandelt elk kenmerk als een onafhankelijke aanwijzing en vermenigvuldigt er veel. Bij teksten zie je vaak bijna 100%, ook als het antwoord fout is.
+
 ## Waarom dit nuttig is
 
 - Heel snel om te trainen en te voorspellen

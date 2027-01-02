@@ -59,6 +59,27 @@ Paso a paso (mensaje: `"free win"`), con conteos simples:
 Por eso funciona: el algoritmo compara "qué clase explica mejor el mismo mensaje" y luego reescala para que las probabilidades sumen 100%.
 Los valores de score pueden ser pequeños porque multiplicamos probabilidades, y eso es normal.
 
+## Cómo lo calcula LearningML
+
+El ejemplo anterior está simplificado: cuenta en cuántos mensajes aparece cada palabra. LearningML hace otro cálculo, la variante **gaussiana**, que sirve para cualquier característica numérica.
+
+Para cada clase y cada característica calcula:
+- **Media:** el valor habitual.
+- **Varianza:** cuánto se separan los valores de la media.
+
+Por ejemplo, para clasificar un animal por su peso en kg:
+- **Gato:** 3, 4, 5 (media 4, varianza 0.67)
+- **Perro:** 8, 10, 12 (media 10, varianza 2.67)
+
+Un animal de 7 kg está a la misma distancia de las dos medias: 3 kg. Pero el peso de los perros varía más, así que 7 kg es más propio de un perro:
+- `P(Perro|7 kg) = 98.7%`
+- `P(Gato|7 kg) = 1.3%`
+
+Con textos, cada característica es el número de veces que aparece una palabra. Con los mensajes del ejemplo anterior, LearningML da un **98.8%** de spam, no un 90%.
+
+- **Suavizado de varianza:** cantidad que se suma a todas las varianzas. Evita dividir entre 0 cuando una palabra no aparece nunca en una clase. Al aumentarla, las probabilidades suelen ser menos extremas.
+- **Una confianza alta no garantiza acertar:** el algoritmo trata cada característica como una pista independiente y multiplica muchas. Con textos es habitual ver casi un 100%, también cuando se equivoca.
+
 ## Por qué es útil
 
 - Muy rápido para entrenar y predecir

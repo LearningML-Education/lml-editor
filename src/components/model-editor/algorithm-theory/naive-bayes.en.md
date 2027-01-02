@@ -59,6 +59,27 @@ Step by step (message: `"free win"`), with simple counts:
 Why this works: the algorithm compares "how well each class explains the same message" and then rescales results so probabilities add up to 100%.
 The raw score values can be small because we multiply probabilities, but that is normal.
 
+## How LearningML calculates it
+
+The example above is simplified: it counts how many messages contain each word. LearningML uses a different calculation, the **Gaussian** variant, which works with any numerical feature.
+
+For each class and each feature it calculates:
+- **Mean:** the usual value.
+- **Variance:** how far the values spread from the mean.
+
+For example, to classify an animal by its weight in kg:
+- **Cat:** 3, 4, 5 (mean 4, variance 0.67)
+- **Dog:** 8, 10, 12 (mean 10, variance 2.67)
+
+A 7 kg animal is equally far from both means: 3 kg. But the weight of dogs varies more, so 7 kg is more typical of a dog:
+- `P(Dog|7 kg) = 98.7%`
+- `P(Cat|7 kg) = 1.3%`
+
+With texts, each feature is the number of times a word appears. With the messages in the example above, LearningML gives **98.8%** spam, not 90%.
+
+- **Variance smoothing:** an amount added to every variance. It avoids dividing by 0 when a word never appears in a class. Increasing it usually makes the probabilities less extreme.
+- **High confidence does not guarantee a correct answer:** the algorithm treats each feature as an independent clue and multiplies many of them. With texts it is common to see almost 100%, even when it is wrong.
+
 ## Why it is useful
 
 - Very fast to train and predict
