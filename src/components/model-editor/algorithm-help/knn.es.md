@@ -1,6 +1,6 @@
 # KNN
-KNN predice comparando un ejemplo nuevo con los ejemplos mas parecidos del conjunto de entrenamiento.
+KNN compara el ejemplo nuevo con los de entrenamiento y busca los más parecidos.
 
-## Hiperparametros
-- **Number of neighbours**: Cuantos ejemplos cercanos se usan para votar la clase predicha.
-- **Distance**: Como se mide lo cerca que esta cada ejemplo. La euclidea es la distancia en linea recta y suele ir bien con numeros. La del coseno compara direcciones y suele ir bien con textos, imagenes y sonidos.
+## Hiperparámetros
+- **Número de vecinos:** Cuántos de los ejemplos más cercanos votan la clase.
+- **Distancia:** Cómo se mide lo cerca que están dos ejemplos. La euclídea es la distancia en línea recta y suele ir bien con números. La del coseno compara direcciones y suele ir bien con textos, imágenes y sonidos.

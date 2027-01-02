@@ -1,6 +1,6 @@
 # Naive Bayes
-Naive Bayes estimates class probabilities using Bayes' theorem, assuming features are conditionally independent given the class.
+Το Naive Bayes υπολογίζει ποια κλάση είναι πιο πιθανή από τα χαρακτηριστικά του παραδείγματος, σαν να ήταν το καθένα ανεξάρτητο από τα άλλα.
 
-## Hyperparameters
-- **Variance smoothing**: Small value added to feature variance to avoid numerical instability.
-- **Class prior smoothing**: Smoothing factor applied to class priors to reduce sensitivity to class imbalance.
+## Υπερπαράμετροι
+- **Εξομάλυνση διακύμανσης:** Ποσότητα που προστίθεται στη διακύμανση κάθε χαρακτηριστικού, για να αποφεύγεται η διαίρεση με το 0. Όταν αυξάνεται, οι πιθανότητες είναι συνήθως λιγότερο ακραίες.
+- **Εξομάλυνση εκ των προτέρων πιθανότητας κλάσης:** Όσο μεγαλύτερη είναι, τόσο λιγότερο μετρά το ότι μια κλάση έχει περισσότερα παραδείγματα από μια άλλη.

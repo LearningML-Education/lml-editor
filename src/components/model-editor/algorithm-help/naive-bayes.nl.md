@@ -1,6 +1,6 @@
 # Naive Bayes
-Naive Bayes estimates class probabilities using Bayes' theorem, assuming features are conditionally independent given the class.
+Naive Bayes berekent uit de kenmerken van het voorbeeld welke klasse het waarschijnlijkst is, alsof elk kenmerk onafhankelijk is van de andere.
 
 ## Hyperparameters
-- **Variance smoothing**: Small value added to feature variance to avoid numerical instability.
-- **Class prior smoothing**: Smoothing factor applied to class priors to reduce sensitivity to class imbalance.
+- **Variantie-afvlakking:** Waarde die bij de variantie van elk kenmerk wordt opgeteld, om niet door 0 te delen. Bij een hogere waarde zijn de kansen meestal minder extreem.
+- **Afvlakking van klasseprior:** Hoe hoger de waarde, hoe minder het uitmaakt dat een klasse meer voorbeelden heeft dan een andere.
