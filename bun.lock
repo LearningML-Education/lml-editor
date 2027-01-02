@@ -13,7 +13,7 @@
         "@tensorflow/tfjs": "^4.21.0",
         "file-saver-es": "^2.0.5",
         "lit": "^3.0.2",
-        "lml-algorithms": "^1.1.1",
+        "lml-algorithms": "^1.2.0",
         "marked": "^12.0.2",
         "plotly.js-dist-min": "^2.30.1",
       },
@@ -303,7 +303,7 @@
 
     "lit-html": ["lit-html@3.3.3", "", { "dependencies": { "@types/trusted-types": "^2.0.2" } }, "sha512-el8M6jK2o3RXBnrSHX3ZKrsN8zEV63pSExTO1wYJz7QndGYZ8353e2a5PPX+qHe2aGayfnchQmkAojaWAREOIA=="],
 
-    "lml-algorithms": ["lml-algorithms@1.1.1", "", { "dependencies": { "@tensorflow/tfjs": "^4.21.0", "@tensorflow/tfjs-converter": "^4.21.0", "file-saver": "^2.0.5", "jszip": "^3.10.1", "lml-speech-commands": "^0.0.8" } }, "sha512-b3PHH5yCOjNzjTXTDu2mOO5G2KLdNl7Uf3YKZOcpfvbCfBg98G/2GViCwyWNKJTRniYWDcL2fvDPnHygRkUY5g=="],
+    "lml-algorithms": ["lml-algorithms@1.2.0", "", { "dependencies": { "@tensorflow/tfjs": "^4.21.0", "@tensorflow/tfjs-converter": "^4.21.0", "file-saver": "^2.0.5", "jszip": "^3.10.1", "lml-speech-commands": "^0.0.8" } }, "sha512-dWRw0jJAXOICSUFzKx9lwJAh5ZVBMk5c8GhViwbDZL/xXwLxgKxG7F/hgl9wSeYQRaEtGQ/m95oGdH2KGY2E3g=="],
 
     "lml-speech-commands": ["lml-speech-commands@0.0.8", "", { "peerDependencies": { "@tensorflow/tfjs-core": "^4.13.0", "@tensorflow/tfjs-data": "^4.13.0", "@tensorflow/tfjs-layers": "^4.13.0" } }, "sha512-15zgkLaMSdkO55I50OU4ATzpoBkDowglzvZtV/DZ+cDSlcsJtq0E2oG4QCmBbOfogFRu09SSpBX8O8MD+Oke8w=="],
 
