@@ -39,7 +39,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-04: El reconocimiento de textos solo admite letras a-z y cifras
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en [PR #4](https://github.com/LearningML-Education/lml-algorithms/pull/4) de `lml-algorithms` (T-16)
 - **Documentación afectada:** Usuario · **Confianza:** alto
 - **Comportamiento:** Se eliminan tildes, ñ, ç y todo alfabeto no latino. «Año canción niño» queda en `ao`, `cancin`, `nio`; un texto en griego no produce ninguna palabra, aunque la interfaz se ofrece en griego.
 - **Evidencia:** `lml-algorithms@1.0.38/src/feature-extraction/bowEncoder.js:5-7`

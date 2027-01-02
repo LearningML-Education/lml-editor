@@ -6,9 +6,9 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 21 |
+| Corregido | 22 |
 | En curso | 0 |
-| Pendiente | 7 |
+| Pendiente | 6 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -42,7 +42,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-13 | Corregido | Corregir el dibujo de KNN | `algorithm-theory/knn.*.md` (11) | DIV-02 | Conviene tras decidir la medida | bajo | Las líneas unen los 5 más cercanos y el resultado coincide con el texto |
 | T-14 | Pendiente | Explicar la variante gaussiana de Naive Bayes | `algorithm-theory/naive-bayes.*.md` (11) | DIV-03 | Decisión pedagógica | medio | Se distingue el ejemplo por conteo del cálculo real |
 | T-15 | Corregido | Corregir Softmax | `algorithm-theory/neural-network.*.md` (11) | DIV-04 | Ninguna | bajo | El tercer valor es 4 %, en texto y dibujo |
-| T-16 | Pendiente | Admitir letras de los idiomas ofrecidos en textos | Librería `lml-algorithms`, pruebas | UND-04 | Compatibilidad con modelos guardados y con Scratch | medio | Español y griego conservan sus palabras |
+| T-16 | Corregido | Admitir letras de los idiomas ofrecidos en textos | Librería `lml-algorithms`, pruebas | UND-04 | Compatibilidad con modelos guardados y con Scratch | medio | Español y griego conservan sus palabras |
 | T-17 | Corregido | Limitar o tratar el 100 % de validación | `model-learn.js`, prueba | DIV-19 | Ninguna | bajo | No aparece una matriz vacía |
 
 ## Bloque 4: funcionamiento del editor
@@ -69,6 +69,16 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-02: T-16, textos con tildes y en otros alfabetos (UND-04)
+
+- **Commits:** [PR #4](https://github.com/LearningML-Education/lml-algorithms/pull/4) de `lml-algorithms`, versión 1.2.0, y [`295a66f`](https://github.com/LearningML-Education/lml-editor/commit/295a66f151969200cf8b5b7d042634de01fe78ae) en el editor.
+- **Decisión:** las tildes no cuentan: «canción» y «cancion» son la misma palabra. Se conservan la ñ y la ç. A cambio, se juntan pares como «esta» y «está», y en alemán ä, ö y ü pasan a a, o y u.
+- **Efecto medido:** en español apenas cambian los aciertos con los 9 conjuntos de textos de ejemplo (del 49,9 % al 50,3 %, comparando con el promedio de cada clase). La mejora principal es el griego, que se quedaba sin palabras.
+- **Modelos guardados:** si una palabra no está en el vocabulario, se busca en la forma antigua («cancin»). De los 742 textos de ejemplo, 715 se codifican igual con un vocabulario antiguo. Los otros 27 mezclan una palabra con tilde y sin ella.
+- **Archivos:** `bowEncoder.js` y sus pruebas en la librería; `README.md` y `tests/e2e/accented-texts.spec.js` (nuevo) en el editor.
+- **Comprobado:** español y griego con KNN y red neuronal, entrenando en el editor y clasificando en Scratch; volver a aprender en Scratch; y un modelo de la 1.1.1 abierto en Scratch.
+- **Queda pendiente:** las palabras unidas por un signo se juntan («l'eau» queda en «leau»), como antes. Afecta sobre todo al francés, al catalán y al italiano.
 
 ### 2027-01-01: T-08, resto de T-10 y T-28, tareas breves (DIV-15, DIV-20, UND-12, UND-13, UND-18)
 
