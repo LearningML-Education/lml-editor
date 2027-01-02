@@ -7,8 +7,8 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 | Estado | Tareas |
 |---|---|
 | Corregido | 24 |
-| En curso | 0 |
-| Pendiente | 4 |
+| En curso | 1 |
+| Pendiente | 3 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -63,12 +63,21 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-24 | Corregido | Traducir la ayuda breve y añadir francés | `algorithm-help/*`, `model-learn.js` | DIV-12 | Tras decidir KNN y Naive Bayes | medio | Ninguna traducción es idéntica al inglés |
 | T-25 | Corregido | Pasar los avisos fijos al sistema de traducción | `file-menu.js`, bridge, `model-eval.js`, `lml-app.js` | UND-16 | Antes de la extracción | bajo | No quedan avisos fijos |
 | T-26 | Pendiente | Escribir una guía breve de uso y datos | Ubicación por decidir (repo o manual externo) | UND-03, UND-06, UND-08, UND-09, UND-10, UND-11, UND-17 | Contrastar con el manual externo | medio | Cubre guardado, formatos, mínimos y playground |
-| T-27 | Pendiente | Informar sobre servicios externos | `README.md` y aviso de privacidad | UND-07 | Decisión del responsable | bajo | Se enumeran los servicios y su finalidad |
+| T-27 | En curso | Informar sobre servicios externos | `README.md` y aviso de privacidad | UND-07 | Decisión del responsable | bajo | Se enumeran los servicios y su finalidad |
 | T-28 | Corregido | Revisar y retirar restos sin uso | Ficheros de UND-18 | UND-18 | Confirmar que nadie los usa | bajo | La build y las pruebas pasan sin ellos |
 
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-02: T-27 en parte, estilos locales (UND-07)
+
+- **Commit:** [`8566c97`](https://github.com/LearningML-Education/lml-editor/commit/8566c9736af6a54a6198f06ec87ccdc705ff4063)
+- **Decisión:** los estilos y el modelo de sonidos se incluyen en el editor, para que no dependan de Internet. Google Analytics se deja para más adelante.
+- **Cambio:** Bulma 1.0.0 pasa a ser una dependencia y se sirve con el editor. Antes se descargaba de jsDelivr, y si ese servicio estaba bloqueado el editor se quedaba sin diseño.
+- **Archivos:** `index.html`, `lml-app.js`, `package.json`, `bun.lock` y `tests/e2e/no-external-services.spec.js` (nuevo).
+- **Comprobado:** el fichero es idéntico al que se descargaba, y el aspecto no cambia. La prueba nueva corta la salida a Internet y falla con el código anterior. También funciona publicado en `/lml-editor/`.
+- **Queda pendiente:** el modelo de sonidos, la decisión sobre Google Analytics e informar en el README.
 
 ### 2027-01-02: T-24, ayuda breve de los algoritmos (DIV-12)
 
