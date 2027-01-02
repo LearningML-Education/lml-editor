@@ -6,9 +6,9 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 22 |
+| Corregido | 23 |
 | En curso | 0 |
-| Pendiente | 6 |
+| Pendiente | 5 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -40,7 +40,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 |---|---|---|---|---|---|---|---|
 | T-12 | Corregido | Decidir la medida de KNN y aplicarla | Librería `lml-algorithms` o `algorithm-theory/knn.*.md` | DIV-01 | Decisión pedagógica; Scratch comparte la librería | medio | El caso (2, 1.2) da lo que la teoría predice |
 | T-13 | Corregido | Corregir el dibujo de KNN | `algorithm-theory/knn.*.md` (11) | DIV-02 | Conviene tras decidir la medida | bajo | Las líneas unen los 5 más cercanos y el resultado coincide con el texto |
-| T-14 | Pendiente | Explicar la variante gaussiana de Naive Bayes | `algorithm-theory/naive-bayes.*.md` (11) | DIV-03 | Decisión pedagógica | medio | Se distingue el ejemplo por conteo del cálculo real |
+| T-14 | Corregido | Explicar la variante gaussiana de Naive Bayes | `algorithm-theory/naive-bayes.*.md` (11) | DIV-03 | Decisión pedagógica | medio | Se distingue el ejemplo por conteo del cálculo real |
 | T-15 | Corregido | Corregir Softmax | `algorithm-theory/neural-network.*.md` (11) | DIV-04 | Ninguna | bajo | El tercer valor es 4 %, en texto y dibujo |
 | T-16 | Corregido | Admitir letras de los idiomas ofrecidos en textos | Librería `lml-algorithms`, pruebas | UND-04 | Compatibilidad con modelos guardados y con Scratch | medio | Español y griego conservan sus palabras |
 | T-17 | Corregido | Limitar o tratar el 100 % de validación | `model-learn.js`, prueba | DIV-19 | Ninguna | bajo | No aparece una matriz vacía |
@@ -69,6 +69,15 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-02: T-14, teoría de Naive Bayes (DIV-03)
+
+- **Commit:** [`41fca4d`](https://github.com/LearningML-Education/lml-editor/commit/41fca4d4f4d97f238fc89ace537323180300d7c3)
+- **Decisión:** se corrige la explicación y no cambia el algoritmo. Contar palabras daría una confianza más creíble con textos, pero acierta algo menos (55 % frente a 59 % con los 9 conjuntos de textos de ejemplo) y obligaría a publicar la librería y mantener los modelos guardados.
+- **Cambio:** el ejemplo por conteo queda como introducción, con el aviso de que está simplificado. Un apartado nuevo explica la media y la varianza con un ejemplo de números, el suavizado de varianza y por qué una confianza alta no garantiza acertar.
+- **Archivos:** `algorithm-theory/naive-bayes.*.md` (11) y `tests/unit/naive-bayes-theory.test.js` (nuevo).
+- **Comprobado:** la prueba nueva recalcula las cifras de los 11 textos con el algoritmo de `lml-algorithms`. El ejemplo de números, hecho en el editor, da el mismo resultado. El apartado se muestra bien en los 11 idiomas.
+- **Queda pendiente:** revisión de las traducciones por hablantes de cada idioma. Con textos, el programa sigue mostrando casi un 100 % de confianza, también cuando se equivoca; ahora se explica.
 
 ### 2027-01-02: T-16, textos con tildes y en otros alfabetos (UND-04)
 
