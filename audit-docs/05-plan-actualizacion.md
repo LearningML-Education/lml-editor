@@ -6,9 +6,9 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 25 |
+| Corregido | 26 |
 | En curso | 1 |
-| Pendiente | 2 |
+| Pendiente | 1 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -62,13 +62,22 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-23 | Corregido | Extraer y traducir las 18 cadenas | `xliff/*`, `src/i18n/*` | DIV-13 | Traducción a 10 idiomas | medio | Ninguna cadena `msg()` falta en XLIFF |
 | T-24 | Corregido | Traducir la ayuda breve y añadir francés | `algorithm-help/*`, `model-learn.js` | DIV-12 | Tras decidir KNN y Naive Bayes | medio | Ninguna traducción es idéntica al inglés |
 | T-25 | Corregido | Pasar los avisos fijos al sistema de traducción | `file-menu.js`, bridge, `model-eval.js`, `lml-app.js` | UND-16 | Antes de la extracción | bajo | No quedan avisos fijos |
-| T-26 | Pendiente | Escribir una guía breve de uso y datos | Ubicación por decidir (repo o manual externo) | UND-03, UND-06, UND-08, UND-09, UND-10, UND-11, UND-17 | Contrastar con el manual externo | medio | Cubre guardado, formatos, mínimos y playground |
+| T-26 | Corregido | Escribir una guía breve de uso y datos | Ubicación por decidir (repo o manual externo) | UND-03, UND-06, UND-08, UND-09, UND-10, UND-11, UND-17 | Contrastar con el manual externo | medio | Cubre guardado, formatos, mínimos y playground |
 | T-27 | En curso | Informar sobre servicios externos | `README.md` y aviso de privacidad | UND-07 | Decisión del responsable | bajo | Se enumeran los servicios y su finalidad |
 | T-28 | Corregido | Revisar y retirar restos sin uso | Ficheros de UND-18 | UND-18 | Confirmar que nadie los usa | bajo | La build y las pruebas pasan sin ellos |
 
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-02: T-26, guía breve de uso y datos (UND-03, UND-06, UND-08, UND-09, UND-10, UND-11, UND-17)
+
+- **PR:** el [PR #1](https://github.com/LearningML-Education/lml-doc/pull/1) de `lml-doc`
+- **Decisión:** la guía va en el manual, y el README enlaza con ella.
+- **Cambio:** página nueva sobre qué se pierde al recargar, qué guardar, los mínimos para entrenar, los formatos de datos, los valores iniciales y los enlaces en otro idioma. También se corrigen errores del manual, como la dirección de Scratch.
+- **Archivos:** `manual/docs/05-guia-breve.md` en `lml-doc` y `README.md`.
+- **Comprobado:** el comportamiento descrito se ha probado en el editor. Los ejemplos de la guía se cargan y entrenan.
+- **Queda pendiente:** solo se ha documentado el comportamiento: el editor sigue sin avisar antes de perder los datos y sin poder abrir modelos guardados. El formato interno del `.mdl` no se explica, porque no hace falta para usarlo. El manual no tiene un apartado sobre sonidos ni explica la distancia de KNN, que aún no está publicada.
 
 ### 2027-01-02: T-11, referencias del CHANGELOG (DIV-14)
 

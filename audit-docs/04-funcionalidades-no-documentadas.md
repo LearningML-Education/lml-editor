@@ -30,7 +30,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-03: El trabajo no se conserva al recargar
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en el [PR #1](https://github.com/LearningML-Education/lml-doc/pull/1) de `lml-doc` (T-26)
 - **Documentación afectada:** Usuario · **Confianza:** alto
 - **Comportamiento:** El dataset vive solo en memoria. Abrir o recargar el editor, «Nuevo» o el logotipo lo pierden sin confirmación, y además se borra el modelo de `localStorage` (también si se abre otra pestaña).
 - **Evidencia:** [lml-app.js:172](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/lml-app.js#L172), [lml-app.js:205-212](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/lml-app.js#L205-L212), [file-menu.js:333](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/main-menu/file-menu.js#L333)
@@ -57,7 +57,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-06: Un modelo guardado no se puede volver a abrir en el editor
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en el [PR #1](https://github.com/LearningML-Education/lml-doc/pull/1) de `lml-doc` (T-26)
 - **Documentación afectada:** Usuario · **Confianza:** alto
 - **Comportamiento:** Existe «Guardar modelo» (`.mdl`), pero ninguna opción para cargarlo. La librería sí tiene `loadFromZipContent`.
 - **Evidencia:** [file-menu.js:333-342](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/main-menu/file-menu.js#L333-L342), `lml-algorithms@1.0.38/src/algorithms/sequential.js:249-304`
@@ -77,7 +77,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-08: Mínimos para entrenar
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en el [PR #1](https://github.com/LearningML-Education/lml-doc/pull/1) de `lml-doc` (T-26)
 - **Documentación afectada:** Usuario · **Confianza:** alto
 - **Comportamiento:** Hacen falta 2 clases y al menos 3 ejemplos en cada una. El aviso no dice la cifra.
 - **Evidencia:** [model-learn.js:160-184](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-learn.js#L160-L184)
@@ -86,7 +86,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-09: Reglas de entrada de datos
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en el [PR #1](https://github.com/LearningML-Education/lml-doc/pull/1) de `lml-doc` (T-26)
 - **Documentación afectada:** Usuario · **Confianza:** alto
 - **Comportamiento:** Un ejemplo por línea; los repetidos se descartan; en números, la primera línea errónea detiene la carga y conserva las anteriores. Al cargar un JSON los números se redondean a 4 decimales, pero no al escribirlos.
 - **Evidencia:** [dataset-manager.js:107-121](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/dataset-manager.js#L107-L121), [file-menu.js:147-155](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/main-menu/file-menu.js#L147-L155)
@@ -95,7 +95,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-10: Formatos de fichero
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en el [PR #1](https://github.com/LearningML-Education/lml-doc/pull/1) de `lml-doc` (T-26)
 - **Documentación afectada:** Usuario y técnica · **Confianza:** alto
 - **Comportamiento:** Dataset: JSON `{type, data}`, guardado sin extensión. Modelo: ZIP `.mdl` con topología y pesos, `features` o `parameters`, más metadatos y tipo de dato (con vocabulario en texto).
 - **Evidencia:** [file-menu.js:98-118](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/main-menu/file-menu.js#L98-L118), [file-menu.js:120-145](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/main-menu/file-menu.js#L120-L145), `lml-algorithms@1.0.38/src/algorithms/knn.js:403-418`
@@ -104,7 +104,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-11: Playground
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en el [PR #1](https://github.com/LearningML-Education/lml-doc/pull/1) de `lml-doc` (T-26)
 - **Documentación afectada:** Usuario · **Confianza:** alto
 - **Comportamiento:** Patrones, dibujo a mano, 2 a 8 clases, 10 a 300 muestras, ruido 0 a 1. Valores iniciales distintos del editor: K=7 frente a 5, 35 épocas frente a 20, lote 12 frente a 10, tasa 0,01 frente a 0,001.
 - **Evidencia:** [model-playground.js:727-766](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-playground.js#L727-L766), [model-playground.js:889-899](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-playground.js#L889-L899), [model-learn.js:527-566](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/model-editor/model-learn.js#L527-L566)
@@ -160,7 +160,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### UND-17: Parámetro `?locale=`
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en el [PR #1](https://github.com/LearningML-Education/lml-doc/pull/1) de `lml-doc` (T-26)
 - **Documentación afectada:** Técnica · **Confianza:** alto
 - **Comportamiento:** Fija el idioma; sin él se usa inglés, no el idioma del navegador.
 - **Evidencia:** [localization.js:10-14](https://github.com/LearningML-Education/lml-editor/blob/8b7cb4f48d6cd409b9c96981d613f7bddf31e955/src/components/main-menu/localization.js#L10-L14)
