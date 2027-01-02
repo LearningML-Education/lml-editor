@@ -6,9 +6,9 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 24 |
+| Corregido | 25 |
 | En curso | 1 |
-| Pendiente | 3 |
+| Pendiente | 2 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -32,7 +32,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | T-08 | Corregido | Alinear `AGENTS.md` con las pruebas reales | `AGENTS.md` | DIV-15, DIV-20 | Decidir si se quiere MSW | bajo | No cita herramientas ni rutas inexistentes |
 | T-09 | Corregido | Versionar `bun.lock` | `.gitignore`, `bun.lock` | DIV-21 | Ninguna | bajo | Instalación congelada correcta en un clon limpio |
 | T-10 | Corregido | Sustituir el diagrama perdido por una descripción de arquitectura | `README.md` | DIV-09, UND-12, UND-13 | Ninguna | medio | Describe componentes, modelos y contrato con Scratch |
-| T-11 | Pendiente | Aclarar las referencias del CHANGELOG | `CHANGELOG.md` | DIV-14 | Decidir si se remapean los hashes | medio | Los hashes existen o una nota explica su origen |
+| T-11 | Corregido | Aclarar las referencias del CHANGELOG | `CHANGELOG.md` | DIV-14 | Decidir si se remapean los hashes | medio | Los hashes existen o una nota explica su origen |
 
 ## Bloque 3: algoritmos y pedagogía
 
@@ -69,6 +69,15 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-02: T-11, referencias del CHANGELOG (DIV-14)
+
+- **Commit:** [`b75526a`](https://github.com/LearningML-Education/lml-editor/commit/b75526ac6f0573fadf9bf86f6075679445e9ed39)
+- **Decisión:** se corrigen los hashes en lugar de poner solo una nota, porque los 20 tienen un commit equivalente.
+- **Cambio:** cada commit citado enlaza con el de este repositorio, y los rangos entre tags que no existen pasan a ser comparaciones entre commits. Se añaden la beta11 y la beta12, y una nota sobre las versiones sin tag.
+- **Archivos:** `CHANGELOG.md`.
+- **Comprobado:** 18 commits coinciden por su mensaje y los otros dos, por su contenido. Todos los enlaces funcionan y todos los commits están en `main`.
+- **Queda pendiente:** no hay rastro de las versiones beta5, beta6, beta9 y beta10. El CHANGELOG no recoge aún los cambios posteriores a la v2.0.2.
 
 ### 2027-01-02: T-27 en parte, modelo de sonidos local (UND-07)
 
