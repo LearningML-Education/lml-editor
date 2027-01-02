@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForTrainingToFinish } from './helpers/training.js';
 
 // Google Analytics es el único servicio externo que usa el editor.
 const ANALYTICS = /(^|\.)(googletagmanager\.com|google-analytics\.com)$/;
@@ -14,6 +15,19 @@ const blockInternet = async (page) => {
   return blocked;
 };
 
+// Un sonido con toda la energía en una banda de frecuencias: 43 instantes de 232 valores.
+const FRAMES = 43;
+const FRAME_SIZE = 232;
+const sound = (band) => ({
+  rawAudio: { data: { 0: 0 }, sampleRateHz: 44100 },
+  spectrogram: {
+    data: Object.fromEntries(
+      Array.from({ length: FRAMES * FRAME_SIZE }, (_, i) => [i, Math.abs((i % FRAME_SIZE) - band) < 10 ? 2 : -0.5])
+    ),
+    frameSize: FRAME_SIZE
+  }
+});
+
 test.describe('Editor without access to the Internet', () => {
   test('keeps its styles', async ({ page }) => {
     const blocked = await blockInternet(page);
@@ -28,6 +42,32 @@ test.describe('Editor without access to the Internet', () => {
     const learn = page.getByRole('button', { name: /Aprender a reconocer números/i });
     await expect(learn).toHaveCSS('background-color', 'rgb(0, 209, 178)');
 
-    expect(blocked.filter((url) => url.includes('bulma'))).toEqual([]);
+    expect(blocked).toEqual([]);
+  });
+
+  test('learns sounds', async ({ page }) => {
+    const blocked = await blockInternet(page);
+    const models = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/models/speech-commands')) models.push(request.url());
+    });
+    await page.goto('/?locale=es');
+    await expect(page.locator('file-menu #fileInput')).toBeAttached();
+    expect(models).toEqual([]);
+
+    await page.locator('file-menu #fileInput').setInputFiles({
+      name: 'sonidos.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({
+        type: 'audio',
+        data: { grave: [0, 1, 2].map((i) => sound(20 + i)), agudo: [0, 1, 2].map((i) => sound(180 + i)) }
+      }))
+    });
+    await page.locator('model-learn').getByRole('button', { name: /Aprende a reconocer sonidos/i }).click();
+    await waitForTrainingToFinish(page);
+
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('lmlModel')).data.type)).toBe('audio');
+    expect(models.length).toBeGreaterThan(0);
+    expect(blocked).toEqual([]);
   });
 });

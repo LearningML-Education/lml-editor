@@ -24,6 +24,7 @@ import {
     getMobilenetEncoder,
     numericalEncoder,
     audioEncoder,
+    setAudioModelUrl,
     LMLSequential,
     KNN,
     NaiveBayes
@@ -222,6 +223,7 @@ class LMLApp extends LitElement {
 
         const baseUrl = import.meta.env.BASE_URL?.replace(/\/$/, '') || '';
         let mobilenetEncoder = getMobilenetEncoder(baseUrl);
+        setAudioModelUrl(baseUrl);
         this.encodingProvider.setValue({
             text: bowEncoder,
             image: mobilenetEncoder,

@@ -337,7 +337,9 @@ Los algoritmos están en [`lml-algorithms`](https://github.com/LearningML-Educat
 |Texto|Veces que aparece cada palabra del vocabulario, formado por las palabras de los ejemplos. No se distinguen mayúsculas ni tildes; la ñ y la ç se conservan|
 |Imagen|1024 valores de MobileNet v1 1.00, servida desde `public/models`|
 |Números|Los propios números, separados por comas|
-|Sonido|Una capa interna de la red de [`lml-speech-commands`](https://github.com/LearningML-Education/lml-speech-commands)|
+|Sonido|Una capa interna de la red de [`lml-speech-commands`](https://github.com/LearningML-Education/lml-speech-commands), servida desde `public/models`|
+
+Las redes de imágenes y sonidos se descargan del propio editor, y solo cuando se usan: no hace falta acceso a Internet.
 
 |Algoritmo|Cómo funciona|Parámetros iniciales en el editor|
 |--|--|--|
