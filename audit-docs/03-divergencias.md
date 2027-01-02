@@ -141,7 +141,7 @@ Los hallazgos describen el commit auditado y no se reescriben al corregirlos: ca
 
 ### DIV-12: La ayuda breve de algoritmos solo está traducida al español
 
-- **Estado:** Pendiente
+- **Estado:** Corregido el 2027-01-02 en [`4f676da`](https://github.com/LearningML-Education/lml-editor/commit/4f676da4d3cb85bec8bf7525f654546e6d9adea6) (T-24)
 - **Categoría:** PARCIAL · **Confianza:** alto · **Esfuerzo:** medio
 - **Afirmación documental:** El CHANGELOG anuncia ayuda y teoría «desde markdown localizado» y mejoras de traducciones en ayuda.
 - **Comportamiento implementado:** La teoría existe en 11 idiomas. En la ayuda, los ficheros de ca, de, el, eu, gl, it, nl y pt son copias byte a byte del inglés, y falta francés.

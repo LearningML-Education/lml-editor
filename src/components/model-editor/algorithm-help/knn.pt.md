@@ -1,6 +1,6 @@
 # KNN
-KNN predicts by comparing a new example to the most similar examples in the training set.
+KNN compara o novo exemplo com os de treino e procura os mais parecidos.
 
-## Hyperparameters
-- **Number of neighbours**: How many closest examples are used to vote for the predicted class.
-- **Distance**: How closeness is measured. Euclidean is the straight-line distance and usually works well with numbers. Cosine compares directions and usually works well with texts, images and sounds.
+## Hiperparâmetros
+- **Número de vizinhos:** Quantos dos exemplos mais próximos votam na classe.
+- **Distância:** Como se mede a proximidade entre dois exemplos. A euclidiana é a distância em linha reta e costuma funcionar bem com números. A do cosseno compara direções e costuma funcionar bem com textos, imagens e sons.

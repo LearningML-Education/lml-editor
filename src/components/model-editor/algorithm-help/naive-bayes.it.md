@@ -1,6 +1,6 @@
 # Naive Bayes
-Naive Bayes estimates class probabilities using Bayes' theorem, assuming features are conditionally independent given the class.
+Naive Bayes calcola quale classe è più probabile a partire dalle caratteristiche dell'esempio, come se ognuna fosse indipendente dalle altre.
 
-## Hyperparameters
-- **Variance smoothing**: Small value added to feature variance to avoid numerical instability.
-- **Class prior smoothing**: Smoothing factor applied to class priors to reduce sensitivity to class imbalance.
+## Iperparametri
+- **Smussamento della varianza:** Quantità che si somma alla varianza di ogni caratteristica per evitare divisioni per 0. Aumentandola, le probabilità sono di solito meno estreme.
+- **Smussamento della probabilità a priori della classe:** Più è alto, meno conta che una classe abbia più esempi di un'altra.

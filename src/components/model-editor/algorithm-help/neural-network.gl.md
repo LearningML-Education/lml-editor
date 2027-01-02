@@ -1,7 +1,7 @@
-# Neural network
-A neural network learns by adjusting internal weights to reduce prediction error over multiple passes through the data.
+# Rede neuronal
+Unha rede neuronal aprende repasando os exemplos moitas veces e axustando os seus pesos internos para equivocarse menos.
 
-## Hyperparameters
-- **Epochs**: Number of complete passes through the training dataset.
-- **Batch size**: Number of samples processed before each weight update.
-- **Learning rate**: Step size used to update weights during optimization.
+## Hiperparámetros
+- **Épocas:** Cantas veces se repasan todos os exemplos de adestramento.
+- **Tamaño do lote:** Cantos exemplos se miran antes de cada axuste dos pesos.
+- **Taxa de aprendizaxe:** Canto cambian os pesos en cada axuste.

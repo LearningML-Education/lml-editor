@@ -6,9 +6,9 @@ Propuesta de tareas y seguimiento de las que se van aplicando. Los bloques van p
 
 | Estado | Tareas |
 |---|---|
-| Corregido | 23 |
+| Corregido | 24 |
 | En curso | 0 |
-| Pendiente | 5 |
+| Pendiente | 4 |
 | **Total** | 28 |
 
 Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (con el motivo en el registro).
@@ -60,7 +60,7 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 | Tarea | Estado | Qué cambiar | Archivos | Por qué | Dependencias | Esfuerzo | Criterio de aceptación |
 |---|---|---|---|---|---|---|---|
 | T-23 | Corregido | Extraer y traducir las 18 cadenas | `xliff/*`, `src/i18n/*` | DIV-13 | Traducción a 10 idiomas | medio | Ninguna cadena `msg()` falta en XLIFF |
-| T-24 | Pendiente | Traducir la ayuda breve y añadir francés | `algorithm-help/*`, `model-learn.js` | DIV-12 | Tras decidir KNN y Naive Bayes | medio | Ninguna traducción es idéntica al inglés |
+| T-24 | Corregido | Traducir la ayuda breve y añadir francés | `algorithm-help/*`, `model-learn.js` | DIV-12 | Tras decidir KNN y Naive Bayes | medio | Ninguna traducción es idéntica al inglés |
 | T-25 | Corregido | Pasar los avisos fijos al sistema de traducción | `file-menu.js`, bridge, `model-eval.js`, `lml-app.js` | UND-16 | Antes de la extracción | bajo | No quedan avisos fijos |
 | T-26 | Pendiente | Escribir una guía breve de uso y datos | Ubicación por decidir (repo o manual externo) | UND-03, UND-06, UND-08, UND-09, UND-10, UND-11, UND-17 | Contrastar con el manual externo | medio | Cubre guardado, formatos, mínimos y playground |
 | T-27 | Pendiente | Informar sobre servicios externos | `README.md` y aviso de privacidad | UND-07 | Decisión del responsable | bajo | Se enumeran los servicios y su finalidad |
@@ -69,6 +69,15 @@ Estados posibles: **Pendiente**, **En curso**, **Corregido** y **Descartado** (c
 ## Registro de arreglos
 
 Del más reciente al más antiguo.
+
+### 2027-01-02: T-24, ayuda breve de los algoritmos (DIV-12)
+
+- **Commit:** [`4f676da`](https://github.com/LearningML-Education/lml-editor/commit/4f676da4d3cb85bec8bf7525f654546e6d9adea6)
+- **Cambio:** la ayuda está traducida a los 11 idiomas. Ocho eran copias del inglés y faltaba el francés. También se han reescrito el español, que no tenía tildes, y el inglés, con frases más sencillas.
+- **Nombres:** cada parámetro se llama igual que en la pantalla. Antes la ayuda decía «Epochs» aunque el editor mostrara «Épocas».
+- **Archivos:** `algorithm-help/*.md` (33), `model-learn.js` (se admite el francés) y `tests/unit/algorithm-help.test.js` (nuevo).
+- **Comprobado:** la prueba nueva exige los 11 idiomas, los nombres de la interfaz y que ninguna frase sea copia del inglés; con los ficheros anteriores fallan 34 de sus 38 casos. En el editor, la ayuda sale en los 11 idiomas con los tres algoritmos.
+- **Queda pendiente:** revisión de las traducciones por hablantes de cada idioma.
 
 ### 2027-01-02: T-14, teoría de Naive Bayes (DIV-03)
 

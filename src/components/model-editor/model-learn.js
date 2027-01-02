@@ -26,7 +26,7 @@ const algorithmHelpMdModules = import.meta.glob('./algorithm-help/*.md', {
 });
 
 const DEFAULT_HELP_LOCALE = 'en';
-const SUPPORTED_HELP_LOCALES = ['ca', 'de', 'el', 'en', 'es', 'eu', 'gl', 'it', 'nl', 'pt'];
+const SUPPORTED_HELP_LOCALES = ['ca', 'de', 'el', 'en', 'es', 'eu', 'fr', 'gl', 'it', 'nl', 'pt'];
 const HELP_ALGORITHM_KEYS = {
   ann: 'neural-network',
   knn: 'knn',

@@ -1,7 +1,7 @@
-# Neural network
-A neural network learns by adjusting internal weights to reduce prediction error over multiple passes through the data.
+# Sare neuronala
+Sare neuronal batek adibideak askotan errepasatuz eta barne-pisuak doituz ikasten du, gutxiago huts egiteko.
 
-## Hyperparameters
-- **Epochs**: Number of complete passes through the training dataset.
-- **Batch size**: Number of samples processed before each weight update.
-- **Learning rate**: Step size used to update weights during optimization.
+## Hiperparametroak
+- **Epokak:** Entrenamenduko adibide guztiak zenbat aldiz errepasatzen diren.
+- **Batch tamaina:** Pisuen doikuntza bakoitzaren aurretik zenbat adibide begiratzen diren.
+- **Ikasketa tasa:** Pisuak doikuntza bakoitzean zenbat aldatzen diren.

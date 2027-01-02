@@ -1,6 +1,6 @@
 # KNN
-KNN predicts by comparing a new example to the most similar examples in the training set.
+Το KNN συγκρίνει το νέο παράδειγμα με τα παραδείγματα εκπαίδευσης και βρίσκει τα πιο παρόμοια.
 
-## Hyperparameters
-- **Number of neighbours**: How many closest examples are used to vote for the predicted class.
-- **Distance**: How closeness is measured. Euclidean is the straight-line distance and usually works well with numbers. Cosine compares directions and usually works well with texts, images and sounds.
+## Υπερπαράμετροι
+- **Αριθμός γειτόνων:** Πόσα από τα πιο κοντινά παραδείγματα ψηφίζουν για την κλάση.
+- **Απόσταση:** Πώς μετριέται το πόσο κοντά είναι δύο παραδείγματα. Η ευκλείδεια είναι η απόσταση σε ευθεία γραμμή και συνήθως ταιριάζει σε αριθμούς. Το συνημίτονο συγκρίνει κατευθύνσεις και συνήθως ταιριάζει σε κείμενα, εικόνες και ήχους.
