@@ -25,6 +25,7 @@
     "@lit/context": "^1.1.0",
     "@lit/localize": "^0.12.1",
     "@tensorflow/tfjs": "^4.21.0",
+    "bulma": "1.0.0",
     "file-saver-es": "^2.0.5",
     "lit": "^3.0.2",
     "lml-algorithms": "^1.2.0",
